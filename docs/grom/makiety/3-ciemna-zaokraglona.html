@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grom 2027 – 3. Ciemna zaokrąglona</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Kierunek 3: "Centrum zawodnika" – kafelki (bento), jak aplikacja sportowa. Wszystko pod ręką. */
+:root{--bg:#10131c;--card:#1d2231;--card2:#293040;--or:#ff7f0e;--sky:#55c3ff;--ye:#ffce4a;--tx:#eef1f8;--mu:#98a1b8;--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:radial-gradient(900px 600px at 85% -5%,rgba(255,127,14,.17),transparent),radial-gradient(800px 600px at 0% 20%,rgba(85,195,255,.14),transparent),var(--bg);color:var(--tx);font:16px/1.6 Inter,sans-serif;padding:0 16px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.num{font-family:Sora,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.wrap{max-width:1160px;margin:0 auto}
+/* H E A D E R  – pływająca pigułka */
+header{position:sticky;top:12px;z-index:9;margin:12px auto 16px;max-width:1160px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;background:rgba(41,48,64,.78);backdrop-filter:blur(14px);border-radius:99px;border:1px solid rgba(255,255,255,.08)}
+.mark{display:flex;align-items:center;gap:10px;font:800 17px Sora}
+nav{margin:0 auto;display:flex;gap:2px}
+nav a{padding:9px 14px;border-radius:99px;font-weight:500;color:#c5ccdd;font-size:15px}
+nav a:hover,nav a.on{background:rgba(255,255,255,.1);color:#fff}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;background:linear-gradient(100deg,var(--or),#ffa127);color:#1b1205;font-weight:600;box-shadow:0 8px 28px rgba(255,127,14,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;backdrop-filter:blur(8px)}
+/* B E N T O */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.k{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;min-width:0}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.foto{background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px}
+.foto::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,20,.05),rgba(10,12,20,.55) 45%,rgba(10,12,20,.94))}
+.foto>*{position:relative}
+.glowna{grid-row:span 2;min-height:600px;padding:40px}
+.glowna h1{font-size:clamp(34px,5vw,62px);margin-bottom:14px}
+.logok{display:grid;place-items:center;background:var(--card2)}
+.logok img{width:min(230px,70%)}
+.etyk{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;background:rgba(255,206,74,.16);color:var(--ye);margin-bottom:14px}
+.etyk.n{background:rgba(85,195,255,.16);color:var(--sky)}
+.ring{display:flex;align-items:center;gap:22px}
+.ring .num{width:136px;height:136px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:40px;background:radial-gradient(var(--card) 60%,transparent 61%),conic-gradient(var(--or) 0 64%,var(--sky) 0 72%,#343c52 0)}
+.mu{color:var(--mu)}
+.num{font-size:54px}
+h2{font-size:clamp(26px,3.4vw,38px);margin:56px 4px 20px}
+/* W Y B Ó R  T R A S Y */
+.seg{display:inline-flex;padding:5px;background:#0d1018;border-radius:99px;margin-bottom:24px}
+.seg label{padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--mu)}
+input[name=tr]{position:absolute;opacity:0}
+#tk:checked~.seg label[for=tk],#td:checked~.seg label[for=td]{background:var(--sky);color:#06202f}
+#tk:focus-visible~.seg label[for=tk],#td:focus-visible~.seg label[for=td]{outline:2px solid #fff}
+.pk,.pd{display:none;grid-template-columns:repeat(4,1fr);gap:12px}
+#tk:checked~.pk,#td:checked~.pd{display:grid}
+.mini{background:var(--card2);border-radius:20px;padding:20px}
+.mini .num{font-size:34px;display:block}
+.dys{min-height:260px}
+.dys h3{font-size:22px}
+/* P R O G I */
+.pasek{height:12px;border-radius:99px;background:#343c52;margin:22px 0 12px;overflow:hidden}
+.pasek i{display:block;height:100%;width:18%;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--ye),var(--or))}
+.trzy{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px;color:var(--mu)}
+.trzy b{display:block;color:var(--tx);font:800 24px Sora}
+.trzy div:nth-child(2){text-align:center}.trzy div:nth-child(3){text-align:right}
+/* D L A  Z A W O D N I K A */
+details{background:var(--card);border-radius:20px;padding:0 24px;margin-bottom:10px}
+summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:18px}
+details p{padding:0 0 20px;color:var(--mu)}
+.lista{list-style:none}
+.lista li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:center}
+.lista input{width:22px;height:22px;accent-color:var(--or);flex:none}
+.os{list-style:none;border-left:3px solid #343c52;margin-left:8px}
+.os li{padding:0 0 22px 24px;position:relative}
+.os li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--or)}
+footer{margin:56px auto 20px;max-width:1160px;border-radius:var(--r);background:var(--card);padding:28px;color:var(--mu);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:14px}
+@media(max-width:900px){
+ nav{display:none}header .btn{margin-left:auto;padding:10px 18px}
+ .bento>*{grid-column:1/-1}.glowna{grid-row:auto;min-height:520px;padding:26px}
+ .pk,#tk:checked~.pk,#td:checked~.pd{grid-template-columns:1fr 1fr}.pk,.pd{display:none}
+ .k{padding:22px}.ring .num{width:110px;height:110px;font-size:32px}
+}
+</style>
+</head>
+<body>
+<!-- H E A D E R -->
+<header>
+ <a class="mark" href="#/start"><svg viewBox="0 0 20 32" width="18"><path fill="#ff7f0e" d="M20 0 5 19l8 3z"/><path fill="#55c3ff" d="M5 19l4-5 7 6-3 4z"/><path fill="#ffce4a" d="M9 18l6 4L1 32z"/></svg>Grom</a>
+ <nav><a href="#/start">Rajd</a><a href="#/start">Trasy</a><a href="#/start">Zapisy</a><a href="#/zawodnik">Dla zawodnika</a><a href="#/start">Wyniki</a><a href="#/start">O nas</a></nav>
+ <a class="btn" href="#/start">Zapisz ekipę</a>
+</header>
+
+<!-- S T A R T -->
+<main class="wrap" data-widok="start">
+ <div class="bento">
+  <div class="k foto glowna s8" style="background-image:url(img/kajak.jpg)">
+   <span class="etyk">X edycja · zapisy wkrótce</span>
+   <h1>Cały dzień w lesie.<br>Jedna ekipa.</h1>
+   <p style="max-width:32em;margin-bottom:22px">Błękitny Grom to harcerski rajd przygodowy: rower, bieg na orientację, kajaki i zadania specjalne.</p>
+   <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/start">Zapisz ekipę</a><a class="btn g" href="#/zawodnik">Dla zawodnika</a></p>
+  </div>
+  <div class="k logok s4"><img src="img/logo-ciemne.png" alt="Błękitny Grom 2027, X edycja"></div>
+  <div class="k s4"><div class="ring"><div class="num" data-dni>–</div><div><h3>dni do startu</h3><p class="mu">sobota, 10.04.2027<br>Puszcza Notecka</p></div></div></div>
+ </div>
+
+ <h2>Wybierzcie trasę</h2>
+ <div class="k">
+  <input type="radio" name="tr" id="tk" checked><input type="radio" name="tr" id="td">
+  <div class="seg"><label for="tk">Krótka</label><label for="td">Długa</label></div>
+  <div class="pk"><div class="mini"><span class="num">35 km</span><span class="mu">dystans</span></div><div class="mini"><span class="num">8 h</span><span class="mu">limit</span></div><div class="mini"><span class="num">13+</span><span class="mu">wiek</span></div><div class="mini"><span class="num">1–2</span><span class="mu">zadania specjalne</span></div></div>
+  <div class="pd"><div class="mini"><span class="num">80 km</span><span class="mu">dystans</span></div><div class="mini"><span class="num">12 h</span><span class="mu">limit</span></div><div class="mini"><span class="num">16+</span><span class="mu">wiek</span></div><div class="mini"><span class="num">4</span><span class="mu">zadania specjalne</span></div></div>
+  <p class="mu" style="margin-top:16px;font-size:14px">Parametry z 2025 r., do potwierdzenia. Klasyfikacje: Harcerska i Open.</p>
+ </div>
+
+ <h2>Na trasie</h2>
+ <div class="bento">
+  <div class="k foto dys s7" style="background-image:url(img/rowery.jpg)"><h3>Rower</h3><p>Główny środek transportu między punktami.</p></div>
+  <div class="k foto dys s5" style="background-image:url(img/lampion.jpg)"><h3>Bieg na orientację</h3><p>Mapa, kompas i lampiony.</p></div>
+  <div class="k foto dys s5" style="background-image:url(img/kajaki-z-gory.jpg)"><h3>Kajaki</h3><p>Sprzęt czeka na brzegu.</p></div>
+  <div class="k foto dys s7" style="background-image:url(img/przeprawa.jpg)"><h3>Zadania specjalne</h3><p>Fizyczne i na główkę.</p></div>
+ </div>
+
+ <h2>Zapisy</h2>
+ <div class="bento">
+  <div class="k s8"><span class="etyk">Wpisowe rośnie z czasem</span><h3>Od 100 zł za osobę</h3><div class="pasek"><i></i></div>
+   <div class="trzy"><div><b>100 zł</b>I próg</div><div><b>110 zł</b>II próg</div><div><b>135 zł</b>III próg</div></div>
+   <p class="mu" style="margin-top:16px;font-size:14px">Kwoty z 2025 r. (krótka, harcerska), poglądowo.</p></div>
+  <div class="k s4" style="background:linear-gradient(150deg,#1c83a9,#293040)"><span class="etyk">Pierwszy raz?</span><h3>PrzedGROM</h3><p style="margin:10px 0 20px">Dwu-, trzygodzinny trening z mapą i rowerem.</p><a class="btn g" href="#/start">Zobacz</a></div>
+ </div>
+</main>
+
+<!-- D L A  Z A W O D N I K A -->
+<main class="wrap" data-widok="zawodnik" hidden>
+ <div class="k foto s12" style="background-image:url(img/start.jpg);margin-bottom:16px;min-height:320px"><span class="etyk n">Dla zawodnika</span><h1 style="font-size:clamp(32px,5vw,56px)">Wszystko przed startem</h1></div>
+ <div class="bento">
+  <div class="k s7">
+   <h3 style="margin-bottom:10px">Spakuj się</h3>
+   <ul class="lista">
+    <li><input type="checkbox" id="p1"><label for="p1">Sprawny rower i kask</label></li>
+    <li><input type="checkbox" id="p2"><label for="p2">Czołówka z zapasem baterii</label></li>
+    <li><input type="checkbox" id="p3"><label for="p3">Naładowany telefon w pokrowcu</label></li>
+    <li><input type="checkbox" id="p4"><label for="p4">Bidon i jedzenie na drogę</label></li>
+    <li><input type="checkbox" id="p5"><label for="p5">Ubranie na zmianę</label></li>
+    <li><input type="checkbox" id="p6"><label for="p6">Śpiwór i karimata (przy noclegu w bazie)</label></li>
+   </ul>
+   <p class="mu" style="margin-top:14px;font-size:14px">Lista przykładowa. Obowiązkowe wyposażenie poda informator.</p>
+  </div>
+  <div class="k s5">
+   <h3 style="margin-bottom:20px">Dzień rajdu</h3>
+   <ol class="os">
+    <li><b>Rejestracja w bazie</b><br><span class="mu">godzina wkrótce</span></li>
+    <li><b>Odprawa szefów ekip</b><br><span class="mu">godzina wkrótce</span></li>
+    <li><b>Apel i start</b><br><span class="mu">godzina wkrótce</span></li>
+    <li><b>Meta i ciepły posiłek</b><br><span class="mu">limit 8 lub 12 godzin</span></li>
+    <li><b>Apel końcowy i nagrody</b><br><span class="mu">godzina wkrótce</span></li>
+   </ol>
+  </div>
+  <div class="k s6"><span class="etyk n">Dojazd</span><h3>Baza rajdu – wkrótce</h3><p class="mu">Puszcza Notecka. Dokładny adres, mapę i parking dodamy po potwierdzeniu bazy.</p></div>
+  <div class="k s6"><span class="etyk n">Dokumenty</span><h3>Informator i regulamin</h3><p class="mu" style="margin-bottom:16px">Pojawią się przed otwarciem zapisów.</p><span class="btn g">Wkrótce</span></div>
+ </div>
+ <h2>Częste pytania</h2>
+ <details><summary>Czy musimy być harcerzami?</summary><p>Nie. Klasyfikacja Open jest dla wszystkich od 13 lat.</p></details>
+ <details><summary>Ile osób liczy ekipa?</summary><p>Od 3 do 4. Nie można wymieniać zawodników w trakcie zawodów.</p></details>
+ <details><summary>Czy trzeba mieć własny kajak?</summary><p>Nie. Kajaki, wiosła i kapoki zapewnia organizator.</p></details>
+ <details><summary>Czy można nocować w bazie?</summary><p>W poprzedniej edycji tak, w warunkach polowych. Szczegóły na 2027 wkrótce.</p></details>
+</main>
+
+<!-- S T O P K A -->
+<footer><span>Błękitna Czternastka · blekitnygrom@zhp.net.pl · +48 603 396 144</span><span>Partnerzy i patronaty – wkrótce</span><a href="index.html">← wszystkie makiety</a></footer>
+<script src="wspolne.js"></script>
+</body>
+</html>

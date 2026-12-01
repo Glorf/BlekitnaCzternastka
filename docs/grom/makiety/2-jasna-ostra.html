@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grom 2027 – 2. Jasna ostra</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Kierunek 2: "Karta startowa" – estetyka mapy na orientację: linie, siatka, punkty kontrolne. */
+:root{--pap:#fbfaf6;--ink:#1d2233;--or:#ff7f0e;--sky:#2fa8e8;--ye:#ffce4a;--li:#1d2233}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--pap);color:var(--ink);font:17px/1.55 Archivo,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:850;font-stretch:118%;line-height:1;letter-spacing:-.015em}
+.mono{font:600 13px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.frame{max-width:1280px;margin:0 auto;border-inline:2px solid var(--li);background:var(--pap)}
+.btn{display:inline-flex;align-items:center;gap:18px;border:2px solid var(--li);padding:16px 22px;font-weight:800;font-stretch:110%;background:var(--or)}
+.btn::after{content:"→"}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.w{background:transparent}
+.btn.w:hover{background:var(--ink)}
+/* H E A D E R  (komórki jak w tabeli) */
+header{display:flex;border-bottom:2px solid var(--li);position:sticky;top:0;background:var(--pap);z-index:9}
+header>a,nav a{display:flex;align-items:center;padding:0 18px;height:66px}
+.mark{gap:10px;font-weight:900;font-stretch:120%;border-right:2px solid var(--li)}
+nav{display:flex;margin-right:auto}
+nav a{border-right:1px solid var(--li);font:600 13px 'IBM Plex Mono';text-transform:uppercase}
+nav a:hover,nav a.on{background:var(--ye)}
+header .cta{background:var(--or);font-weight:900;border-left:2px solid var(--li)}
+/* H E R O */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;border-bottom:2px solid var(--li)}
+.hero .l{padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='%23b58a5a' stroke-opacity='.28' stroke-width='1.3'%3E%3Cpath d='M-20 90C90 40 150 170 260 130S420 10 620 80M-20 130C90 80 150 215 270 170S430 50 620 120M-20 175C100 130 140 260 280 215S450 100 620 165M60 420c30-90 170-100 210-30s140 20 150 90-90 130-200 100S40 500 60 420zM95 425c25-65 125-70 155-20s115 20 122 66-70 92-150 70S80 485 95 425zM130 432c18-38 78-40 98-8s80 20 84 42-50 56-100 40-90-34-82-74zM470 260c60-40 130 20 110 80s-100 70-130 20-20-70 20-100z'/%3E%3C/svg%3E")}
+.hero img.logo{width:min(400px,80%);align-self:center}
+.hero h1{font-size:clamp(34px,4.2vw,54px)}
+.hero .r{border-left:2px solid var(--li);background:url(img/rowery.jpg) center/cover;min-height:660px;position:relative}
+.odl{position:absolute;left:0;bottom:0;background:var(--pap);border-top:2px solid var(--li);border-right:2px solid var(--li);padding:18px 26px}
+.odl b{display:block;font-size:76px;line-height:1;font-stretch:125%}
+/* K A R T A  S T A R T O W A */
+.karta{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:2px solid var(--li)}
+.pk{border-right:1px solid var(--li);padding:14px 16px 20px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.pk:last-child{border:0}
+.pk b{font-size:clamp(24px,2.7vw,36px);font-stretch:110%;white-space:nowrap}
+/* S E K C J E */
+.sec{display:grid;grid-template-columns:260px 1fr;border-bottom:2px solid var(--li)}
+.sec>aside{border-right:2px solid var(--li);padding:34px 24px}
+.sec>div{padding:48px 40px;min-width:0}
+.flag{width:56px;height:56px;border:2px solid var(--li);background:linear-gradient(135deg,#fff 49.5%,var(--or) 50%);margin-bottom:14px}
+h2{font-size:clamp(30px,4vw,52px);margin-bottom:22px}
+.txt{max-width:36em;font-size:20px}
+/* P R Z E B I E G  T R A S Y */
+.kurs{list-style:none;counter-reset:p;margin-top:20px}
+.kurs li{counter-increment:p;display:grid;grid-template-columns:70px 1fr 280px;gap:24px;align-items:center;padding:18px 0;position:relative}
+.kurs li::before{content:counter(p);width:62px;height:62px;border:4px solid #c3277d;border-radius:50%;display:grid;place-items:center;font:600 22px 'IBM Plex Mono';color:#c3277d;background:var(--pap);position:relative;z-index:1}
+.kurs li:not(:last-child)::after{content:"";position:absolute;left:29px;top:calc(50% + 31px);height:calc(100% - 62px);width:4px;background:#c3277d}
+.kurs h3{font-size:28px}
+.kurs img{width:100%;height:150px;object-fit:cover;border:2px solid var(--li)}
+/* T A B E L E */
+.dwie{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--li)}
+.dwie>div{padding:28px}
+.dwie>div+div{border-left:2px solid var(--li);background:#fff1d1}
+.dwie .km{font-size:clamp(60px,8vw,104px);font-weight:900;font-stretch:70%;line-height:1;margin:8px 0}
+dl{display:grid;grid-template-columns:auto 1fr;font:400 14px 'IBM Plex Mono';margin-top:14px}
+dt,dd{padding:9px 0;border-top:1px solid var(--li)}
+dd{text-align:right;font-weight:600}
+.foty{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:2px solid var(--li)}
+.foty img{width:100%;height:340px;object-fit:cover;display:block}
+.foty img+img{border-left:2px solid var(--li)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;border:2px solid var(--li)}
+th,td{border:1px solid var(--li);padding:14px 16px;text-align:left}
+td{font:600 19px 'IBM Plex Mono';white-space:nowrap}
+thead th{font:600 13px 'IBM Plex Mono';text-transform:uppercase;background:var(--ink);color:#fff}
+tbody td:first-of-type{background:var(--ye)}
+.kroki{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--li)}
+.kroki div{padding:22px;border-right:1px solid var(--li)}
+.kroki b{display:block;font-size:54px;font-stretch:70%;color:var(--or)}
+.title{padding:60px 40px;border-bottom:2px solid var(--li);background:var(--ye)}
+.title h1{font-size:clamp(44px,9vw,120px)}
+footer{padding:30px 40px;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:900px){
+ nav{display:none}header .cta{margin-left:auto}
+ .frame{border:0}
+ .hero{grid-template-columns:1fr}.hero .r{border:0;border-top:2px solid var(--li);min-height:380px}.hero .l{padding:30px 20px}
+ .karta{grid-template-columns:repeat(3,1fr)}.pk{border-bottom:1px solid var(--li);min-height:110px}
+ .sec{grid-template-columns:1fr}.sec>aside{border:0;border-bottom:1px solid var(--li);display:flex;gap:14px;align-items:center;padding:14px 20px}.flag{width:34px;height:34px;margin:0}.sec>div{padding:34px 20px}
+ .kurs li{grid-template-columns:62px 1fr;gap:16px}.kurs img{grid-column:2}.kurs li::after{display:none}
+ .dwie,.kroki{grid-template-columns:1fr}.dwie>div+div{border:0;border-top:2px solid var(--li)}.kroki div{border:0;border-bottom:1px solid var(--li)}
+ .foty{grid-template-columns:1fr 1fr}.foty img{height:200px}.foty img:first-child{grid-column:1/-1}.foty img+img{border:0;border-top:2px solid var(--li)}
+ .title,footer{padding-inline:20px}th,td{padding:10px}td{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<!-- H E A D E R -->
+<header>
+ <a class="mark" href="#/start"><svg viewBox="0 0 20 32" width="22"><path fill="#ff7f0e" d="M20 0 5 19l8 3z"/><path fill="#2fa8e8" d="M5 19l4-5 7 6-3 4z"/><path fill="#f5b800" d="M9 18l6 4L1 32z"/></svg>GROM·X</a>
+ <nav><a href="#/start">Rajd</a><a href="#/start">Trasy</a><a href="#/zapisy">Zapisy</a><a href="#/start">Zawodnik</a><a href="#/start">Wyniki</a><a href="#/start">O nas</a></nav>
+ <a class="cta" href="#/zapisy">Zapisz ekipę →</a>
+</header>
+
+<!-- S T A R T -->
+<main data-widok="start">
+ <div class="hero">
+  <div class="l">
+   <div class="mono">X Harcerski Rajd Przygodowy · od 2003 roku</div>
+   <img class="logo" src="img/logo-jasne.png" alt="Błękitny Grom 2027, X edycja">
+   <div><h1>10 kwietnia 2027<br>Puszcza Notecka</h1>
+    <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/zapisy">Zapisz ekipę</a><a class="btn w" href="#/start">Informator</a></p></div>
+  </div>
+  <div class="r"><div class="odl"><span class="mono">Do startu</span><b data-dni>–</b><span class="mono">dni</span></div></div>
+ </div>
+ <!-- liczby jako pola karty startowej -->
+ <div class="karta">
+  <div class="pk"><span class="mono">31 · trasy</span><b>2</b></div>
+  <div class="pk"><span class="mono">32 · krótka</span><b>35 km</b></div>
+  <div class="pk"><span class="mono">33 · długa</span><b>80 km</b></div>
+  <div class="pk"><span class="mono">34 · limit</span><b>8 / 12 h</b></div>
+  <div class="pk"><span class="mono">35 · ekipa</span><b>3–4 os.</b></div>
+  <div class="pk"><span class="mono">36 · wiek od</span><b>13 lat</b></div>
+ </div>
+ <section class="sec">
+  <aside><div class="flag"></div><div class="mono">PK 1 — O rajdzie</div></aside>
+  <div>
+   <h2>Mapa, nogi, wiosło i głowa</h2>
+   <p class="txt">Idea jest prosta: dotrzeć na metę w limicie czasu, siłą własnych mięśni. Kolejność i drogę między punktami w dużej mierze wybieracie sami.</p>
+   <ol class="kurs">
+    <li><div><h3>Rower</h3><p>Leśne dukty i piach. Nawigacja z mapą w ręku.</p></div><img src="img/wheelie.jpg" alt="Rowerzysta na leśnej drodze"></li>
+    <li><div><h3>Bieg na orientację</h3><p>Lampiony ukryte w terenie, czasem w nieoczywistych miejscach.</p></div><img src="img/lampion.jpg" alt="Lampion przed opuszczonym budynkiem"></li>
+    <li><div><h3>Kajaki</h3><p>Odcinek na wodzie. Kajaki, wiosła i kapoki zapewniamy.</p></div><img src="img/kajaki-z-gory.jpg" alt="Kajaki widziane z góry"></li>
+    <li><div><h3>Zadania specjalne</h3><p>Liny, wspinaczka, łucznictwo… Co będzie w tym roku, nie zdradzamy.</p></div><img src="img/przeprawa.jpg" alt="Przeprawa linowa z rowerem"></li>
+   </ol>
+  </div>
+ </section>
+ <section class="sec">
+  <aside><div class="flag"></div><div class="mono">PK 2 — Trasy</div></aside>
+  <div>
+   <h2>Krótka albo długa</h2>
+   <div class="dwie">
+    <div><span class="mono">Trasa K</span><div class="km">35 KM</div><dl><dt>Wiek</dt><dd>13+</dd><dt>Limit</dt><dd>8 h</dd><dt>Zadania specjalne</dt><dd>1–2</dd></dl></div>
+    <div><span class="mono">Trasa D</span><div class="km">80 KM</div><dl><dt>Wiek</dt><dd>16+</dd><dt>Limit</dt><dd>12 h</dd><dt>Zadania specjalne</dt><dd>4</dd></dl></div>
+   </div>
+   <p class="mono" style="margin-top:14px">Parametry z 2025 r. — do potwierdzenia</p>
+  </div>
+ </section>
+ <div class="foty"><img src="img/start.jpg" alt="Start rowerowy"><img src="img/ekipa.jpg" alt="Ekipa organizatorów"><img src="img/liny.jpg" alt="Zadanie linowe"></div>
+ <section class="sec">
+  <aside><div class="flag"></div><div class="mono">PK 3 — Pierwszy raz?</div></aside>
+  <div><h2>PrzedGROM, czyli trening</h2><p class="txt">2–3 godziny: ok. 10 km rowerem i 3–5 km biegu z mapą, jedno zadanie specjalne. Termin 2027 wkrótce.</p><p style="margin-top:22px"><a class="btn w" href="#/start">Zobacz trening</a></p></div>
+ </section>
+</main>
+
+<!-- Z A P I S Y -->
+<main data-widok="zapisy" hidden>
+ <div class="title"><div class="mono">Zapisy otwierają się wkrótce</div><h1>Zapisz ekipę</h1></div>
+ <section class="sec">
+  <aside><div class="flag"></div><div class="mono">Jak to działa</div></aside>
+  <div>
+   <div class="kroki">
+    <div><b>1</b>Zbierzcie ekipę: 3–4 osoby od 13 lat.</div>
+    <div><b>2</b>Wypełnijcie formularz zgłoszeniowy.</div>
+    <div><b>3</b>Wpłaćcie wpisowe za całą ekipę.</div>
+    <div><b>4</b>Przeczytajcie informator i widzimy się na starcie.</div>
+   </div>
+   <p style="margin-top:26px"><a class="btn" href="#/zapisy">Formularz (wkrótce)</a></p>
+  </div>
+ </section>
+ <section class="sec">
+  <aside><div class="flag"></div><div class="mono">Wpisowe za osobę</div></aside>
+  <div>
+   <h2>Cennik</h2>
+   <div class="scroll"><table>
+    <thead><tr><th>Klasyfikacja i trasa</th><th>I próg</th><th>II próg</th><th>III próg</th></tr></thead>
+    <tbody>
+     <tr><th>Harcerska · krótka</th><td>100 zł</td><td>110 zł</td><td>135 zł</td></tr>
+     <tr><th>Harcerska · długa</th><td>150 zł</td><td>160 zł</td><td>180 zł</td></tr>
+     <tr><th>Open · krótka</th><td>120 zł</td><td>130 zł</td><td>150 zł</td></tr>
+     <tr><th>Open · długa</th><td>190 zł</td><td>210 zł</td><td>240 zł</td></tr>
+    </tbody>
+   </table></div>
+   <p class="mono" style="margin-top:14px">Kwoty z 2025 r., poglądowo — progi i ceny 2027 wkrótce</p>
+  </div>
+ </section>
+ <section class="sec">
+  <aside><div class="flag"></div><div class="mono">W pakiecie</div></aside>
+  <div><h2>Co dostajecie</h2><p class="txt">Komplet map i numery startowe, obsługę trasy i zadań, posiłek w bazie i przekąski na trasie, kajaki z osprzętem, transport rzeczy na przepaki, dyplomy, medale i relację zdjęciową.</p></div>
+ </section>
+</main>
+
+<!-- S T O P K A -->
+<footer class="mono"><span>Błękitna Czternastka · blekitnygrom@zhp.net.pl · +48 603 396 144</span><span>Partnerzy i patronaty — wkrótce</span><a href="index.html">← wszystkie makiety</a></footer>
+</div>
+<script src="wspolne.js"></script>
+</body>
+</html>
