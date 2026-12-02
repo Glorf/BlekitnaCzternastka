@@ -1,0 +1,65 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% set w = grom.zawodnik %}
+{% block title %}Dla zawodnika | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Informacje dla zawodników Błękitnego Gromu {{ grom.edycja.rok }}: co zabrać, harmonogram dnia, miejsce i baza, dokumenty i FAQ.{% endblock %}
+
+{% block content %}
+  {{ naglowek('zawodnik', 'Dla zawodnika', 'Wszystko, co trzeba wiedzieć przed startem.') }}
+
+  <div class="wrap przewodnik">
+    <div class="spis">
+      <a href="#pakowanie">Co zabrać</a>
+      <a href="#dzien">Dzień rajdu</a>
+      <a href="#miejsce">Miejsce i baza</a>
+      <a href="#dokumenty">Dokumenty</a>
+      <a href="#pytania">Częste pytania</a>
+    </div>
+    <div>
+      <article id="pakowanie">
+        <h2>Co zabrać</h2>
+        <ul class="punkty dwie">{% for r in w.pakowanie %}<li>{{ r }}</li>{% endfor %}</ul>
+        <p class="mu przypis">{% if not w.pakowanie_potwierdzone %}Lista przykładowa. {% endif %}Obowiązkowe wyposażenie poda informator techniczny.</p>
+      </article>
+
+      <article id="dzien">
+        <h2>Dzień rajdu</h2>
+        <p class="mu">{{ grom.edycja.data_tekst }}</p>
+        <ol class="dzien">
+          {% for d in w.dzien %}<li><time>{% if d.godz %}{{ d.godz }}{% else %}{{ wkrotce() }}{% endif %}</time><span>{{ d.co }}</span></li>{% endfor %}
+        </ol>
+      </article>
+
+      <article id="miejsce">
+        <h2>Miejsce i baza</h2>
+        <div class="tresc">
+          <p>{{ w.miejsce_opis }}</p>
+          <p><strong>Baza rajdu:</strong> {{ grom.edycja.baza or 'wkrótce' }}</p>
+        </div>
+        <h3>Warunki w bazie</h3>
+        <ul class="punkty">{% for r in w.warunki %}<li>{{ r }}</li>{% endfor %}</ul>
+        <h3>Nocleg</h3>
+        <p class="mu">{{ w.nocleg }}</p>
+        <h3>Dojazd i parking</h3>
+        <p class="mu">{% if w.dojazd %}{{ w.dojazd }}{% else %}Opis dojazdu i parkingu dodamy po potwierdzeniu bazy. {{ wkrotce() }}{% endif %}{% if w.parking %} {{ w.parking }}{% endif %}</p>
+        {% if not w.miejsce_potwierdzone %}<p class="mu przypis">Warunki z edycji 2025, do potwierdzenia.</p>{% endif %}
+      </article>
+
+      <article id="dokumenty">
+        <h2>Dokumenty</h2>
+        <ul class="dokumenty">
+          {% for d in w.dokumenty %}
+          <li><span><strong>{{ d.nazwa }}</strong><br><span class="mu">{{ d.opis }}</span></span>{% if d.url %}<a class="link" href="{{ d.url }}">Pobierz</a>{% else %}{{ wkrotce() }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article id="pytania">
+        <h2>Częste pytania</h2>
+        {% for q in grom.faq %}
+        <details><summary>{{ q.pytanie }}</summary><p>{{ q.odpowiedz }}</p></details>
+        {% endfor %}
+      </article>
+    </div>
+  </div>
+{% endblock %}

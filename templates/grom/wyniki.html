@@ -1,0 +1,58 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% set w = grom.wyniki %}
+{% block title %}Wyniki i ekipy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Lista startowa i wyniki Błękitnego Gromu oraz archiwum poprzednich edycji ze zdjęciami.{% endblock %}
+
+{% block content %}
+  {{ naglowek('wyniki', 'Wyniki i ekipy', 'Kto wystartuje, jak poszło i jak było wcześniej.') }}
+
+  <section id="lista-startowa">
+    <div class="wrap">
+      <h2>Lista startowa {{ grom.edycja.rok }}</h2>
+      {% if w.lista_startowa %}
+      <div class="przewijana">
+        <table class="cennik lista-ekip">
+          <thead><tr><th scope="col">Ekipa</th><th scope="col">Osób</th><th scope="col">Środowisko</th><th scope="col">Miasto</th><th scope="col">Trasa</th><th scope="col">Klasyfikacja</th></tr></thead>
+          <tbody>
+            {% for e in w.lista_startowa %}
+            <tr><th scope="row">{{ e.nazwa }}</th><td>{{ e.osoby }}</td><td>{{ e.srodowisko or '–' }}</td><td>{{ e.miasto }}</td><td>{{ e.trasa }}</td><td>{{ e.klasyfikacja }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="mu">Lista ekip pojawi się po zamknięciu zapisów. {{ wkrotce() }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="wyniki">
+    <div class="wrap">
+      <h2>Wyniki {{ grom.edycja.rok }}</h2>
+      {% if w.wyniki_2027 %}<div class="tresc"><p>{{ w.wyniki_2027 }}</p></div>
+      {% else %}<p class="mu">Wyniki opublikujemy po rajdzie, {{ grom.edycja.data_tekst }}. {{ wkrotce() }}</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="archiwum">
+    <div class="wrap">
+      <h2>Poprzednie edycje</h2>
+      <div class="archiwum">
+        {% for e in grom.archiwum %}
+        {% set a = e.album %}
+        <figure>
+          {% if a %}<a href="{{ a.url }}" aria-label="Zdjęcia z edycji {{ e.numer }} ({{ e.rok }}) na Flickrze">
+            <img src="{{ a.okladka }}" alt="Zdjęcie z edycji {{ e.numer }} Błękitnego Gromu, {{ e.rok }}" loading="lazy"></a>
+          {% else %}<div class="brak"></div>{% endif %}
+          <figcaption>
+            <strong>{{ e.numer }} edycja · {{ e.rok }}</strong>
+            <span class="mu">{% if e.data_tekst %}{{ e.data_tekst }}{% endif %}{% if e.miejsce %}, {{ e.miejsce }}{% endif %}{% if a %}{% if e.data_tekst %} · {% endif %}{{ a.zdjec }} zdjęć{% endif %}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="mu przypis">{{ grom.archiwum_uwaga }} Wyniki poszczególnych edycji dodamy do kart.</p>
+    </div>
+  </section>
+{% endblock %}

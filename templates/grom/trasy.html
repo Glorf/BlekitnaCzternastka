@@ -1,0 +1,65 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, paski, wkrotce with context %}
+{% block title %}Trasy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Dwie trasy Błękitnego Gromu {{ grom.edycja.rok }}: krótka (ok. {{ grom.trasy[0].km }} km) i długa (ok. {{ grom.trasy[-1].km }} km), klasyfikacje Harcerska i Open.{% endblock %}
+
+{% block content %}
+  {{ naglowek('trasy', 'Trasy', 'Dwie długości, dwie klasyfikacje. Wybierzcie swoją.') }}
+
+  <section>
+    <div class="wrap">
+      <h2>Dwie trasy</h2>
+      {{ paski(grom.trasy) }}
+      {% if not grom.trasy_potwierdzone %}<p class="mu przypis">Parametry z 2025 r., do potwierdzenia.</p>{% endif %}
+    </div>
+  </section>
+
+  {% for t in grom.trasy %}
+  <section>
+    <div class="wrap">
+      <div class="dane">
+        <div>
+          <h2>{{ t.nazwa }}</h2>
+          <p class="duzy">ok. {{ t.km }} km</p>
+        </div>
+        <dl class="fakty">
+          <dt>Limit czasu</dt><dd>{{ t.limit }}</dd>
+          <dt>Wiek</dt><dd>{{ t.wiek }}</dd>
+          <dt>Zadania specjalne</dt><dd>{{ t.zadania }}</dd>
+          <dt>Etapy</dt><dd>{{ t.etapy|join(', ') }}</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+  <section>
+    <div class="wrap">
+      <p class="uwaga">{{ grom.trasy_dodatkowo }}</p>
+    </div>
+  </section>
+
+  <section id="klasyfikacje">
+    <div class="wrap">
+      <h2>Klasyfikacje</h2>
+      <div class="dwie-kol">
+        {% for k in grom.klasyfikacje %}
+        <div><h3>{{ k.nazwa }}</h3><p class="mu">{{ k.opis }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="dokumenty">
+    <div class="wrap">
+      <h2>Informator techniczny</h2>
+      {% set info = grom.zawodnik.dokumenty[0] %}
+      <p class="mu">{{ info.opis }}</p>
+      <p class="wiecej">{% if info.url %}<a class="btn" href="{{ info.url }}">Pobierz informator</a>{% else %}<span class="btn off" aria-disabled="true">Informator wkrótce</span>{% endif %}</p>
+    </div>
+  </section>
+
+  <div class="wezwanie">
+    <div class="wrap"><h2>{{ grom.zapisy.tytul }}</h2><a class="btn" href="{{ url_for('grom_zapisy') }}">Zapisz ekipę</a></div>
+  </div>
+{% endblock %}

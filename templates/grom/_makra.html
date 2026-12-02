@@ -1,0 +1,30 @@
+{# Wspólne elementy podstron Gromu. Import: {% from "grom/_makra.html" import naglowek, wkrotce with context %} #}
+
+{% macro naglowek(klucz, tytul, lead='') %}
+{% set n = grom.naglowki[klucz] %}
+<div class="naglowek" style="--foto:url('{{ url_for('static', filename='grom/img/' ~ n.plik) }}');--poz:{{ n.poz }}">
+  <div class="wrap">
+    <h1>{{ tytul }}</h1>
+    {% if lead %}<p>{{ lead }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro wkrotce() %}<span class="wkrotce">wkrótce</span>{% endmacro %}
+
+{# Dwa paski tras w skali dystansu (Start i Trasy). #}
+{% macro paski(trasy) %}
+{% set max_km = trasy|map(attribute='km')|max %}
+{% for t in trasy %}
+<div class="trasa {{ 'dluga' if t.km == max_km else 'krotka' }}">
+  <h3>{{ t.nazwa }}</h3>
+  <div>
+    <div class="belka" style="--w:{{ (t.km / max_km * 100)|round(1) }}%">{{ t.km }} km</div>
+    <p>{{ t.limit }} · {{ t.wiek }} · {{ t.zadania }}</p>
+  </div>
+</div>
+{% endfor %}
+{% endmacro %}
+
+{# Najniższa cena z cennika, do „od … zł”. #}
+{% macro cena_od() %}{{ grom.zapisy.cennik|map(attribute='ceny')|map('first')|min }}{% endmacro %}

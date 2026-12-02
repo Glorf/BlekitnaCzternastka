@@ -9,7 +9,8 @@ sys.path.insert(0, str(ROOT))
 
 from app import app, load_grom, load_site  # noqa: E402
 
-PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/"]
+PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/", "/grom/trasy/", "/grom/zapisy/",
+         "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
 
 
 class DataTests(unittest.TestCase):
@@ -87,16 +88,23 @@ class PageTests(unittest.TestCase):
         self.assertIn(load_site()["procent"]["krs"], html)
 
 
+GROM_PAGES = ["/grom/", "/grom/trasy/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
+
+
 class GromTests(unittest.TestCase):
-    """Strona rajdu /grom/ i jej dane (data/grom.yml)."""
+    """Strona rajdu /grom/ i jej podstrony oraz dane (data/grom.yml)."""
 
     def setUp(self):
         self.grom = load_grom()
         self.client = app.test_client()
 
+    def html(self, path):
+        return self.client.get(path).get_data(as_text=True)
+
     def test_texts_are_strings(self):
         g = self.grom
-        for t in [g["wstep"], g["ekipa"], g["edycja"]["tytul"], g["edycja"]["nazwa"], g["klasyfikacje"]]:
+        for t in [g["wstep"], g["ekipa"], g["edycja"]["tytul"], g["edycja"]["nazwa"], g["trasy_dodatkowo"],
+                  g["zawodnik"]["miejsce_opis"], g["zawodnik"]["nocleg"], g["archiwum_uwaga"]]:
             self.assertIsInstance(t, str)
         for d in g["dyscypliny"]:
             self.assertIsInstance(d["opis"], str, d["nazwa"])
@@ -104,16 +112,43 @@ class GromTests(unittest.TestCase):
             for k in ("limit", "wiek", "zadania"):
                 self.assertIsInstance(t[k], str, t["nazwa"])
             self.assertIsInstance(t["km"], (int, float), t["nazwa"])
+            self.assertTrue(all(isinstance(x, str) for x in t["etapy"]), t["nazwa"])
+        for k in g["klasyfikacje"]:
+            self.assertIsInstance(k["opis"], str, k["nazwa"])
+        for q in g["faq"]:
+            self.assertIsInstance(q["pytanie"], str)
+            self.assertIsInstance(q["odpowiedz"], str, q["pytanie"])
+        for d in g["zawodnik"]["dzien"]:
+            self.assertIsInstance(d["co"], str)
+        for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"], g["przedgrom"]["zasady"],
+                    g["przedgrom"]["strona_opis"], g["o_nas"]["opis"], g["zawodnik"]["warunki"], g["zawodnik"]["pakowanie"]):
+            self.assertTrue(all(isinstance(x, str) for x in lst), lst)
+
+    def test_price_table_matches_deadlines(self):
+        z = self.grom["zapisy"]
+        for r in z["cennik"]:
+            self.assertEqual(len(r["ceny"]), len(z["progi"]), r)
+        trasy = {t["nazwa"] for t in self.grom["trasy"]}
+        self.assertTrue({r["trasa"] for r in z["cennik"]} <= trasy)
 
     def test_images_exist(self):
         g = self.grom
         files = [g["edycja"]["zdjecie_glowne"], g["panorama"], g["przedgrom"]["zdjecie"]]
-        files += [d["zdjecie"] for d in g["dyscypliny"]]
+        files += [d["zdjecie"] for d in g["dyscypliny"]] + [n["plik"] for n in g["naglowki"].values()]
         for name in files:
             self.assertTrue((ROOT / "static/grom/img" / name).exists(), name)
 
-    def test_page_shows_core_info(self):
-        html = self.client.get("/grom/").get_data(as_text=True)
+    def test_pages_render_with_title_and_menu(self):
+        for path in GROM_PAGES:
+            html = self.html(path)
+            self.assertIn("<title>", html, path)
+            nav = re.search(r"<nav[^>]*>(.*?)</nav>", html, re.S).group(1)
+            for url in ["/grom/trasy/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/o-nas/"]:
+                self.assertIn(f'href="{url}"', nav, f"{path}: brak {url} w menu")
+            self.assertIn('href="/grom/zapisy/">Zapisz ekipę', html, path)
+
+    def test_start_shows_core_info(self):
+        html = self.html("/grom/")
         e = self.grom["edycja"]
         for text in [e["data_tekst"], e["miejsce"], e["tytul"], f'{e["numer"]} {e["nazwa"]}', "Zapisz ekipę"]:
             self.assertIn(text, html)
@@ -122,20 +157,45 @@ class GromTests(unittest.TestCase):
         for d in self.grom["dyscypliny"]:
             self.assertIn(d["nazwa"], html)
 
+    def test_subpages_show_their_content(self):
+        g = self.grom
+        trasy = self.html("/grom/trasy/")
+        for k in g["klasyfikacje"]:
+            self.assertIn(k["nazwa"], trasy)
+        zapisy = self.html("/grom/zapisy/")
+        for r in g["zapisy"]["cennik"]:
+            self.assertIn(f'{r["ceny"][0]} zł', zapisy)
+        zawodnik = self.html("/grom/zawodnik/")
+        for q in g["faq"]:
+            self.assertIn(q["pytanie"], zawodnik)
+        wyniki = self.html("/grom/wyniki/")
+        for e in g["archiwum"]:
+            self.assertIn(f'{e["numer"]} edycja', wyniki)
+        for k in g["o_nas"]["komenda"]:
+            self.assertIn(k["imie"], self.html("/grom/o-nas/"))
+        for x in g["przedgrom"]["parametry"]:
+            self.assertIn(x["nazwa"], self.html("/grom/przedgrom/"))
+
     def test_missing_data_shows_soon(self):
-        """Bez linku do formularza i bazy strona pokazuje „wkrótce”, a przycisk nie prowadzi donikąd."""
+        """Bez linku do formularza, bazy i listy startowej strona pokazuje „wkrótce”, a przycisk nie prowadzi donikąd."""
         g = self.grom
         if not g["zapisy"]["formularz"]:
-            self.assertIn("Zapisy ruszą wkrótce", self.client.get("/grom/").get_data(as_text=True))
+            self.assertIn("Formularz wkrótce", self.html("/grom/zapisy/"))
         if not g["edycja"]["baza"]:
-            self.assertIn("Baza rajdu: wkrótce", self.client.get("/grom/").get_data(as_text=True))
+            self.assertIn("Baza rajdu: wkrótce", self.html("/grom/zawodnik/"))
+        if not g["wyniki"]["lista_startowa"]:
+            self.assertIn("Lista ekip pojawi się", self.html("/grom/wyniki/"))
+        if not g["zapisy"]["wplata"]["konto"]:
+            self.assertIn("Dane do wpłaty podamy", self.html("/grom/zapisy/"))
 
     def test_assets_and_anchors_resolve(self):
-        html = self.client.get("/grom/").get_data(as_text=True)
-        for url in re.findall(r"url\('(/[^']+)'\)", html):
-            self.assertEqual(self.client.get(url).status_code, 200, url)
-        for anchor in re.findall(r'href="#([^"]+)"', html):
-            self.assertIn(f'id="{anchor}"', html, anchor)
+        for path in GROM_PAGES:
+            html = self.html(path)
+            for url in re.findall(r"url\('(/[^']+)'\)", html):
+                self.assertEqual(self.client.get(url).status_code, 200, f"{path} -> {url}")
+            for anchor in re.findall(r'href="#([^"]+)"', html):
+                self.assertIn(f'id="{anchor}"', html, f"{path}: #{anchor}")
+        self.assertIn('id="cennik"', self.html("/grom/zapisy/"))  # cel linku ze Startu
 
 
 if __name__ == "__main__":

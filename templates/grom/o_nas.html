@@ -1,0 +1,38 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% block title %}O nas | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Organizator Błękitnego Gromu: szczep Błękitna Czternastka z Poznania, komenda rajdu i kontakt.{% endblock %}
+
+{% block content %}
+  {{ naglowek('o_nas', 'O nas', 'Kto stoi za Gromem.') }}
+
+  <section>
+    <div class="wrap">
+      <div class="tresc">{% for p in grom.o_nas.opis %}<p>{{ p }}</p>{% endfor %}</div>
+      <p class="wiecej"><a class="link" href="{{ url_for('start') }}">Poznaj cały szczep</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Komenda rajdu</h2>
+      <dl class="fakty">
+        {% for k in grom.o_nas.komenda %}<dt>{{ k.rola|capitalize }}</dt><dd>{{ k.imie }}</dd>{% endfor %}
+      </dl>
+      {% if not grom.o_nas.komenda_potwierdzona %}<p class="mu przypis">Skład z edycji 2025, do aktualizacji.</p>{% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <dl class="fakty">
+        <dt>Organizator</dt><dd>{{ grom.kontakt.organizator }}</dd>
+        <dt>Adres</dt><dd>{{ grom.kontakt.adres }}</dd>
+        <dt>E-mail</dt><dd><a href="mailto:{{ grom.kontakt.email }}">{{ grom.kontakt.email }}</a></dd>
+        <dt>Telefon</dt><dd><a href="{{ grom.kontakt.telefon|tel }}">{{ grom.kontakt.telefon }}</a></dd>
+        <dt>Media</dt><dd><a href="{{ site.linki.facebook }}">Facebook</a> · <a href="{{ site.linki.instagram }}">Instagram</a> · <a href="{{ site.linki.flickr }}">Flickr</a></dd>
+      </dl>
+    </div>
+  </section>
+{% endblock %}

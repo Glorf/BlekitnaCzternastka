@@ -1,44 +1,49 @@
 # Błękitny Grom 2027 – mapa strony
 
-Strona rajdu **Błękitny Grom – X edycja, 10 kwietnia 2027, Puszcza Notecka** (baza zostanie podana później). Adres: `blekitna14.org/grom/`, docelowo w tej samej aplikacji Flask co strona szczepu (osobny zestaw szablonów i dane w `data/grom.yml`). Stara strona z katalogu `grom/` zostaje, dopóki nie przełączymy. Podstawa: stara strona Gromu oraz research ([research.md](research.md)).
+Strona rajdu **Błękitny Grom – X edycja, 10 kwietnia 2027, Puszcza Notecka** (baza zostanie podana później). Adres: `blekitna14.org/grom/`, w tej samej aplikacji Flask co strona szczepu (osobny zestaw szablonów w `templates/grom/`, dane w `data/grom.yml`, zasoby w `static/grom/`). Stara strona z katalogu `grom/` zostaje, dopóki nie przełączymy. Podstawa: stara strona Gromu oraz research ([research.md](research.md)). Kierunek graficzny: „Kadry” (ciemna, duże zdjęcia, lekko zaokrąglone kształty jak na stronie szczepu), makiety w `docs/grom/makiety/`.
 
 ## Zasady
 - Jedna najważniejsza akcja: **Zapisz ekipę**. Stały przycisk w nagłówku i w hero.
 - Zawodnik znajduje trasę, termin, cennik i dokumenty w maksymalnie dwóch kliknięciach.
-- Treści dochodzą stopniowo: strona bez danych pokazuje „wkrótce", a nie pustą sekcję.
+- Treści dochodzą stopniowo: strona bez danych pokazuje „wkrótce”, a nie pustą sekcję. Dane z 2025 r. są oznaczone jako „do potwierdzenia”, dopóki ich nie zatwierdzimy (flagi `*_potwierdzone` w `data/grom.yml`).
 - Edycje jako archiwum (I–X), a nie nadpisywanie starych danych.
-- Design: błyskawica jako motyw, kolory z logo (granat, pomarańcz, błękit, żółć); tło i kształty do ustalenia na etapie makiet.
+- Design: błyskawica jako motyw, kolory z logo (granat, pomarańcz, błękit, żółć).
 
 ## Drzewo strony
+Osobnej strony „Rajd” nie ma: jej treść rozdzieliliśmy między Start, Trasy i Dla zawodnika.
 ```
 /grom/                  Start
-├── /grom/rajd/         Rajd (o rajdzie, dzień rajdu, miejsce)
-├── /grom/trasy/        Trasy (krótka, długa, klasyfikacje)
-├── /grom/zapisy/       Zapisy (cennik, wpłata, formularz, dokumenty)
-├── /grom/zawodnik/     Dla zawodnika (co zabrać, harmonogram, dojazd, FAQ)
+├── /grom/trasy/        Trasy (krótka, długa, klasyfikacje, informator)
+├── /grom/zapisy/       Zapisy (kto, cennik, wpłata, formularz, regulamin)
+├── /grom/zawodnik/     Dla zawodnika (co zabrać, dzień rajdu, miejsce i baza, dokumenty, FAQ)
 ├── /grom/wyniki/       Wyniki i ekipy (lista startowa, wyniki, archiwum edycji)
 ├── /grom/przedgrom/    PrzedGROM (trening)
-└── /grom/o-nas/        O nas (organizator, kadra, kontakt)
+└── /grom/o-nas/        O nas (organizator, komenda, kontakt)
 ```
-Nawigacja: Rajd · Trasy · Zapisy · Dla zawodnika · Wyniki · O nas, oraz przycisk **Zapisz ekipę**. PrzedGROM jest linkowany ze Startu i z Zapisów. Stopka: partnerzy, patronaty, media społecznościowe, link do strony szczepu (blekitna14.org).
+Nawigacja: Trasy · Zapisy · Dla zawodnika · Wyniki · O nas, oraz przycisk **Zapisz ekipę**; logo prowadzi na Start. PrzedGROM jest linkowany ze Startu i z Zapisów. Stopka: kontakt, baza, partnerzy, media społecznościowe, link do strony szczepu (blekitna14.org).
 
 ## Strony i zawartość
 | Strona | Zawartość | Źródło treści |
 |---|---|---|
-| **Start** | hero z logo 2027, data i miejsce, odliczanie, „Zapisz ekipę", kafelki liczb (2 trasy, km, limit, ekipa), „Czym jest Grom" (3 zdania), zdjęcia z poprzednich edycji, skrót tras, ścieżka „pierwszy raz? PrzedGROM", partnerzy | stary Grom + nowe |
-| **Rajd** | opis, dyscypliny (bieg na orientację, rower, kajaki, zadania specjalne), jak wygląda dzień, termin, miejsce (Puszcza Notecka), baza (wkrótce), nocleg w bazie | stary `orajdzie` |
-| **Trasy** | karty Krótka / Długa: wiek, dystans, limit czasu, dyscypliny, liczba zadań specjalnych; klasyfikacje Harcerska i OPEN; informator techniczny do pobrania | stary `info` |
-| **Zapisy** | kto może się zgłosić, harmonogram zapisów, cennik w progach terminowych, dane do wpłaty, formularz, regulamin, co wchodzi w wpisowe, newsletter „powiadom mnie" | stary `zgloszenia` |
-| **Dla zawodnika** | co zabrać, harmonogram dnia, dojazd i parking, nocleg, FAQ | nowe (wzór: Tropiciel) |
-| **Wyniki** | lista startowa (przed rajdem), wyniki (po), archiwum edycji I–IX (podstrona na edycję) | stary `wyniki` |
-| **PrzedGROM** | trening: trasa, zasady (3–4 os., min. 1 pełnoletnia, różne płcie), zapisy | stary `przedgrom` |
-| **O nas** | organizator Błękitna XIV, komenda i kadra, kontakt (`blekitnygrom@zhp.net.pl`, telefon) | stary `onas` |
+| **Start** | hero ze zdjęciem i pełną nazwą (X Harcerski Rajd Przygodowy, Błękitny Grom, miejsce, data), „Zapisz ekipę”, krótki opis i odliczanie, dyscypliny (rower, orientacja, kajaki, zadania specjalne) ze zdjęciami, skrót dwóch tras, panorama „Zbierzcie ekipę”, wpisowe „od…”, PrzedGROM | stary Grom + nowe |
+| **Trasy** | dwie trasy (Krótka, Długa): dystans, limit czasu, wiek, etapy, liczba zadań specjalnych; punkty żywieniowe; klasyfikacje Harcerska i Open; dokumenty (informator techniczny) | stary `info`, część `orajdzie` |
+| **Zapisy** | status zapisów i przycisk formularza, „powiadom mnie” (mail), kto może się zgłosić, cennik w progach terminowych, dane do wpłaty, co wchodzi w wpisowe, zasady (skład ekipy, faktura), link do PrzedGROM | stary `zgloszenia` |
+| **Dla zawodnika** | co zabrać, dzień rajdu (harmonogram), miejsce i baza, warunki w bazie, nocleg, dojazd i parking, dokumenty (informator, regulamin), FAQ | stary `orajdzie` + nowe |
+| **Wyniki** | lista startowa (przed rajdem), wyniki 2027 (po), archiwum edycji (karta na edycję z albumem zdjęć; podstrony z wynikami później) | stary `wyniki`, Flickr |
+| **PrzedGROM** | trening: opis, parametry, zasady (3–4 os., min. 1 pełnoletnia, różne płcie), termin i zapisy | stary `przedgrom` |
+| **O nas** | organizator Błękitna XIV, komenda rajdu, kontakt (`blekitnygrom@zhp.net.pl`, telefon, adres), media społecznościowe | stary `onas` |
 
-## Dane (docelowo `data/grom.yml`)
-`edycja` (numer, rok, data, miejsce, baza), `trasy[]` (nazwa, wiek, km, limit, dyscypliny, zadania), `klasyfikacje[]`, `cennik[]` (próg terminu × klasyfikacja × trasa), `zapisy` (od–do, link do formularza), `dokumenty[]` (informator, regulamin), `faq[]`, `kadra[]`, `partnerzy[]` (grupy), `archiwum[]` (edycje z wynikami).
+## Dane (`data/grom.yml`)
+`edycja` (numer, rok, data, miejsce, baza, tytuł), `naglowki` (zdjęcie nagłówka każdej podstrony), `dyscypliny[]`, `trasy[]` (dystans, limit, wiek, etapy, zadania), `klasyfikacje[]`, `zapisy` (status, formularz, progi i cennik, wpłata, w wpisowym, zasady), `zawodnik` (pakowanie, dzień, miejsce, dokumenty), `faq[]`, `przedgrom`, `wyniki` (lista startowa, wyniki), `archiwum[]` (edycje z id albumu Flickra), `o_nas` (opis, komenda), `kontakt`, `partnerzy[]`.
+
+## Stan wdrożenia (wersja 0.1)
+Wszystkie strony z drzewa są zrobione w układzie „Kadry”. Wiele treści to dane z 2025 r. oznaczone „do potwierdzenia” albo „wkrótce”.
+Jeszcze nie ma: podstron z wynikami poszczególnych edycji (jest karta z albumem), list startowych (czekamy na zapisy), formularza „powiadom mnie” z zapisem adresów (jest link mailowy), zdjęć w wyższej rozdzielczości.
 
 ## Otwarte
 - baza rajdu, ceny i terminy zapisów 2027 (do uzupełnienia),
-- czy PrzedGROM wraca w 2027,
-- zdjęcia z poprzednich edycji (kto dostarcza),
-- link do formularza zgłoszeniowego i dane do wpłaty.
+- czy PrzedGROM wraca w 2027 (strona ma flagę `przedgrom.potwierdzony`),
+- zdjęcia z poprzednich edycji (kto dostarcza, w jakiej jakości),
+- link do formularza zgłoszeniowego i dane do wpłaty,
+- skład komendy 2027 i lista partnerów (dziś skład z 2025 r.),
+- daty i miejsca edycji I–III do archiwum.

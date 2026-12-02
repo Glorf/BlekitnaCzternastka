@@ -108,11 +108,50 @@ def procent():
     return render_template("procent.html", page="procent")
 
 
+def _grom_page(page, **extra):
+    """Wspólny kontekst podstron Gromu: dane z data/grom.yml i klucz aktywnej pozycji menu."""
+    grom = load_grom()
+    return render_template(f"grom/{page}.html", grom=grom, page=page, **extra)
+
+
 @app.route("/grom/")
 def grom_start():
+    dni = max(0, (load_grom()["edycja"]["data"] - datetime.date.today()).days)
+    return _grom_page("start", dni=dni)
+
+
+@app.route("/grom/trasy/")
+def grom_trasy():
+    return _grom_page("trasy")
+
+
+@app.route("/grom/zapisy/")
+def grom_zapisy():
+    return _grom_page("zapisy")
+
+
+@app.route("/grom/zawodnik/")
+def grom_zawodnik():
+    return _grom_page("zawodnik")
+
+
+@app.route("/grom/wyniki/")
+def grom_wyniki():
     grom = load_grom()
-    dni = max(0, (grom["edycja"]["data"] - datetime.date.today()).days)
-    return render_template("grom/start.html", grom=grom, dni=dni)
+    albumy = {a["id"]: a for a in flickr.load()}
+    for e in grom["archiwum"]:
+        e["album"] = albumy.get(str(e.get("flickr_id")))
+    return render_template("grom/wyniki.html", grom=grom, page="wyniki")
+
+
+@app.route("/grom/przedgrom/")
+def grom_przedgrom():
+    return _grom_page("przedgrom")
+
+
+@app.route("/grom/o-nas/")
+def grom_o_nas():
+    return _grom_page("o_nas")
 
 
 if __name__ == "__main__":

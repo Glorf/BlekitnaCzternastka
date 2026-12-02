@@ -1,0 +1,46 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% set p = grom.przedgrom %}
+{% block title %}PrzedGROM | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}PrzedGROM: krótki trening z rowerem i biegiem na orientację przed Błękitnym Gromem.{% endblock %}
+
+{% block content %}
+  {{ naglowek('przedgrom', 'PrzedGROM', 'Trening przed prawdziwym Gromem.') }}
+
+  <section>
+    <div class="wrap">
+      <div class="tresc">{% for t in p.strona_opis %}<p>{{ t }}</p>{% endfor %}</div>
+      {% if not p.potwierdzony %}<p class="uwaga">Nie ogłosiliśmy jeszcze, czy PrzedGROM odbędzie się w {{ grom.edycja.rok }}. Parametry poniżej są z edycji 2025.</p>{% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Trasa</h2>
+      <dl class="fakty">
+        {% for x in p.parametry %}<dt>{{ x.nazwa }}</dt><dd>{{ x.wartosc }}</dd>{% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Termin i miejsce</h2>
+      <p class="mu">{% if p.termin %}{{ p.termin }}{% else %}Termin {{ wkrotce() }}{% endif %}{% if p.miejsce %} · {{ p.miejsce }}{% endif %}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Zasady</h2>
+      <ul class="punkty">{% for z in p.zasady %}<li>{{ z }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Zapisy</h2>
+      <p class="wiecej">{% if p.url %}<a class="btn" href="{{ p.url }}">Zgłoś się na trening</a>{% else %}<span class="btn off" aria-disabled="true">Formularz wkrótce</span>{% endif %}</p>
+    </div>
+  </section>
+{% endblock %}

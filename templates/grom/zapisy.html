@@ -1,0 +1,88 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% set z = grom.zapisy %}
+{% block title %}Zapisy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Zapisy na Błękitny Grom {{ grom.edycja.rok }}: kto może się zgłosić, cennik, wpłata i formularz.{% endblock %}
+
+{% block content %}
+  {{ naglowek('zapisy', 'Zapisz ekipę', 'Zapisy otwarte' ~ (' do ' ~ z.do if z.do else '') if z.otwarte else 'Zapisy ruszą wkrótce.') }}
+
+  <section>
+    <div class="wrap">
+      {% if z.harmonogram %}<p class="wstep">Zapisy trwają {{ z.harmonogram }}.</p>{% endif %}
+      <p class="wiecej">
+        {% if z.otwarte and z.formularz %}<a class="btn" href="{{ z.formularz }}">Formularz zgłoszeniowy</a>
+        {% else %}<span class="btn off" aria-disabled="true">Formularz wkrótce</span>{% endif %}
+        <a class="link" href="mailto:{{ grom.kontakt.email }}?subject=Powiadom%20mnie%20o%20zapisach%20na%20Grom%20{{ grom.edycja.rok }}">Powiadom mnie o starcie zapisów</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Kto może się zgłosić?</h2>
+      <div class="tresc">{% for p in z.kto %}<p>{{ p }}</p>{% endfor %}</div>
+    </div>
+  </section>
+
+  <section id="cennik">
+    <div class="wrap">
+      <h2>Wpisowe</h2>
+      <p class="mu">Za jednego uczestnika. Im wcześniejsza wpłata, tym taniej.</p>
+      <div class="przewijana">
+        <table class="cennik">
+          <thead>
+            <tr>
+              <th scope="col">Klasyfikacja i trasa</th>
+              {% for p in z.progi %}<th scope="col">{{ p.nazwa }}<small>{{ 'do ' ~ p.termin if p.termin else 'termin wkrótce' }}</small></th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in z.cennik %}
+            <tr><th scope="row">{{ r.klasyfikacja }} · {{ r.trasa }}</th>{% for c in r.ceny %}<td>{{ c }} zł</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if not z.cena_potwierdzona %}<p class="mu przypis">Kwoty z edycji 2025, poglądowo. Cennik {{ grom.edycja.rok }} i terminy progów podamy przed otwarciem zapisów.</p>{% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Wpłata</h2>
+      {% if z.wplata.konto %}
+      <dl class="fakty">
+        {% if z.wplata.odbiorca %}<dt>Odbiorca</dt><dd>{{ z.wplata.odbiorca }}</dd>{% endif %}
+        <dt>Numer konta</dt><dd>{{ z.wplata.konto }}</dd>
+        {% if z.wplata.tytul %}<dt>Tytuł przelewu</dt><dd>{{ z.wplata.tytul }}</dd>{% endif %}
+      </dl>
+      {% else %}
+      <p class="mu">Dane do wpłaty podamy po otwarciu zapisów. {{ wkrotce() }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Co wchodzi w wpisowe</h2>
+      <ul class="punkty dwie">{% for w in z.w_wpisowym %}<li>{{ w }}</li>{% endfor %}</ul>
+      {% if not z.cena_potwierdzona %}<p class="mu przypis">Zakres z edycji 2025, do potwierdzenia.</p>{% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Zasady</h2>
+      <ul class="punkty">{% for w in z.zasady %}<li>{{ w }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pierwszy raz?</h2>
+      <p class="mu">Przed Gromem możecie sprawdzić się na krótkim treningu.</p>
+      <p class="wiecej"><a class="link" href="{{ url_for('grom_przedgrom') }}">O PrzedGROM</a></p>
+    </div>
+  </section>
+{% endblock %}
