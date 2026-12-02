@@ -1,0 +1,78 @@
+# Błękitny Grom: treść strony rajdu (/grom/). Edytuj tutaj, nie w szablonach.
+# Uwaga: tekst zawierający ": " trzeba ująć w cudzysłów (test to wyłapie).
+# Wszystko, czego jeszcze nie wiemy, zostaw puste (null lub ""): strona pokaże „wkrótce”.
+
+edycja:
+  numer: X                    # rzymski numer edycji
+  rok: 2027
+  data: 2027-04-10            # do odliczania; format RRRR-MM-DD
+  data_tekst: 10 kwietnia 2027
+  miejsce: Puszcza Notecka
+  baza: null                  # np. "Świetlica wiejska w Prusinowie"; puste = "wkrótce"
+  nazwa: Harcerski Rajd Przygodowy
+  tytul: Błękitny Grom
+  zdjecie_glowne: rowery.jpg  # plik z static/grom/img/
+
+wstep: >-
+  Błękitny Grom to harcerski rajd przygodowy. Macie mapę, limit czasu i własne mięśnie.
+  Drogę na metę wybieracie sami.
+ekipa: ekipy 3–4 osobowe, od 13 lat
+
+dyscypliny:
+  - nazwa: Rower
+    opis: Leśne drogi i piach między punktami.
+    zdjecie: wheelie.jpg
+    alt: Rowerzystka na leśnej drodze
+  - nazwa: Orientacja
+    opis: Pieszo, z mapą i kompasem, od lampionu do lampionu.
+    zdjecie: lampion.jpg
+    alt: Lampion zawieszony w oknie opuszczonego budynku
+  - nazwa: Kajaki
+    opis: Sprzęt i kapoki czekają na brzegu.
+    zdjecie: kajak.jpg
+    alt: Dwie osoby w kajaku na jeziorze
+  - nazwa: Zadania specjalne
+    opis: Liny, ścianka, łamigłówki. Reszta to niespodzianka.
+    zdjecie: przeprawa.jpg
+    alt: Zawodnik na przeprawie linowej z rowerem
+
+# Parametry z edycji 2025, do potwierdzenia przed publikacją. Ustaw potwierdzone: true,
+# gdy będą aktualne, a znikną dopiski „do potwierdzenia”.
+trasy_potwierdzone: false
+trasy:
+  - nazwa: Krótka
+    km: 35
+    limit: 8 godzin
+    wiek: od 13 lat
+    zadania: 1–2 zadania specjalne
+  - nazwa: Długa
+    km: 80
+    limit: 12 godzin
+    wiek: od 16 lat
+    zadania: 4 zadania specjalne
+klasyfikacje: Obie trasy w klasyfikacji Harcerskiej i Open.
+
+zapisy:
+  otwarte: false              # true, gdy ruszą zapisy
+  do: null                    # np. "9 marca"; wyświetlane przy otwartych zapisach
+  formularz: null             # adres formularza; puste = przycisk „wkrótce”
+  tytul: Zbierzcie ekipę
+  cena_od: 100                # zł za osobę, najniższy próg
+  cena_potwierdzona: false    # false = dopisek, że to kwota z 2025 r.
+  cennik_url: null
+
+przedgrom:
+  tytul: Pierwszy raz? Przyjdźcie na PrzedGROM
+  opis: Krótki trening z rowerem i mapą. Termin 2027 wkrótce.
+  url: null
+  zdjecie: scianka.jpg
+  alt: Zawodnicy przy ściance wspinaczkowej
+
+panorama: kajaki-z-gory.jpg
+
+kontakt:
+  organizator: Błękitna Czternastka
+  email: blekitnygrom@zhp.net.pl
+  telefon: "+48 603 396 144"
+
+partnerzy: []                 # lista nazw; puste = „wkrótce”

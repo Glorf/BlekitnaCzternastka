@@ -16,6 +16,9 @@ ROOT = Path(__file__).parent
 DEMO = "--demo" in sys.argv
 
 # Stare podstrony, które muszą nadal działać pod swoimi adresami (tylko pełna strona).
+# Uwaga: nowa strona Gromu (/grom/ z app.py) jest generowana, ale w pełnym buildzie stary grom/
+# kopiowany poniżej nadpisuje jej index.html, więc do przełączenia na żywo zostaje stara.
+# Nowa jest widoczna w wersji demo (/demo/grom/).
 KEEP = ["grom"]  # archiwum/ to teraz podstrona z app.py (ten sam adres)
 EXTRA = ["CNAME", ".nojekyll", "favicon.ico"]
 

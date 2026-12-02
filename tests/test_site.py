@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app import app, load_site  # noqa: E402
+from app import app, load_grom, load_site  # noqa: E402
 
-PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/"]
+PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/"]
 
 
 class DataTests(unittest.TestCase):
@@ -85,6 +85,57 @@ class PageTests(unittest.TestCase):
         self.assertIn("Najczęstsze pytania", self.client.get("/kontakt/").get_data(as_text=True))
         html = self.client.get("/procent/").get_data(as_text=True)
         self.assertIn(load_site()["procent"]["krs"], html)
+
+
+class GromTests(unittest.TestCase):
+    """Strona rajdu /grom/ i jej dane (data/grom.yml)."""
+
+    def setUp(self):
+        self.grom = load_grom()
+        self.client = app.test_client()
+
+    def test_texts_are_strings(self):
+        g = self.grom
+        for t in [g["wstep"], g["ekipa"], g["edycja"]["tytul"], g["edycja"]["nazwa"], g["klasyfikacje"]]:
+            self.assertIsInstance(t, str)
+        for d in g["dyscypliny"]:
+            self.assertIsInstance(d["opis"], str, d["nazwa"])
+        for t in g["trasy"]:
+            for k in ("limit", "wiek", "zadania"):
+                self.assertIsInstance(t[k], str, t["nazwa"])
+            self.assertIsInstance(t["km"], (int, float), t["nazwa"])
+
+    def test_images_exist(self):
+        g = self.grom
+        files = [g["edycja"]["zdjecie_glowne"], g["panorama"], g["przedgrom"]["zdjecie"]]
+        files += [d["zdjecie"] for d in g["dyscypliny"]]
+        for name in files:
+            self.assertTrue((ROOT / "static/grom/img" / name).exists(), name)
+
+    def test_page_shows_core_info(self):
+        html = self.client.get("/grom/").get_data(as_text=True)
+        e = self.grom["edycja"]
+        for text in [e["data_tekst"], e["miejsce"], e["tytul"], f'{e["numer"]} {e["nazwa"]}', "Zapisz ekipę"]:
+            self.assertIn(text, html)
+        for t in self.grom["trasy"]:
+            self.assertIn(f'{t["km"]} km', html)
+        for d in self.grom["dyscypliny"]:
+            self.assertIn(d["nazwa"], html)
+
+    def test_missing_data_shows_soon(self):
+        """Bez linku do formularza i bazy strona pokazuje „wkrótce”, a przycisk nie prowadzi donikąd."""
+        g = self.grom
+        if not g["zapisy"]["formularz"]:
+            self.assertIn("Zapisy ruszą wkrótce", self.client.get("/grom/").get_data(as_text=True))
+        if not g["edycja"]["baza"]:
+            self.assertIn("Baza rajdu: wkrótce", self.client.get("/grom/").get_data(as_text=True))
+
+    def test_assets_and_anchors_resolve(self):
+        html = self.client.get("/grom/").get_data(as_text=True)
+        for url in re.findall(r"url\('(/[^']+)'\)", html):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        for anchor in re.findall(r'href="#([^"]+)"', html):
+            self.assertIn(f'id="{anchor}"', html, anchor)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 
 Cała treść do aktualizowania (drużyny, kontakty, obozy) jest w data/site.yml.
 """
+import datetime
 import random
 import re
 from pathlib import Path
@@ -18,6 +19,12 @@ app = Flask(__name__)
 
 def load_site():
     with open(ROOT / "data" / "site.yml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def load_grom():
+    """Treść strony rajdu Błękitny Grom (data/grom.yml)."""
+    with open(ROOT / "data" / "grom.yml", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -99,6 +106,13 @@ def archiwum():
 @app.route("/procent/")
 def procent():
     return render_template("procent.html", page="procent")
+
+
+@app.route("/grom/")
+def grom_start():
+    grom = load_grom()
+    dni = max(0, (grom["edycja"]["data"] - datetime.date.today()).days)
+    return render_template("grom/start.html", grom=grom, dni=dni)
 
 
 if __name__ == "__main__":
