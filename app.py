@@ -160,9 +160,6 @@ def grom_wyniki():
     return render_template("grom/wyniki.html", grom=grom, page="wyniki")
 
 
-@app.route("/grom/przedgrom/")
-def grom_przedgrom():
-    return _grom_page("przedgrom")
 
 
 @app.route("/grom/o-nas/")

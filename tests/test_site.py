@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from app import app, load_grom, load_site  # noqa: E402
 
 PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/", "/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/",
-         "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
+         "/grom/zawodnik/", "/grom/wyniki/", "/grom/o-nas/"]
 
 
 class DataTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class PageTests(unittest.TestCase):
         self.assertIn(load_site()["procent"]["krs"], html)
 
 
-GROM_PAGES = ["/grom/", "/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
+GROM_PAGES = ["/grom/", "/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/o-nas/"]
 
 
 class GromTests(unittest.TestCase):
@@ -112,6 +112,7 @@ class GromTests(unittest.TestCase):
             for k in ("limit", "wiek", "zadania"):
                 self.assertIsInstance(t[k], str, t["nazwa"])
             self.assertIsInstance(t["km"], (int, float), t["nazwa"])
+            self.assertEqual(sum(t["km_etapow"].values()), t["km"], f'{t["nazwa"]}: długości etapów powinny dawać razem km trasy')
             self.assertTrue(all(isinstance(x, str) for x in t["etapy"]), t["nazwa"])
         for k in g["klasyfikacje"]:
             self.assertIsInstance(k["opis"], str, k["nazwa"])
@@ -123,22 +124,26 @@ class GromTests(unittest.TestCase):
             self.assertTrue(all(isinstance(x, str) for x in s["tekst"]), s["tytul"])
         for d in g["zawodnik"]["dzien"]:
             self.assertIsInstance(d["co"], str)
-        for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"], g["przedgrom"]["zasady"],
-                    g["przedgrom"]["strona_opis"], g["o_nas"]["opis"], g["zawodnik"]["warunki"], g["zawodnik"]["pakowanie"]):
+        for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"],
+                    g["o_nas"]["opis"], g["zawodnik"]["warunki"], g["zawodnik"]["pakowanie"]):
             self.assertTrue(all(isinstance(x, str) for x in lst), lst)
 
     def test_price_table_matches_deadlines(self):
         z = self.grom["zapisy"]
         for r in z["cennik"]:
             self.assertEqual(len(r["ceny"]), len(z["progi"]), r)
+        dni = [p["do"] for p in z["progi"] if p.get("do")]
+        self.assertEqual(dni, sorted(dni), "terminy progów muszą rosnąć")
+        for p in z["progi"]:
+            if p.get("do"):
+                self.assertTrue(p.get("termin"), f'{p["nazwa"]}: jest data „do”, brak tekstu terminu')
         trasy = {t["nazwa"] for t in self.grom["trasy"]}
         self.assertTrue({r["trasa"] for r in z["cennik"]} <= trasy)
 
     def test_images_exist(self):
         g = self.grom
-        files = [g["edycja"]["zdjecie_glowne"], g["panorama"], g["przedgrom"]["zdjecie"]]
+        files = [g["edycja"]["zdjecie_glowne"], g["panorama"]]
         files += [d["zdjecie"] for d in g["dyscypliny"]] + [n["plik"] for n in g["naglowki"].values()]
-        files += [m["plik"] for m in g["mapy"]["obrazy"]]
         for name in files:
             self.assertTrue((ROOT / "static/grom/img" / name).exists(), name)
 
@@ -172,7 +177,7 @@ class GromTests(unittest.TestCase):
         self.assertEqual(html.count('class="hx" href="/grom/trasy/"'), len(g["dyscypliny"]))
         for text in ["Na orientację", f'{len(g["klasyfikacje"])} kategorie', f'{len(g["trasy"])} długości tras']:
             self.assertIn(text, html)
-        for url in ["/grom/trasy/", "/grom/pierwszy-raz/", "/grom/wyniki/#archiwum", "/grom/zawodnik/", "/grom/zapisy/", "/grom/przedgrom/"]:
+        for url in ["/grom/trasy/", "/grom/pierwszy-raz/", "/grom/wyniki/#archiwum", "/grom/zawodnik/", "/grom/zapisy/"]:
             self.assertIn(f'href="{url}"', html, url)
         self.assertEqual(html.count('aria-controls="odp-'), len(g["faq"]))
         for q in g["faq"]:
@@ -195,12 +200,8 @@ class GromTests(unittest.TestCase):
         for s in self.grom["pierwszy_raz"]["sekcje"]:
             self.assertIn(s["tytul"], html)
 
-    def test_archive_page_has_maps_and_tracking(self):
-        html = self.html("/grom/wyniki/")
-        for m in self.grom["mapy"]["obrazy"]:
-            self.assertIn(m["plik"], html)
-        self.assertIn(self.grom["sledzgps"]["url"], html)
-        self.assertIn(self.grom["mapy"]["obrazy"][0]["plik"], self.html("/grom/trasy/"))
+    def test_archive_page_has_tracking(self):
+        self.assertIn(self.grom["sledzgps"]["url"], self.html("/grom/wyniki/"))
 
     def test_subpages_show_their_content(self):
         g = self.grom
@@ -218,8 +219,6 @@ class GromTests(unittest.TestCase):
             self.assertIn(f'{e["numer"]} edycja', wyniki)
         for k in g["o_nas"]["komenda"]:
             self.assertIn(k["imie"], self.html("/grom/o-nas/"))
-        for x in g["przedgrom"]["parametry"]:
-            self.assertIn(x["nazwa"], self.html("/grom/przedgrom/"))
 
     def test_missing_data_shows_soon(self):
         """Bez linku do formularza, bazy i listy startowej strona pokazuje „wkrótce”, a przycisk nie prowadzi donikąd."""

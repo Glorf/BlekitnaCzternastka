@@ -1,5 +1,5 @@
 {% extends "grom/base.html" %}
-{% from "grom/_makra.html" import naglowek, wkrotce, schematy with context %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
 {% set w = grom.wyniki %}
 {% block title %}Wyniki i ekipy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
 {% block desc %}Lista startowa i wyniki Błękitnego Gromu oraz archiwum poprzednich edycji ze zdjęciami.{% endblock %}
@@ -53,13 +53,6 @@
         {% endfor %}
       </div>
       <p class="mu przypis">{{ grom.archiwum_uwaga }} Wyniki poszczególnych edycji dodamy do kart.</p>
-    </div>
-  </section>
-
-  <section id="mapy">
-    <div class="wrap">
-      <h2>Mapy tras z {{ grom.mapy.rok }} r.</h2>
-      {{ schematy() }}
     </div>
   </section>
 

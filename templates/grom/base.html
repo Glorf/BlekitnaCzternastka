@@ -45,7 +45,7 @@
       <p>{{ grom.kontakt.adres }}</p>
     </div>
     <div>
-      <p>Baza rajdu: {{ grom.edycja.baza or 'wkrótce' }}</p>
+      <p>Baza rajdu: {{ grom.edycja.baza_krotko or grom.edycja.baza or 'wkrótce' }}</p>
       <p>Partnerzy: {{ grom.partnerzy|join(', ') if grom.partnerzy else 'wkrótce' }}</p>
       <p class="soc"><a href="{{ grom.kontakt.facebook }}" title="Facebook Gromu" aria-label="Facebook Gromu"><i class="fa fa-facebook" aria-hidden="true"></i></a><a href="{{ grom.kontakt.instagram }}" title="Instagram Gromu" aria-label="Instagram Gromu"><i class="fa fa-instagram" aria-hidden="true"></i></a><a href="{{ site.linki.flickr }}" title="Zdjęcia na Flickrze" aria-label="Zdjęcia na Flickrze"><i class="fa fa-flickr" aria-hidden="true"></i></a></p>
     </div>

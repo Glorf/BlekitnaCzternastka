@@ -9,7 +9,8 @@ edycja:
   data: 2027-04-10            # do odliczania; format RRRR-MM-DD
   data_tekst: 10 kwietnia 2027
   miejsce: Puszcza Notecka
-  baza: null                  # np. "Świetlica wiejska w Prusinowie"; puste = "wkrótce"
+  baza: Szkoła Podstawowa im. Agnieszki Bartol, Chojno-Wieś 79, 64-510 Chojno-Wieś   # puste = "wkrótce"
+  baza_krotko: Szkoła Podstawowa w Chojno-Wieś   # w stopce
   nazwa: Harcerski Rajd Przygodowy
   tytul: Błękitny Grom
   zdjecie_glowne: start-2025.jpg  # plik z static/grom/img/
@@ -20,15 +21,13 @@ naglowki:
   zapisy: {plik: start.jpg, poz: center 40%}
   zawodnik: {plik: zawodnik-2025.jpg, poz: center 40%, wys: 75vh}   # wys: wysokość nagłówka, wyższy = mniej przybliżone zdjęcie
   wyniki: {plik: wyniki-2023.jpg, poz: center 50%, wys: 75vh}
-  przedgrom: {plik: scianka.jpg, poz: center 40%}
   o_nas: {plik: ekipa.jpg, poz: center 25%}
   pierwszy_raz: {plik: pierwszy-raz-2025.jpg, poz: center 75%}
 
 panorama: kajaki-z-gory.jpg   # zdjęcie sekcji „Zbierzcie ekipę” na Starcie
 
 wstep: >-
-  Błękitny Grom to harcerski rajd przygodowy. Macie mapę, limit czasu i własne mięśnie.
-  Zadanie: dotrzeć na metę w ekipie.
+  Błękitny Grom to harcerski rajd przygodowy, w którym wygrywa nie najszybsza drużyna, tylko ta, która najlepiej łączy kondycję, nawigację i współpracę.
 ekipa: ekipy 3–4 osobowe, od 13 lat
 orientacja_opis: Rajd prowadzi przez las z mapą w ręku. Nawigacja to połowa przygody.
 
@@ -39,22 +38,26 @@ galeria:
 
 dyscypliny:
   - nazwa: Bieg na orientację
+    ikona: orientacja   # symbol na stronie Trasy
     opis: Pieszo, z mapą i kompasem, od lampionu do lampionu.
     zdjecie: orientacja-2023.jpg
     poz: 62% 50%   # kadr zdjęcia w sześciokącie (x y)
     alt: Uczestniczka przy lampionie ustawionym w błocie
   - nazwa: Kajak
+    ikona: kajak   # symbol na stronie Trasy
     opis: Sprzęt i kapoki czekają na brzegu.
     zdjecie: kajaki-2025.jpg
     poz: 78% 50%
     alt: Ekipy w kajakach na jeziorze
   - nazwa: Rower
+    ikona: rower   # symbol na stronie Trasy
     opis: Leśne drogi i piach między punktami.
     zdjecie: rower-2019.jpg
     poz: 50% 20%
     rozm: auto 160%   # przybliżenie, żeby rowerzyści były pod napisem
     alt: Trzech rowerzystów na leśnej drodze
   - nazwa: Zadania specjalne
+    ikona: zadania   # symbol na stronie Trasy
     opis: Liny, ścianka, łamigłówki. Reszta to niespodzianka.
     zdjecie: zadania-2025.jpg
     poz: 0% 50%
@@ -65,17 +68,19 @@ trasy_potwierdzone: false
 trasy:
   - nazwa: Krótka
     km: 35
+    km_etapow: {orientacja: 7, kajak: 3, rower: 25}   # szacunek na podstawie poprzednich edycji, razem = km
     limit: 8 godzin
     wiek: od 13 lat
     zadania: 1–2 zadania specjalne
     etapy: [trasa rowerowa, bieg pieszy na orientację, trasa kajakowa na jeziorze]
   - nazwa: Długa
     km: 80
+    km_etapow: {orientacja: 15, kajak: 5, rower: 60}
     limit: 12 godzin
     wiek: od 16 lat
     zadania: 4 zadania specjalne
     etapy: [trasa rowerowa, bieg pieszy na orientację, trasa kajakowa na jeziorze]
-trasy_dodatkowo: Na trasie czekają punkty żywieniowe z wodą i przekąskami. Schematy i dokładne długości tras podamy w informatorze technicznym.
+trasy_dodatkowo: Na trasie czekają punkty żywieniowe z wodą i przekąskami. Długości etapów są orientacyjne i wynikają z poprzednich edycji. Dokładne parametry tras opublikujemy w informatorze technicznym.
 klasyfikacje:
   - nazwa: Harcerska
     skrot: dla harcerzy i skautów do 21 lat
@@ -94,10 +99,10 @@ zapisy:
     - Zapraszamy harcerzy i skautów ze wszystkich organizacji oraz osoby niezrzeszone od 13 lat.
     - Aby wystartować, potrzebujecie od 3 do 4 osób. Pełne warunki uczestnictwa będą w regulaminie.
   cena_potwierdzona: false    # false = dopisek, że to kwoty z 2025 r.
-  progi:                      # terminy wpłat; null = „termin wkrótce”
-    - {nazwa: I próg, termin: null}
-    - {nazwa: II próg, termin: null}
-    - {nazwa: III próg, termin: null}
+  progi:                      # termin: tekst na stronie; do: ostatni dzień progu (RRRR-MM-DD), po nim próg jest przekreślany, a pierwszy nieprzeminięty podświetlany. null = „termin wkrótce”
+    - {nazwa: I próg, termin: null, do: null}
+    - {nazwa: II próg, termin: null, do: null}
+    - {nazwa: III próg, termin: null, do: null}
   cennik:                     # zł za osobę, w kolejności progów
     - {klasyfikacja: Harcerska, trasa: Krótka, ceny: [100, 110, 135]}
     - {klasyfikacja: Harcerska, trasa: Długa, ceny: [150, 160, 180]}
@@ -166,32 +171,10 @@ faq:
     odpowiedz: Na trasie czekają punkty żywieniowe z wodą i przekąskami, a w bazie ciepły posiłek po powrocie. Resztę organizujecie sami.
   - pytanie: Czy można nocować w bazie?
     krotko: Nocleg?
-    odpowiedz: W poprzedniej edycji tak, w warunkach polowych. Zasady na 2027 podamy razem z adresem bazy.
+    odpowiedz: Tak, będzie możliwość noclegu w bazie rajdu w warunkach polowych. Zachęcamy do skorzystania!
   - pytanie: Czy damy radę, jeśli nigdy nie byliśmy na rajdzie przygodowym?
     krotko: Pierwszy raz?
-    odpowiedz: Zapraszamy także ekipy, które jeszcze nigdy nie startowały w rajdzie przygodowym. Zajrzyjcie na stronę „Pierwszy raz”, a przed startem możecie sprawdzić się na PrzedGROM, jeśli się odbędzie.
-
-przedgrom:
-  potwierdzony: false         # true, gdy PrzedGROM 2027 jest pewny
-  tytul: Pierwszy raz? Przyjdźcie na PrzedGROM
-  opis: Krótki trening z rowerem i mapą. Termin 2027 wkrótce.
-  zdjecie: scianka.jpg
-  alt: Zawodnicy przy ściance wspinaczkowej
-  url: null
-  strona_opis:
-    - PrzedGROM to krótki rajd rowerowy połączony z biegiem na orientację, dobry sprawdzian przed prawdziwym Gromem. Trasa prowadzi przez las i zajmuje około 2–3 godzin.
-  parametry:                  # z edycji 2025
-    - {nazwa: Rower, wartosc: ok. 10 km}
-    - {nazwa: Bieg na orientację, wartosc: "3–5 km, 5–8 punktów kontrolnych"}
-    - {nazwa: Zadania specjalne, wartosc: jedno}
-    - {nazwa: Czas, wartosc: "2–3 godziny"}
-  zasady:
-    - Zespoły liczą od 3 do 4 osób.
-    - W zespole musi być co najmniej jedna osoba pełnoletnia i jedna osoba innej płci niż reszta.
-    - Przy starcie rodzin organizator może obniżyć dolną granicę wieku.
-    - Organizator może dopuścić zespoły, które nie spełniają tych warunków, bo to trening.
-  termin: null                # np. "15 marca 2027"
-  miejsce: null               # w 2025: zachodni klin zieleni Poznania, okolice jeziora Rusałka
+    odpowiedz: Zapraszamy także ekipy, które jeszcze nigdy nie startowały w rajdzie przygodowym. Zajrzyjcie na stronę „Pierwszy raz”.
 
 wyniki:
   lista_startowa: []          # {nazwa, osoby, srodowisko, miasto, trasa, klasyfikacja}
@@ -205,12 +188,6 @@ archiwum:
   - {numer: VI, rok: 2016, flickr_id: "72157666137126846"}
   - {numer: V, rok: 2015, flickr_id: "72157664163147029"}
   - {numer: IV, rok: 2014, flickr_id: "72157713833367823"}
-mapy:
-  rok: 2023
-  opis: Przykładowe schematy tras z edycji 2023. Trasy 2027 będą inne, ale tak właśnie wyglądają schematy, które dostaniecie przed startem.
-  obrazy:
-    - {plik: schemat-krotka-2023.jpg, alt: "Schemat trasy krótkiej z 2023 r.: start i meta, dwa przepaki A i B, odcinki rowerowe, bieg i kajaki", podpis: Trasa krótka (2023)}
-    - {plik: schemat-dluga-2023.jpg, alt: "Schemat trasy długiej z 2023 r.: start i meta, dwa przepaki A i B, odcinki rowerowe, bieg i kajaki", podpis: Trasa długa (2023)}
 sledzgps:
   nazwa: ŚledźGPS
   url: https://sledzgps.pl/
@@ -225,15 +202,15 @@ o_nas:
     - Kadra rajdu to wędrownicy i instruktorzy pełni zapału.
   komenda_potwierdzona: false # skład z 2025 r.
   komenda:
-    - {rola: komendant, imie: phm. Jakub Cichy}
-    - {rola: zastępca komendanta ds. tras, imie: pwd. Marcin Kniat}
-    - {rola: szefowa biura, imie: phm. Dominika Sagalara}
+    - {rola: komendant, imie: phm. Jan Dobek}
+    - {rola: zastępca komendanta ds. tras, imie: phm. Jakub Cichy}
+    - {rola: szef biura, imie: phm. Marcin Kniat}
 
 kontakt:
   organizator: Błękitna Czternastka
   adres: ul. Bukowska 16, 60-809 Poznań
   email: blekitnygrom@zhp.net.pl
-  telefon: "+48 603 396 144"
+  telefon: "+48 609 016 521"
   facebook: https://www.facebook.com/blekitnygrom/
   instagram: https://www.instagram.com/blekitnygrom/
 
@@ -261,5 +238,5 @@ pierwszy_raz:
         - Jeśli startujecie pierwszy raz, wybierzcie trasę krótką. Długa jest dla ekip, które mają już doświadczenie w jeździe, biegu i nawigacji.
     - tytul: Jak się przygotować?
       tekst:
-        - Poćwiczcie jazdę na rowerze w terenie, bieg z mapą (na przykład na zawodach na orientację) i współpracę w ekipie. Dobrym sprawdzianem jest PrzedGROM.
+        - Poćwiczcie jazdę na rowerze w terenie, bieg z mapą (na przykład na zawodach na orientację) i współpracę w ekipie.
         - Co zabrać na rajd, sprawdzicie na stronie dla zawodnika, a szczegółowe wyposażenie poda informator techniczny.

@@ -21,4 +21,17 @@
     });
   }
   if (przyciski.length) wybierz(przyciski[0]);
+  // Progi cennika: przeminięte przekreślone, pierwszy nieprzeminięty podświetlony.
+  document.querySelectorAll('table[data-progi]').forEach(function (tab) {
+    var teraz = new Date();
+    var biezacy = null;
+    tab.querySelectorAll('thead th[data-do]').forEach(function (th) {
+      var p = th.dataset.do.split('-').map(Number);
+      var koniec = new Date(p[0], p[1] - 1, p[2], 23, 59, 59);
+      var klasa = null;
+      if (teraz > koniec) klasa = 'minal';
+      else if (biezacy === null) { biezacy = th.dataset.prog; klasa = 'aktualny'; }
+      if (klasa) tab.querySelectorAll('[data-prog="' + th.dataset.prog + '"]').forEach(function (c) { c.classList.add(klasa); });
+    });
+  });
 })();

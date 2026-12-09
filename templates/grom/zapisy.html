@@ -1,5 +1,5 @@
 {% extends "grom/base.html" %}
-{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% from "grom/_makra.html" import naglowek, wkrotce, cennik_tabela with context %}
 {% set z = grom.zapisy %}
 {% block title %}Zapisy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
 {% block desc %}Zapisy na Błękitny Grom {{ grom.edycja.rok }}: kto może się zgłosić, cennik, wpłata i formularz.{% endblock %}
@@ -29,22 +29,7 @@
     <div class="wrap">
       <h2>Wpisowe</h2>
       <p class="mu">Za jednego uczestnika. Im wcześniejsza wpłata, tym taniej.</p>
-      <div class="przewijana">
-        <table class="cennik">
-          <thead>
-            <tr>
-              <th scope="col">Klasyfikacja i trasa</th>
-              {% for p in z.progi %}<th scope="col">{{ p.nazwa }}<small>{{ 'do ' ~ p.termin if p.termin else 'termin wkrótce' }}</small></th>{% endfor %}
-            </tr>
-          </thead>
-          <tbody>
-            {% for r in z.cennik %}
-            <tr><th scope="row">{{ r.klasyfikacja }} · {{ r.trasa }}</th>{% for c in r.ceny %}<td>{{ c }} zł</td>{% endfor %}</tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-      {% if not z.cena_potwierdzona %}<p class="mu przypis">Kwoty z edycji 2025, poglądowo. Cennik {{ grom.edycja.rok }} i terminy progów podamy przed otwarciem zapisów.</p>{% endif %}
+      {{ cennik_tabela() }}
     </div>
   </section>
 
@@ -81,8 +66,8 @@
   <section>
     <div class="wrap">
       <h2>Pierwszy raz?</h2>
-      <p class="mu">Przed Gromem możecie sprawdzić się na krótkim treningu.</p>
-      <p class="wiecej"><a class="link" href="{{ url_for('grom_przedgrom') }}">O PrzedGROM</a></p>
+      <p class="mu">Nigdy nie byliście na rajdzie przygodowym? Zajrzyjcie na stronę „Pierwszy raz”.</p>
+      <p class="wiecej"><a class="link" href="{{ url_for('grom_pierwszy_raz') }}">Pierwszy raz na rajdzie</a></p>
     </div>
   </section>
 {% endblock %}

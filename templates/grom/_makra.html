@@ -12,28 +12,35 @@
 
 {% macro wkrotce() %}<span class="wkrotce">wkrótce</span>{% endmacro %}
 
-{# Dwa paski tras w skali dystansu (Start i Trasy). #}
-{% macro paski(trasy) %}
-{% set max_km = trasy|map(attribute='km')|max %}
-{% for t in trasy %}
-<div class="trasa {{ 'dluga' if t.km == max_km else 'krotka' }}">
-  <h3>{{ t.nazwa }}</h3>
-  <div>
-    <div class="belka" style="--w:{{ (t.km / max_km * 100)|round(1) }}%">{{ t.km }} km</div>
-    <p>{{ t.limit }} · {{ t.wiek }} · {{ t.zadania }}</p>
-  </div>
-</div>
-{% endfor %}
+{# Symbole etapów: Material Symbols (Google, outlined 400, licencja Apache 2.0). Klucz z data/grom.yml: dyscypliny[].ikona. #}
+{% macro ikona(klucz) %}
+<svg class="ik" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+{%- if klucz == 'rower' %}<path d="M194.95-80Q114-80 57-137.05q-57-57.06-57-138Q0-356 57.05-413q57.06-57 138-57Q276-470 333-412.95q57 57.06 57 138Q390-194 332.95-137q-57.06 57-138 57ZM291-179q39-39 39-96t-39-96q-39-39-96-39t-96 39q-39 39-39 96t39 96q39 39 96 39t96-39Zm159-27v-200L315-525q-11-9-16-21.84-5-12.83-5-27 0-14.16 5.5-26.16t15.5-22l119-119q11-11 24.59-16t28.5-5q14.91 0 28.41 5t24.5 16l78 78q30 30 68.25 48T767-597v60q-55.22 0-105.11-22T573-620l-40-40-111 112 88 95v247h-60Zm117.5-569.42q-21.5-21.42-21.5-51.5t21.42-51.58q21.42-21.5 51.5-21.5t51.58 21.42q21.5 21.42 21.5 51.5t-21.42 51.58q-21.42 21.5-51.5 21.5t-51.58-21.42ZM764.95-80Q684-80 627-137.05q-57-57.06-57-138Q570-356 627.05-413q57.06-57 138-57Q846-470 903-412.95q57 57.06 57 138Q960-194 902.95-137q-57.06 57-138 57ZM861-179q39-39 39-96t-39-96q-39-39-96-39t-96 39q-39 39-39 96t39 96q39 39 96 39t96-39Z"/>
+{%- elif klucz == 'orientacja' %}<path d="m303-303 270-83 83-270-270 83-83 270Zm176.76-137q-16.76 0-28.26-11.74-11.5-11.73-11.5-28.5 0-16.76 11.74-28.26 11.73-11.5 28.5-11.5 16.76 0 28.26 11.74 11.5 11.73 11.5 28.5 0 16.76-11.74 28.26-11.73 11.5-28.5 11.5Zm.51 360q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.22-60Q622-140 721-239.49q99-99.48 99-241Q820-622 721-721t-240.51-99q-141.52 0-241 99Q140-622 140-480.49q0 141.52 99.49 241 99.48 99.49 241 99.49ZM480-480Z"/>
+{%- elif klucz == 'kajak' %}<path d="M80-40v-60h40q31 0 61.5-10.5T240-149q28 28 58.5 38.5T360-100q30 0 61.5-11t58.5-38q29 28 59 38.5t61 10.5q30 0 61.5-11t58.5-38q27 27 58.5 38t61.5 11h40v60h-40q-29 0-59.5-8.5T720-80q-30 23-60.5 31.5T600-40q-29 0-59.5-8.5T480-80q-30 23-60.5 31.5T360-40q-29 0-59.5-8.5T240-80q-30 23-60.5 31.5T120-40H80Zm280-156q-33 0-65-18t-55-47q-13 14-31 27.5T174-209q-39-8-84.5-21.5T0-260q53-21 137.5-42T293-335l56-179q8-28 34-39t51 2l106 56 121-64 70-162-20-53 48-105 109 49-47 105-53 20-156 363q91 11 191 35t157 47q-44 16-89.5 29.5T786-209q-17-11-35-24.5T720-261q-23 29-55 47t-65 18q-33 0-65-18t-55-47q-23 29-55 47t-65 18Zm209-151 52-124-81 42-76-38-36 117h52q23 0 44.5.5T569-347ZM428.5-615.5Q407-637 407-667t21.5-51.5Q450-740 480-740t51.5 21.5Q553-697 553-667t-21.5 51.5Q510-594 480-594t-51.5-21.5Z"/>
+{%- else %}<path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-73 85 40-280H160l360-520h80l-40 320h240L400-80h-80Zm154-396Z"/>{% endif -%}
+</svg>
 {% endmacro %}
 
-{# Schematy tras z poprzedniej edycji (Trasy i Wyniki). #}
-{% macro schematy() %}
-<div class="schematy">
-  {% for m in grom.mapy.obrazy %}
-  <figure><img src="{{ url_for('static', filename='grom/img/' ~ m.plik) }}" alt="{{ m.alt }}" loading="lazy"><figcaption class="mu">{{ m.podpis }}</figcaption></figure>
-  {% endfor %}
+{# Tabela wpisowego (Zapisy i Trasy). Progi przeminięte i bieżący podświetla grom.js na podstawie data-do. #}
+{% macro cennik_tabela() %}
+{% set z = grom.zapisy %}
+<div class="przewijana">
+  <table class="cennik" data-progi>
+    <thead>
+      <tr>
+        <th scope="col">Kategoria i trasa</th>
+        {% for p in z.progi %}<th scope="col" data-prog="{{ loop.index0 }}"{% if p.do %} data-do="{{ p.do }}"{% endif %}>{{ p.nazwa }}<small>{{ 'do ' ~ p.termin if p.termin else 'termin wkrótce' }}</small></th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in z.cennik %}
+      <tr><th scope="row">{{ r.klasyfikacja }} · {{ r.trasa }}</th>{% for c in r.ceny %}<td data-prog="{{ loop.index0 }}">{{ c }} zł</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
 </div>
-<p class="mu przypis">{{ grom.mapy.opis }}</p>
+{% if not z.cena_potwierdzona %}<p class="mu przypis">Kwoty z edycji 2025, poglądowo. Cennik {{ grom.edycja.rok }} i terminy progów podamy przed otwarciem zapisów.</p>{% endif %}
 {% endmacro %}
 
 {# Najniższa cena z cennika, do „od … zł”. #}

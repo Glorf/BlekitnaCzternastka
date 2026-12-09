@@ -19,7 +19,7 @@
     <div class="wrap">
       <h2>Czym jest Grom?</h2>
       <p class="wstep">{{ grom.wstep }}</p>
-      <p class="mu etapy-lead">Cztery etapy, które trzeba pokonać:</p>
+      <p class="mu etapy-lead">Etapy rajdu:</p>
       <div class="plaster etapy" style="--n:{{ grom.dyscypliny|length }}">
         {% for d in grom.dyscypliny %}
         <a class="hx" href="{{ url_for('grom_trasy') }}" style="--p:{{ loop.index0 % 2 }};--c:{{ loop.index0 }};--mc:{{ loop.index0 % 2 }};--mr:{{ loop.index0 // 2 }}">
@@ -44,7 +44,6 @@
           <p class="mu">{% for t in grom.trasy %}{{ t.nazwa }}: ok. {{ t.km }} km, limit {{ t.limit }}{% if not loop.last %}. {% endif %}{% endfor %}.</p>
         </div>
       </div>
-      {% if not grom.trasy_potwierdzone %}<p class="mu przypis">Parametry tras z 2025 r., do potwierdzenia.</p>{% endif %}
     </div>
   </section>
 
@@ -53,12 +52,11 @@
     <div class="wrap">
       <h2>Dowiedz się więcej</h2>
       <div class="wiecej-lista">
-        <a href="{{ url_for('grom_trasy') }}"><strong>Trasy i kategorie</strong><span class="o">Dystanse, limity czasu, etapy i schematy tras</span></a>
+        <a href="{{ url_for('grom_trasy') }}"><strong>Trasy i kategorie</strong><span class="o">Dystanse, limity czasu, etapy i kategorie</span></a>
         <a href="{{ url_for('grom_pierwszy_raz') }}"><strong>Pierwszy raz na rajdzie?</strong><span class="o">Czym jest rajd przygodowy i jak się przygotować</span></a>
-        <a href="{{ url_for('grom_wyniki') }}#archiwum"><strong>Poprzednie edycje</strong><span class="o">Zdjęcia, mapy tras i śledzenie ekip na żywo</span></a>
+        <a href="{{ url_for('grom_wyniki') }}#archiwum"><strong>Poprzednie edycje</strong><span class="o">Zdjęcia i ślady ekip</span></a>
         <a href="{{ url_for('grom_zawodnik') }}"><strong>Dla zawodnika</strong><span class="o">Co zabrać, dzień rajdu, baza i dokumenty</span></a>
         <a href="{{ url_for('grom_zapisy') }}"><strong>Zapisy i wpisowe</strong><span class="o">Cennik, zasady i formularz zgłoszeniowy</span></a>
-        <a href="{{ url_for('grom_przedgrom') }}"><strong>PrzedGROM</strong><span class="o">Krótki trening przed prawdziwym rajdem</span></a>
       </div>
     </div>
   </section>
