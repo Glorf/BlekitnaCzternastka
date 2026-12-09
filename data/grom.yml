@@ -34,7 +34,10 @@ orientacja_opis: Rajd prowadzi przez las z mapą w ręku. Nawigacja to połowa p
 # Mała galeria na Starcie: zdjęcia z albumu na Flickrze (id albumu z data/flickr.json).
 galeria:
   albumy: ["72177720326163147"]   # pierwszy album, który ma zdjęcia, wygrywa
-  liczba: 5
+  liczba: 5                       # tyle zdjęć z losowej próbki Flickra, gdy nie ma listy "pliki"
+  # Własny wybór zdjęć: wgraj pliki do static/grom/img/galeria/ i wpisz ich nazwy (kolejność = kolejność na stronie).
+  # Puste = losowa próbka z albumu. Przykład: pliki: [meta.jpg, kajaki.jpg, rower.jpg, quady.jpg, start.jpg]
+  pliki: [54523120862_ac1ef599d2_c.jpg, 54523120937_2aea031311_c.jpg, 54523989201_3bf35b1128_c.jpg, 54524335800_34aacdd5aa_c.jpg, 54524342680_5cbc163ecf_c.jpg]
 
 dyscypliny:
   - nazwa: Bieg na orientację
@@ -80,7 +83,7 @@ trasy:
     wiek: od 16 lat
     zadania: 4 zadania specjalne
     etapy: [trasa rowerowa, bieg pieszy na orientację, trasa kajakowa na jeziorze]
-trasy_dodatkowo: Na trasie czekają punkty żywieniowe z wodą i przekąskami. Długości etapów są orientacyjne i wynikają z poprzednich edycji. Dokładne parametry tras opublikujemy w informatorze technicznym.
+trasy_dodatkowo: Długości etapów są orientacyjne i wynikają z poprzednich edycji. Dokładne parametry tras opublikujemy w informatorze technicznym.
 klasyfikacje:
   - nazwa: Harcerska
     skrot: dla harcerzy i skautów do 21 lat
@@ -145,12 +148,12 @@ zawodnik:
     - {godz: null, co: "Meta: limit 8 lub 12 godzin, potem ciepły posiłek"}
     - {godz: null, co: Apel kończący i nagrody}
   miejsce_potwierdzone: false
-  miejsce_opis: Rajd odbędzie się w rejonach leśnych Puszczy Noteckiej. Dokładne tereny i adres bazy podamy, gdy je potwierdzimy.
+  miejsce_opis: Rajd odbędzie się w rejonach leśnych Puszczy Noteckiej. Baza rajdu mieści się w szkole podstawowej w Chojnie-Wsi. Dokładne tereny rajdu podamy w informatorze technicznym.
   warunki:                    # warunki w bazie z edycji 2025
     - Organizator zapewnia kawę, herbatę i ciepły posiłek po powrocie z trasy oraz dostęp do sanitariatów.
     - Pozostałe wyżywienie organizujecie we własnym zakresie.
     - Dojeżdżacie do bazy i wracacie z niej we własnym zakresie.
-  nocleg: Dla ekip z daleka można zorganizować nocleg w bazie, w warunkach polowych (własny śpiwór i karimata).
+  nocleg: "Polecamy nocleg w bazie, bo dzięki temu rano unikniecie dojazdu przed startem. Warunki są polowe: własny śpiwór i karimata."
   dojazd: null                # opis dojazdu; puste = „wkrótce”
   parking: null
   dokumenty:
@@ -201,7 +204,7 @@ sledzgps:
     - {rok: 2023, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/blekitny_grom_2023"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/blekitny_grom_2023_krotka"}]}
     - {rok: 2019, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/172"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/173"}]}
 
-archiwum_uwaga: Edycje I–III dopiszemy, gdy odnajdziemy daty i zdjęcia.
+archiwum_uwaga: null
 
 o_nas:
   opis:
@@ -238,14 +241,14 @@ pierwszy_raz:
   lead: Nigdy nie byliście na rajdzie przygodowym? Tu jest wszystko, co warto wiedzieć na początek.
   czym:
     tytul: Czym jest rajd przygodowy?
-    tekst: Połączenie biegu na orientację, kolarstwa i kajakarstwa. Rajdy przygodowe odbywają się na całym świecie i przybierają różne formy. Idea jest prosta.
+    tekst: "Rajdy przygodowe łączą trzy dyscypliny: bieg, kolarstwo i kajakarstwo. Wszystkie etapy odbywają się w terenie i na orientację, z mapą w ręku. Organizuje się je na całym świecie, od krótkich wyścigów po wielodniowe wyprawy."
     punkty:
-      - {ikona: czas, tytul: Na czas, opis: "Jak najszybciej, w określonym czasie."}
-      - {ikona: sily, tytul: Własnymi siłami, opis: Siłą własnych mięśni.}
-      - {ikona: meta, tytul: Na metę, opis: "W określone miejsce, razem z ekipą."}
+      - {ikona: czas, tytul: Na czas, opis: "Jak najszybciej pokonać trasę."}
+      - {ikona: sily, tytul: Własnymi siłami, opis: "Gdy nogi mówią „dość”, idziecie dalej."}
+      - {ikona: meta, tytul: Razem na metę, opis: "Nikt nie zostaje z tyłu."}
   etapy:
     tytul: Z czego składa się Grom?
-    tekst: Z czterech etapów. Zadania specjalne, fizyczne i intelektualne, utrudniają pokonanie trasy i czynią rajd ciekawszym.
+    tekst: "Grom to trzy etapy i zadania specjalne, które zaskoczą Was na trasie. Raz trzeba będzie się wysilić, raz pogłówkować, a czasem jedno i drugie naraz."
     przyklady_tytul: W poprzednich edycjach między innymi
     przyklady: [łucznictwo, quady, ścianka wspinaczkowa, most linowy]
   kto:
@@ -260,12 +263,12 @@ pierwszy_raz:
   wybor:
     tytul: Którą trasę wybrać?
     opcje:
-      - {trasa: Krótka, polecana: true, podpis: Na pierwszy raz. Dobry start przed dłuższymi trasami.}
-      - {trasa: Długa, polecana: false, podpis: "Dla ekip, które mają już doświadczenie w jeździe, biegu i nawigacji."}
+      - {trasa: Krótka, polecana: true, podpis: "Szybsza i bardziej intensywna. Dobra, jeśli chcecie poczuć smak rajdu."}
+      - {trasa: Długa, polecana: false, podpis: "Więcej kilometrów, więcej zadań, więcej przygody. Dla ekip, które chcą wycisnąć z Gromu wszystko."}
   przygotowanie:
     tytul: Jak się przygotować?
     punkty:
-      - {ikona: rower, tytul: Jazda w terenie, opis: Poćwiczcie jazdę na rowerze poza asfaltem.}
-      - {ikona: orientacja, tytul: Bieg z mapą, opis: Na przykład na zawodach na orientację.}
-      - {ikona: ekipa, tytul: Współpraca, opis: Na metę docieracie w ekipie.}
+      - {ikona: rower, tytul: Jazda w terenie, opis: "Wyjedźcie na leśne ścieżki i szutry, najlepiej na tym rowerze, na którym pojedziecie rajd. Sprawdźcie siodełko, opony i hamulce. Kilka wypadów po lesie wystarczy, żeby oswoić się z błotem, korzeniami i piachem."}
+      - {ikona: orientacja, tytul: Bieg z mapą, opis: "Najlepiej ćwiczyć w praktyce: na zawodach w biegu na orientację albo na trasach Zielonego Punktu Kontrolnego.", link: "https://zielonypunktkontrolny.pl/", link_tekst: zielonypunktkontrolny.pl}
+      - {ikona: ekipa, tytul: Współpraca, opis: "Na rajdzie jesteście tak szybcy, jak najwolniejsza osoba w ekipie. Potrenujcie razem przed startem, żeby poznać swoje tempo."}
     tekst: Co zabrać na rajd, sprawdzicie na stronie dla zawodnika, a szczegółowe wyposażenie poda informator techniczny.

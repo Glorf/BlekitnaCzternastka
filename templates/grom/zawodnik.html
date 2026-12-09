@@ -41,7 +41,7 @@
         <h3>Nocleg</h3>
         <p class="mu">{{ w.nocleg }}</p>
         <h3>Dojazd i parking</h3>
-        <p class="mu">{% if w.dojazd %}{{ w.dojazd }}{% else %}Opis dojazdu i parkingu dodamy po potwierdzeniu bazy. {{ wkrotce() }}{% endif %}{% if w.parking %} {{ w.parking }}{% endif %}</p>
+        <p class="mu">{% if w.dojazd %}{{ w.dojazd }}{% else %}Opis dojazdu i parkingu podamy w informatorze technicznym.{% endif %}{% if w.parking %} {{ w.parking }}{% endif %}</p>
         {% if not w.miejsce_potwierdzone %}<p class="mu przypis">Warunki z edycji 2025, do potwierdzenia.</p>{% endif %}
       </article>
 

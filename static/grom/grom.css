@@ -128,6 +128,7 @@ h3{font-size:22px;margin:30px 0 8px}
 .punkty li{position:relative;padding:13px 0 13px 30px;border-bottom:1px solid var(--li)}
 .punkty li::before{content:"";position:absolute;left:2px;top:21px;width:13px;height:12px;background:var(--or);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 .regulamin-info{margin-top:22px;max-width:760px}
+.przyciski{display:flex;flex-wrap:wrap;gap:14px 16px}
 .btn.drugi{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 .btn.drugi:hover{background:#fff;color:#121620}
 .punkty.dwie{columns:2;column-gap:40px;max-width:none}
@@ -188,6 +189,8 @@ details p{padding-bottom:20px;color:var(--mu)}
 .pr-trzy .etap .ik{width:44px;height:44px}
 .pr-trzy .etap strong{display:block;font:700 20px/1.2 Sora,sans-serif;margin-bottom:4px}
 .pr-trzy .etap span{color:var(--mu);line-height:1.45}
+.pr-szeroko{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px}
+.pr-szeroko .etap{width:auto}
 .pr-cztery .etap{width:150px;align-items:center;text-align:center}
 .pr-cztery .etap .h{width:110px}
 .pr-cztery .etap strong{font-size:16px}
@@ -259,12 +262,32 @@ footer .soc a:hover{background:rgba(255,255,255,.22)}
   .hx{left:calc(var(--mc) * (var(--w) * .75 + var(--g)));top:calc(var(--mr) * (var(--h) + var(--g)) + var(--p) * (var(--h) + var(--g)) / 2)}
   .etapy .t small{display:none}
   .pytania .t{font-size:13px}
-  .sciezka{grid-template-columns:1fr}
+  .sciezka{grid-template-columns:1fr;gap:20px;padding:22px 18px;margin-top:16px;background:#1b2130;border:1px solid var(--li);border-radius:14px}
+  .sciezka:last-of-type{border-bottom:1px solid var(--li)}
+  .hexb{width:150px;justify-self:center}
+  .lancuch{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px}
+  .lancuch .etap{width:auto}
+  .lancuch .etap .h{width:86px}
+  .meta{padding-left:0;justify-content:center;text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--li);gap:6px 22px}
   .dwie-kol,.przewodnik,.archiwum,.pr-wybor{grid-template-columns:1fr}
   .pr-trzy .etap{width:100%;flex-direction:row;align-items:center;gap:18px;display:grid;grid-template-columns:84px 1fr}
   .pr-trzy .etap .h{grid-row:1/3;margin:0;width:84px}
+  .pr-szeroko{grid-template-columns:1fr;gap:26px}
+  .pr-cztery{gap:26px 20px}
   .pr-cztery .etap{width:calc(50% - 10px);display:flex;flex-direction:column;align-items:center}
   .pr-cztery .etap .h{width:96px;grid-row:auto;margin-bottom:8px}
+  .przyciski{flex-direction:column;align-items:stretch}
+  .przyciski .btn{text-align:center}
+  .przewijana{overflow:visible}
+  .cennik{min-width:0;display:block}
+  .cennik thead{display:none}
+  .cennik tbody{display:block}
+  .cennik tr{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;background:#1b2130;border:1px solid var(--li);border-radius:14px;overflow:hidden}
+  .cennik tbody th{grid-column:1/-1;border-bottom:1px solid var(--li);padding:14px 16px;font-size:17px}
+  .cennik td{display:block;padding:12px 10px 14px;border-bottom:0;font-size:21px;text-align:center}
+  .cennik td+td{border-left:1px solid var(--li)}
+  .cennik td::before{content:attr(data-prog-nazwa);display:block;font:500 12px Inter,sans-serif;color:var(--mu);text-transform:none}
+  .cennik td::after{content:attr(data-prog-termin);display:block;font:500 11.5px Inter,sans-serif;color:var(--mu);margin-top:2px}
   .znacznik{position:static;display:inline-block;margin-bottom:10px}
   .przewodnik{gap:28px;padding-top:40px}
   .spis{position:static;flex-direction:row;flex-wrap:wrap}

@@ -33,7 +33,6 @@
       {% if grom.o_nas.lilijka %}<img class="lilijka" src="{{ url_for('static', filename='grom/img/' ~ grom.o_nas.lilijka) }}" alt="" aria-hidden="true">{% endif %}
       <h2>Komenda rajdu</h2>
       {{ osoby(grom.o_nas.komenda) }}
-      {% if not grom.o_nas.komenda_potwierdzona %}<p class="mu przypis">Skład z edycji 2025, do aktualizacji.</p>{% endif %}
     </div>
   </section>
 

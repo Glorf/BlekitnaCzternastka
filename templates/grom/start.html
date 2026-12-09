@@ -68,7 +68,7 @@
       {% if galeria %}
       <div class="galeria">
         {% for z in galeria.zdjecia %}
-        <a href="{{ galeria.album.url }}" aria-label="Zdjęcie {{ loop.index }} z albumu na Flickrze"><img src="{{ z }}" alt="Zdjęcie z {{ galeria.album.tytul }}" loading="lazy"></a>
+        <a href="{{ galeria.album.url }}" aria-label="Zdjęcie {{ loop.index }} z albumu na Flickrze"><img src="{{ z if z.startswith('http') else url_for('static', filename='grom/img/galeria/' ~ z) }}" alt="Zdjęcie z {{ galeria.album.tytul }}" loading="lazy"></a>
         {% endfor %}
       </div>
       <p class="mu przypis">{{ galeria.album.tytul }} · {{ galeria.album.zdjec }} zdjęć · <a class="link" href="{{ galeria.album.url }}">Cały album</a> · <a class="link" href="{{ url_for('grom_trasy') }}#poprzednie-edycje">Wszystkie edycje</a></p>

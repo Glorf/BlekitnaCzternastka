@@ -4,15 +4,15 @@
 {% block desc %}Dwie trasy Błękitnego Gromu {{ grom.edycja.rok }}: krótka (ok. {{ grom.trasy[0].km }} km) i długa (ok. {{ grom.trasy[-1].km }} km), klasyfikacje Harcerska i Open.{% endblock %}
 
 {% block content %}
-  {{ naglowek('trasy', 'Trasy', 'Dwie długości, dwie kategorie. Wybierzcie swoją.') }}
+  {{ naglowek('trasy', 'Trasy', 'Zobaczcie co przygotowaliśmy dla Was w tym roku') }}
 
   {# Hexagon z symbolem etapu. Kolejność etapów nie jest narzucona, dlatego bez strzałek. #}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="rhex" clipPathUnits="objectBoundingBox"><path d="M0.3350 0.0000 L0.6650 0.0000 Q0.7500 0.0000 0.7925 0.0850 L0.9575 0.4150 Q1.0000 0.5000 0.9575 0.5850 L0.7925 0.9150 Q0.7500 1.0000 0.6650 1.0000 L0.3350 1.0000 Q0.2500 1.0000 0.2075 0.9150 L0.0425 0.5850 Q0.0000 0.5000 0.0425 0.4150 L0.2075 0.0850 Q0.2500 0.0000 0.3350 0.0000 Z"/></clipPath></defs></svg>
 
   <section id="trasy">
     <div class="wrap">
-      <h2>Dwie trasy</h2>
-      <p class="mu">Na obu trasach czekają te same cztery rodzaje zadań. Różni się długość, limit czasu i liczba zadań specjalnych.</p>
+      <h2>Dwie długości tras</h2>
+      <p class="mu">Na obu trasach czekają cztery rodzaje wyzwań. Różnią się długością, limitem czasu i liczbą zadań specjalnych.</p>
       <div class="sciezki">
         {% for t in grom.trasy %}
         <div class="sciezka {{ 'dluga' if loop.last else 'krotka' }}">
@@ -48,7 +48,7 @@
       <h2>Informator techniczny</h2>
       {% set info = grom.zawodnik.dokumenty[0] %}
       <p class="mu">{{ info.opis }}</p>
-      <p class="wiecej">{% if info.url %}<a class="btn" href="{{ info.url }}">Pobierz informator</a>{% else %}<span class="btn off" aria-disabled="true">Informator wkrótce</span>{% endif %}</p>
+      <p class="wiecej">{% if info.url %}<a class="btn" href="{{ info.url }}">Pobierz informator</a>{% else %}<span class="mu">Informator zwykle publikujemy 2 tygodnie przed rajdem.</span>{% endif %}</p>
     </div>
   </section>
 
@@ -69,7 +69,7 @@
         </figure>
         {% endfor %}
       </div>
-      <p class="mu przypis">{{ grom.archiwum_uwaga }}</p>
+      {% if grom.archiwum_uwaga %}<p class="mu przypis">{{ grom.archiwum_uwaga }}</p>{% endif %}
 
       <h3 id="slady">Ślady z poprzednich edycji</h3>
       <p class="mu">{{ grom.sledzgps.opis }}</p>

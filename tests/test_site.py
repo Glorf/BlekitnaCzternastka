@@ -104,7 +104,7 @@ class GromTests(unittest.TestCase):
     def test_texts_are_strings(self):
         g = self.grom
         for t in [g["wstep"], g["ekipa"], g["edycja"]["tytul"], g["edycja"]["nazwa"], g["trasy_dodatkowo"],
-                  g["zawodnik"]["miejsce_opis"], g["zawodnik"]["nocleg"], g["archiwum_uwaga"]]:
+                  g["zawodnik"]["miejsce_opis"], g["zawodnik"]["nocleg"]]:
             self.assertIsInstance(t, str)
         for d in g["dyscypliny"]:
             self.assertIsInstance(d["opis"], str, d["nazwa"])

@@ -70,9 +70,9 @@
   <section id="przygotowanie">
     <div class="wrap">
       <h2>{{ p.przygotowanie.tytul }}</h2>
-      <div class="pr-trzy">
+      <div class="pr-trzy pr-szeroko">
         {% for x in p.przygotowanie.punkty %}
-        <div class="etap"><div class="h">{{ ikona(x.ikona) }}</div><strong>{{ x.tytul }}</strong><span>{{ x.opis }}</span></div>
+        <div class="etap"><div class="h">{{ ikona(x.ikona) }}</div><strong>{{ x.tytul }}</strong><span>{{ x.opis }}{% if x.link %} <a class="link" href="{{ x.link }}">{{ x.link_tekst }}</a>{% endif %}</span></div>
         {% endfor %}
       </div>
       <p class="mu pr-opis">{{ p.przygotowanie.tekst }}</p>
@@ -81,10 +81,9 @@
 
   <section>
     <div class="wrap">
-      {% if not grom.pierwszy_raz_potwierdzone %}<p class="mu przypis">Opis ogólny, do przejrzenia przez komendę rajdu.</p>{% endif %}
       <p class="wiecej">
         <a class="btn" href="{{ url_for('grom_zapisy') }}">Zapisz ekipę</a>
-        <a class="link" href="{{ url_for('grom_zawodnik') }}">Co zabrać i jak wygląda dzień</a>
+        <a class="link" href="{{ url_for('grom_zawodnik') }}">Co zabrać i jak wygląda dzień rajdu</a>
       </p>
     </div>
   </section>

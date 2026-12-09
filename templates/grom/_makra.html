@@ -39,7 +39,7 @@
     </thead>
     <tbody>
       {% for r in z.cennik %}
-      <tr><th scope="row">{{ r.klasyfikacja }} · {{ r.trasa }}</th>{% for c in r.ceny %}<td data-prog="{{ loop.index0 }}">{{ c }} zł</td>{% endfor %}</tr>
+      <tr><th scope="row">{{ r.klasyfikacja }} · {{ r.trasa }}</th>{% for c in r.ceny %}{% set p = z.progi[loop.index0] %}<td data-prog="{{ loop.index0 }}" data-prog-nazwa="{{ p.nazwa }}" data-prog-termin="{{ 'do ' ~ p.termin if p.termin else 'termin wkrótce' }}">{{ c }} zł</td>{% endfor %}</tr>
       {% endfor %}
     </tbody>
   </table>

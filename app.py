@@ -117,10 +117,12 @@ def _grom_page(page, **extra):
 def grom_galeria(grom):
     """Mała galeria Gromu na Starcie: zdjęcia z pierwszego albumu z data/flickr.json, który je ma."""
     albumy = {a["id"]: a for a in flickr.load()}
+    wybrane = list(grom["galeria"].get("pliki") or [])  # nazwy plików z static/grom/img/galeria/
     for album_id in grom["galeria"]["albumy"]:
         a = albumy.get(str(album_id))
-        if a and a.get("zdjecia"):
-            return {"album": a, "zdjecia": a["zdjecia"][: grom["galeria"]["liczba"]]}
+        if a and (wybrane or a.get("zdjecia")):
+            # ręcznie wybrane pliki mają pierwszeństwo przed losową próbką z Flickra
+            return {"album": a, "zdjecia": wybrane or a["zdjecia"][: grom["galeria"]["liczba"]]}
     return None
 
 
