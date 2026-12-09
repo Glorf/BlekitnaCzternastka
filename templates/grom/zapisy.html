@@ -13,6 +13,8 @@
       <p class="wiecej">
         {% if z.otwarte and z.formularz %}<a class="btn" href="{{ z.formularz }}">Formularz zgłoszeniowy</a>
         {% else %}<span class="btn off" aria-disabled="true">Formularz wkrótce</span>{% endif %}
+        {% if z.regulamin %}<a class="btn drugi" href="{{ z.regulamin }}">Regulamin</a>
+        {% else %}<span class="btn off" aria-disabled="true">Regulamin wkrótce</span>{% endif %}
         <a class="link" href="mailto:{{ grom.kontakt.email }}?subject=Powiadom%20mnie%20o%20zapisach%20na%20Grom%20{{ grom.edycja.rok }}">Powiadom mnie o starcie zapisów</a>
       </p>
     </div>
@@ -60,14 +62,15 @@
     <div class="wrap">
       <h2>Zasady</h2>
       <ul class="punkty">{% for w in z.zasady %}<li>{{ w }}</li>{% endfor %}</ul>
+      <p class="mu regulamin-info">Szczegóły i pełne warunki uczestnictwa znajdziecie w regulaminie. {% if z.regulamin %}<a class="link" href="{{ z.regulamin }}">Otwórz regulamin</a>{% else %}{{ wkrotce() }}{% endif %}</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <h2>Pierwszy raz?</h2>
-      <p class="mu">Nigdy nie byliście na rajdzie przygodowym? Zajrzyjcie na stronę „Pierwszy raz”.</p>
-      <p class="wiecej"><a class="link" href="{{ url_for('grom_pierwszy_raz') }}">Pierwszy raz na rajdzie</a></p>
+      <p class="mu">Nigdy nie byliście na rajdzie przygodowym? Zajrzyjcie na stronę „Pierwszy raz”. A jeśli macie pytania, napiszcie do nas, na przykład na Facebooku.</p>
+      <p class="wiecej"><a class="link" href="{{ url_for('grom_pierwszy_raz') }}">Pierwszy raz na rajdzie</a><a class="link" href="{{ grom.kontakt.facebook }}">Napisz do nas na Facebooku</a></p>
     </div>
   </section>
 {% endblock %}

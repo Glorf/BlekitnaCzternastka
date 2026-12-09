@@ -93,6 +93,7 @@ zapisy:
   otwarte: false              # true, gdy ruszą zapisy
   do: null                    # np. "9 marca"; wyświetlane przy otwartych zapisach
   formularz: null             # adres formularza; puste = przycisk „wkrótce”
+  regulamin: null             # adres regulaminu (PDF lub strona); puste = „wkrótce”
   tytul: Zbierzcie ekipę
   harmonogram: null           # np. "od 15 listopada do 9 marca"
   kto:
@@ -220,23 +221,36 @@ partnerzy: []                 # lista nazw; puste = „wkrótce”
 pierwszy_raz_potwierdzone: false   # false = dopisek „opis ogólny, do przejrzenia przez komendę”
 pierwszy_raz:
   lead: Nigdy nie byliście na rajdzie przygodowym? Tu jest wszystko, co warto wiedzieć na początek.
-  sekcje:
-    - tytul: Czym jest rajd przygodowy?
-      tekst:
-        - Rajdy przygodowe odbywają się na całym świecie i przybierają różne formy. Najłatwiej powiedzieć, że to połączenie biegu na orientację, kolarstwa i kajakarstwa.
-        - "Idea jest prosta: dotrzeć w określonym czasie (jak najszybciej!), w określony sposób (siłą własnych mięśni), w określone miejsce (na metę!)."
-    - tytul: Z czego składa się Grom?
-      tekst:
-        - "Z czterech etapów: roweru, biegu na orientację, kajaków i zadań specjalnych. Zadania specjalne, fizyczne i intelektualne, utrudniają pokonanie trasy i czynią rajd ciekawszym."
-        - W poprzednich edycjach były między innymi łucznictwo, quady, ścianka wspinaczkowa i most linowy.
-    - tytul: Kto startuje?
-      tekst:
-        - Ekipy 3–4 osobowe. Harcerze i skauci ze wszystkich organizacji oraz osoby niezrzeszone od 13 lat.
-        - Do klasyfikacji Harcerskiej zapraszamy do 21 lat, opiekun może być starszy. Klasyfikacja Open jest dla wszystkich.
-    - tytul: Którą trasę wybrać?
-      tekst:
-        - Jeśli startujecie pierwszy raz, wybierzcie trasę krótką. Długa jest dla ekip, które mają już doświadczenie w jeździe, biegu i nawigacji.
-    - tytul: Jak się przygotować?
-      tekst:
-        - Poćwiczcie jazdę na rowerze w terenie, bieg z mapą (na przykład na zawodach na orientację) i współpracę w ekipie.
-        - Co zabrać na rajd, sprawdzicie na stronie dla zawodnika, a szczegółowe wyposażenie poda informator techniczny.
+  czym:
+    tytul: Czym jest rajd przygodowy?
+    tekst: Połączenie biegu na orientację, kolarstwa i kajakarstwa. Rajdy przygodowe odbywają się na całym świecie i przybierają różne formy. Idea jest prosta.
+    punkty:
+      - {ikona: czas, tytul: Na czas, opis: "Jak najszybciej, w określonym czasie."}
+      - {ikona: sily, tytul: Własnymi siłami, opis: Siłą własnych mięśni.}
+      - {ikona: meta, tytul: Na metę, opis: "W określone miejsce, razem z ekipą."}
+  etapy:
+    tytul: Z czego składa się Grom?
+    tekst: Z czterech etapów. Zadania specjalne, fizyczne i intelektualne, utrudniają pokonanie trasy i czynią rajd ciekawszym.
+    przyklady_tytul: W poprzednich edycjach między innymi
+    przyklady: [łucznictwo, quady, ścianka wspinaczkowa, most linowy]
+  kto:
+    tytul: Kto startuje?
+    fakty:
+      - {duze: 3–4, opis: osoby w ekipie}
+      - {duze: od 13, opis: lat}
+      - {duze: 2, opis: "kategorie: Harcerska i Open"}
+    tekst:
+      - Harcerze i skauci ze wszystkich organizacji oraz osoby niezrzeszone.
+      - Do kategorii Harcerskiej zapraszamy do 21 lat, opiekun może być starszy. Open jest dla wszystkich.
+  wybor:
+    tytul: Którą trasę wybrać?
+    opcje:
+      - {trasa: Krótka, polecana: true, podpis: Na pierwszy raz. Dobry start przed dłuższymi trasami.}
+      - {trasa: Długa, polecana: false, podpis: "Dla ekip, które mają już doświadczenie w jeździe, biegu i nawigacji."}
+  przygotowanie:
+    tytul: Jak się przygotować?
+    punkty:
+      - {ikona: rower, tytul: Jazda w terenie, opis: Poćwiczcie jazdę na rowerze poza asfaltem.}
+      - {ikona: orientacja, tytul: Bieg z mapą, opis: Na przykład na zawodach na orientację.}
+      - {ikona: ekipa, tytul: Współpraca, opis: Na metę docieracie w ekipie.}
+    tekst: Co zabrać na rajd, sprawdzicie na stronie dla zawodnika, a szczegółowe wyposażenie poda informator techniczny.

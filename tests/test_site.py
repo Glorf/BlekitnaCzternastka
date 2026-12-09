@@ -120,8 +120,20 @@ class GromTests(unittest.TestCase):
             self.assertIsInstance(q["pytanie"], str)
             self.assertIsInstance(q["odpowiedz"], str, q["pytanie"])
             self.assertIsInstance(q["krotko"], str, q["pytanie"])
-        for s in g["pierwszy_raz"]["sekcje"]:
-            self.assertTrue(all(isinstance(x, str) for x in s["tekst"]), s["tytul"])
+        pr = g["pierwszy_raz"]
+        for k in ("czym", "etapy", "kto", "wybor", "przygotowanie"):
+            self.assertIsInstance(pr[k]["tytul"], str, k)
+        for lst in (pr["czym"]["punkty"], pr["przygotowanie"]["punkty"]):
+            for x in lst:
+                self.assertTrue(isinstance(x["tytul"], str) and isinstance(x["opis"], str), x)
+        self.assertTrue(all(isinstance(x, str) for x in pr["kto"]["tekst"] + pr["etapy"]["przyklady"]))
+        # przecinek w tekście wewnątrz {…} ucina wartość: opisy muszą kończyć się kropką
+        for x in pr["czym"]["punkty"] + pr["przygotowanie"]["punkty"]:
+            self.assertTrue(x["opis"].endswith("."), f'ucięty opis: {x["opis"]}')
+        for o in pr["wybor"]["opcje"]:
+            self.assertTrue(o["podpis"].endswith("."), f'ucięty podpis: {o["podpis"]}')
+        self.assertTrue(all(isinstance(str(f["duze"]), str) and isinstance(f["opis"], str) for f in pr["kto"]["fakty"]))
+        self.assertTrue({o["trasa"] for o in pr["wybor"]["opcje"]} <= {t["nazwa"] for t in g["trasy"]})
         for d in g["zawodnik"]["dzien"]:
             self.assertIsInstance(d["co"], str)
         for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"],
@@ -197,8 +209,11 @@ class GromTests(unittest.TestCase):
 
     def test_first_time_page(self):
         html = self.html("/grom/pierwszy-raz/")
-        for s in self.grom["pierwszy_raz"]["sekcje"]:
-            self.assertIn(s["tytul"], html)
+        pr = self.grom["pierwszy_raz"]
+        for k in ("czym", "etapy", "kto", "wybor", "przygotowanie"):
+            self.assertIn(pr[k]["tytul"], html)
+        for d in self.grom["dyscypliny"]:
+            self.assertIn(d["nazwa"], html)
 
     def test_archive_page_has_tracking(self):
         self.assertIn(self.grom["sledzgps"]["url"], self.html("/grom/wyniki/"))
