@@ -8,10 +8,11 @@
 {% if noindex %}<meta name="robots" content="noindex, nofollow">
 {% endif %}<link rel="icon" href="{{ url_for('static', filename='grom/favicon.ico') }}">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/font-awesome.min.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='grom/grom.css') }}">
 </head>
 <body>
-{% set menu = [('grom_trasy', 'trasy', 'Trasy'), ('grom_zapisy', 'zapisy', 'Zapisy'), ('grom_zawodnik', 'zawodnik', 'Dla zawodnika'), ('grom_wyniki', 'wyniki', 'Wyniki'), ('grom_o_nas', 'o_nas', 'O nas')] %}
+{% set menu = [('grom_trasy', 'trasy', 'Trasy'), ('grom_pierwszy_raz', 'pierwszy_raz', 'Pierwszy raz'), ('grom_zapisy', 'zapisy', 'Zapisy'), ('grom_zawodnik', 'zawodnik', 'Dla zawodnika'), ('grom_wyniki', 'wyniki', 'Wyniki'), ('grom_o_nas', 'o_nas', 'O nas')] %}
 
 <!-- H E A D E R -->
 <header>
@@ -46,7 +47,7 @@
     <div>
       <p>Baza rajdu: {{ grom.edycja.baza or 'wkrótce' }}</p>
       <p>Partnerzy: {{ grom.partnerzy|join(', ') if grom.partnerzy else 'wkrótce' }}</p>
-      <p><a href="{{ site.linki.facebook }}">Facebook</a> · <a href="{{ site.linki.instagram }}">Instagram</a> · <a href="{{ site.linki.flickr }}">Flickr</a></p>
+      <p class="soc"><a href="{{ grom.kontakt.facebook }}" title="Facebook Gromu" aria-label="Facebook Gromu"><i class="fa fa-facebook" aria-hidden="true"></i></a><a href="{{ grom.kontakt.instagram }}" title="Instagram Gromu" aria-label="Instagram Gromu"><i class="fa fa-instagram" aria-hidden="true"></i></a><a href="{{ site.linki.flickr }}" title="Zdjęcia na Flickrze" aria-label="Zdjęcia na Flickrze"><i class="fa fa-flickr" aria-hidden="true"></i></a></p>
     </div>
     <a href="{{ url_for('start') }}">Strona szczepu Błękitna XIV</a>
   </div>

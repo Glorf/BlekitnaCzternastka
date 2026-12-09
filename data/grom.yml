@@ -12,41 +12,53 @@ edycja:
   baza: null                  # np. "Świetlica wiejska w Prusinowie"; puste = "wkrótce"
   nazwa: Harcerski Rajd Przygodowy
   tytul: Błękitny Grom
-  zdjecie_glowne: rowery.jpg  # plik z static/grom/img/
+  zdjecie_glowne: start-2025.jpg  # plik z static/grom/img/
 
 # Zdjęcie nagłówka każdej podstrony (plik z static/grom/img/ i położenie kadru).
 naglowki:
-  trasy: {plik: przeprawa.jpg, poz: center 35%}
+  trasy: {plik: trasy-2025.jpg, poz: center 55%}
   zapisy: {plik: start.jpg, poz: center 40%}
-  zawodnik: {plik: ognisko.jpg, poz: center 55%}
-  wyniki: {plik: meta.jpg, poz: center 40%}
+  zawodnik: {plik: zawodnik-2025.jpg, poz: center 40%, wys: 75vh}   # wys: wysokość nagłówka, wyższy = mniej przybliżone zdjęcie
+  wyniki: {plik: wyniki-2023.jpg, poz: center 50%, wys: 75vh}
   przedgrom: {plik: scianka.jpg, poz: center 40%}
   o_nas: {plik: ekipa.jpg, poz: center 25%}
+  pierwszy_raz: {plik: pierwszy-raz-2025.jpg, poz: center 75%}
 
 panorama: kajaki-z-gory.jpg   # zdjęcie sekcji „Zbierzcie ekipę” na Starcie
 
 wstep: >-
   Błękitny Grom to harcerski rajd przygodowy. Macie mapę, limit czasu i własne mięśnie.
-  Drogę na metę wybieracie sami.
+  Zadanie: dotrzeć na metę w ekipie.
 ekipa: ekipy 3–4 osobowe, od 13 lat
+orientacja_opis: Rajd prowadzi przez las z mapą w ręku. Nawigacja to połowa przygody.
+
+# Mała galeria na Starcie: zdjęcia z albumu na Flickrze (id albumu z data/flickr.json).
+galeria:
+  albumy: ["72177720326163147"]   # pierwszy album, który ma zdjęcia, wygrywa
+  liczba: 5
 
 dyscypliny:
+  - nazwa: Bieg na orientację
+    opis: Pieszo, z mapą i kompasem, od lampionu do lampionu.
+    zdjecie: orientacja-2023.jpg
+    poz: 62% 50%   # kadr zdjęcia w sześciokącie (x y)
+    alt: Uczestniczka przy lampionie ustawionym w błocie
+  - nazwa: Kajak
+    opis: Sprzęt i kapoki czekają na brzegu.
+    zdjecie: kajaki-2025.jpg
+    poz: 78% 50%
+    alt: Ekipy w kajakach na jeziorze
   - nazwa: Rower
     opis: Leśne drogi i piach między punktami.
-    zdjecie: wheelie.jpg
-    alt: Rowerzystka na leśnej drodze
-  - nazwa: Orientacja
-    opis: Pieszo, z mapą i kompasem, od lampionu do lampionu.
-    zdjecie: lampion.jpg
-    alt: Lampion zawieszony w oknie opuszczonego budynku
-  - nazwa: Kajaki
-    opis: Sprzęt i kapoki czekają na brzegu.
-    zdjecie: kajak.jpg
-    alt: Dwie osoby w kajaku na jeziorze
+    zdjecie: rower-2019.jpg
+    poz: 50% 20%
+    rozm: auto 160%   # przybliżenie, żeby rowerzyści były pod napisem
+    alt: Trzech rowerzystów na leśnej drodze
   - nazwa: Zadania specjalne
     opis: Liny, ścianka, łamigłówki. Reszta to niespodzianka.
-    zdjecie: przeprawa.jpg
-    alt: Zawodnik na przeprawie linowej z rowerem
+    zdjecie: zadania-2025.jpg
+    poz: 0% 50%
+    alt: Zawodnik na quadzie na torze między pachołkami
 
 # Parametry z edycji 2025, do potwierdzenia przed publikacją.
 trasy_potwierdzone: false
@@ -66,8 +78,10 @@ trasy:
 trasy_dodatkowo: Na trasie czekają punkty żywieniowe z wodą i przekąskami. Schematy i dokładne długości tras podamy w informatorze technicznym.
 klasyfikacje:
   - nazwa: Harcerska
+    skrot: dla harcerzy i skautów do 21 lat
     opis: Dla wszystkich aktywnie działających harcerzy i skautów wszystkich organizacji do 21 lat. Ewentualny opiekun może startować bez górnego ograniczenia wiekowego.
   - nazwa: Open
+    skrot: dla wszystkich
     opis: "Dla wszystkich: aktywnych i nieaktywnych harcerzy oraz osób niezwiązanych z harcerstwem, bez górnej granicy wieku."
 
 zapisy:
@@ -139,15 +153,23 @@ zawodnik:
 
 faq:
   - pytanie: Czy musimy być harcerzami?
+    krotko: Kto może?
     odpowiedz: Nie. W klasyfikacji Open mogą wystartować wszyscy od 13 lat, także osoby niezwiązane z harcerstwem.
   - pytanie: Ile osób liczy ekipa?
+    krotko: Ile osób?
     odpowiedz: Od 3 do 4. Zmiany w składzie zgłaszamy najpóźniej 5 dni przed rajdem, a w trakcie zawodów nie można wymieniać zawodników.
   - pytanie: Czy trzeba mieć własny kajak?
+    krotko: Własny kajak?
     odpowiedz: Nie. Kajaki, wiosła i kapoki zapewnia organizator na czas odcinków kajakowych.
   - pytanie: Co z jedzeniem?
+    krotko: Jedzenie?
     odpowiedz: Na trasie czekają punkty żywieniowe z wodą i przekąskami, a w bazie ciepły posiłek po powrocie. Resztę organizujecie sami.
   - pytanie: Czy można nocować w bazie?
+    krotko: Nocleg?
     odpowiedz: W poprzedniej edycji tak, w warunkach polowych. Zasady na 2027 podamy razem z adresem bazy.
+  - pytanie: Czy damy radę, jeśli nigdy nie byliśmy na rajdzie przygodowym?
+    krotko: Pierwszy raz?
+    odpowiedz: Zapraszamy także ekipy, które jeszcze nigdy nie startowały w rajdzie przygodowym. Zajrzyjcie na stronę „Pierwszy raz”, a przed startem możecie sprawdzić się na PrzedGROM, jeśli się odbędzie.
 
 przedgrom:
   potwierdzony: false         # true, gdy PrzedGROM 2027 jest pewny
@@ -183,6 +205,17 @@ archiwum:
   - {numer: VI, rok: 2016, flickr_id: "72157666137126846"}
   - {numer: V, rok: 2015, flickr_id: "72157664163147029"}
   - {numer: IV, rok: 2014, flickr_id: "72157713833367823"}
+mapy:
+  rok: 2023
+  opis: Przykładowe schematy tras z edycji 2023. Trasy 2027 będą inne, ale tak właśnie wyglądają schematy, które dostaniecie przed startem.
+  obrazy:
+    - {plik: schemat-krotka-2023.jpg, alt: "Schemat trasy krótkiej z 2023 r.: start i meta, dwa przepaki A i B, odcinki rowerowe, bieg i kajaki", podpis: Trasa krótka (2023)}
+    - {plik: schemat-dluga-2023.jpg, alt: "Schemat trasy długiej z 2023 r.: start i meta, dwa przepaki A i B, odcinki rowerowe, bieg i kajaki", podpis: Trasa długa (2023)}
+sledzgps:
+  nazwa: ŚledźGPS
+  url: https://sledzgps.pl/
+  opis: Podczas poprzednich edycji ekipy można było śledzić na żywo dzięki trackingowi ŚledźGPS.
+
 archiwum_uwaga: Edycje I–III dopiszemy, gdy odnajdziemy daty i zdjęcia.
 
 o_nas:
@@ -201,5 +234,32 @@ kontakt:
   adres: ul. Bukowska 16, 60-809 Poznań
   email: blekitnygrom@zhp.net.pl
   telefon: "+48 603 396 144"
+  facebook: https://www.facebook.com/blekitnygrom/
+  instagram: https://www.instagram.com/blekitnygrom/
 
 partnerzy: []                 # lista nazw; puste = „wkrótce”
+
+# Strona „Pierwszy raz” (dla ekip, które nie były jeszcze na rajdzie przygodowym).
+pierwszy_raz_potwierdzone: false   # false = dopisek „opis ogólny, do przejrzenia przez komendę”
+pierwszy_raz:
+  lead: Nigdy nie byliście na rajdzie przygodowym? Tu jest wszystko, co warto wiedzieć na początek.
+  sekcje:
+    - tytul: Czym jest rajd przygodowy?
+      tekst:
+        - Rajdy przygodowe odbywają się na całym świecie i przybierają różne formy. Najłatwiej powiedzieć, że to połączenie biegu na orientację, kolarstwa i kajakarstwa.
+        - "Idea jest prosta: dotrzeć w określonym czasie (jak najszybciej!), w określony sposób (siłą własnych mięśni), w określone miejsce (na metę!)."
+    - tytul: Z czego składa się Grom?
+      tekst:
+        - "Z czterech etapów: roweru, biegu na orientację, kajaków i zadań specjalnych. Zadania specjalne, fizyczne i intelektualne, utrudniają pokonanie trasy i czynią rajd ciekawszym."
+        - W poprzednich edycjach były między innymi łucznictwo, quady, ścianka wspinaczkowa i most linowy.
+    - tytul: Kto startuje?
+      tekst:
+        - Ekipy 3–4 osobowe. Harcerze i skauci ze wszystkich organizacji oraz osoby niezrzeszone od 13 lat.
+        - Do klasyfikacji Harcerskiej zapraszamy do 21 lat, opiekun może być starszy. Klasyfikacja Open jest dla wszystkich.
+    - tytul: Którą trasę wybrać?
+      tekst:
+        - Jeśli startujecie pierwszy raz, wybierzcie trasę krótką. Długa jest dla ekip, które mają już doświadczenie w jeździe, biegu i nawigacji.
+    - tytul: Jak się przygotować?
+      tekst:
+        - Poćwiczcie jazdę na rowerze w terenie, bieg z mapą (na przykład na zawodach na orientację) i współpracę w ekipie. Dobrym sprawdzianem jest PrzedGROM.
+        - Co zabrać na rajd, sprawdzicie na stronie dla zawodnika, a szczegółowe wyposażenie poda informator techniczny.

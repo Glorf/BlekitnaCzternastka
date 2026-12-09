@@ -2,7 +2,7 @@
 
 {% macro naglowek(klucz, tytul, lead='') %}
 {% set n = grom.naglowki[klucz] %}
-<div class="naglowek" style="--foto:url('{{ url_for('static', filename='grom/img/' ~ n.plik) }}');--poz:{{ n.poz }}">
+<div class="naglowek" style="--foto:url('{{ url_for('static', filename='grom/img/' ~ n.plik) }}');--poz:{{ n.poz }}{% if n.wys %};--wys:{{ n.wys }}{% endif %}">
   <div class="wrap">
     <h1>{{ tytul }}</h1>
     {% if lead %}<p>{{ lead }}</p>{% endif %}
@@ -24,6 +24,16 @@
   </div>
 </div>
 {% endfor %}
+{% endmacro %}
+
+{# Schematy tras z poprzedniej edycji (Trasy i Wyniki). #}
+{% macro schematy() %}
+<div class="schematy">
+  {% for m in grom.mapy.obrazy %}
+  <figure><img src="{{ url_for('static', filename='grom/img/' ~ m.plik) }}" alt="{{ m.alt }}" loading="lazy"><figcaption class="mu">{{ m.podpis }}</figcaption></figure>
+  {% endfor %}
+</div>
+<p class="mu przypis">{{ grom.mapy.opis }}</p>
 {% endmacro %}
 
 {# Najniższa cena z cennika, do „od … zł”. #}

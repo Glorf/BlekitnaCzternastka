@@ -1,0 +1,29 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek with context %}
+{% set p = grom.pierwszy_raz %}
+{% block title %}Pierwszy raz na rajdzie | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Czym jest rajd przygodowy, kto może wystartować w Błękitnym Gromie i jak się przygotować do pierwszego startu.{% endblock %}
+
+{% block content %}
+  {{ naglowek('pierwszy_raz', 'Pierwszy raz na rajdzie?', p.lead) }}
+
+  {% for s in p.sekcje %}
+  <section>
+    <div class="wrap">
+      <h2>{{ s.tytul }}</h2>
+      <div class="tresc">{% for t in s.tekst %}<p>{{ t }}</p>{% endfor %}</div>
+    </div>
+  </section>
+  {% endfor %}
+
+  <section>
+    <div class="wrap">
+      {% if not grom.pierwszy_raz_potwierdzone %}<p class="mu przypis">Opis ogólny, do przejrzenia przez komendę rajdu.</p>{% endif %}
+      <p class="wiecej">
+        <a class="btn" href="{{ url_for('grom_zapisy') }}">Zapisz ekipę</a>
+        <a class="link" href="{{ url_for('grom_przedgrom') }}">PrzedGROM, czyli trening</a>
+        <a class="link" href="{{ url_for('grom_zawodnik') }}">Co zabrać i jak wygląda dzień</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

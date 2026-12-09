@@ -1,5 +1,5 @@
 {% extends "grom/base.html" %}
-{% from "grom/_makra.html" import naglowek, paski, wkrotce with context %}
+{% from "grom/_makra.html" import naglowek, paski, wkrotce, schematy with context %}
 {% block title %}Trasy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
 {% block desc %}Dwie trasy Błękitnego Gromu {{ grom.edycja.rok }}: krótka (ok. {{ grom.trasy[0].km }} km) i długa (ok. {{ grom.trasy[-1].km }} km), klasyfikacje Harcerska i Open.{% endblock %}
 
@@ -36,6 +36,13 @@
   <section>
     <div class="wrap">
       <p class="uwaga">{{ grom.trasy_dodatkowo }}</p>
+    </div>
+  </section>
+
+  <section id="schematy">
+    <div class="wrap">
+      <h2>Tak wyglądały trasy</h2>
+      {{ schematy() }}
     </div>
   </section>
 

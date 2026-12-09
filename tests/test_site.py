@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from app import app, load_grom, load_site  # noqa: E402
 
-PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/", "/grom/trasy/", "/grom/zapisy/",
+PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/", "/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/",
          "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
 
 
@@ -88,7 +88,7 @@ class PageTests(unittest.TestCase):
         self.assertIn(load_site()["procent"]["krs"], html)
 
 
-GROM_PAGES = ["/grom/", "/grom/trasy/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
+GROM_PAGES = ["/grom/", "/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/przedgrom/", "/grom/o-nas/"]
 
 
 class GromTests(unittest.TestCase):
@@ -118,6 +118,9 @@ class GromTests(unittest.TestCase):
         for q in g["faq"]:
             self.assertIsInstance(q["pytanie"], str)
             self.assertIsInstance(q["odpowiedz"], str, q["pytanie"])
+            self.assertIsInstance(q["krotko"], str, q["pytanie"])
+        for s in g["pierwszy_raz"]["sekcje"]:
+            self.assertTrue(all(isinstance(x, str) for x in s["tekst"]), s["tytul"])
         for d in g["zawodnik"]["dzien"]:
             self.assertIsInstance(d["co"], str)
         for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"], g["przedgrom"]["zasady"],
@@ -135,6 +138,7 @@ class GromTests(unittest.TestCase):
         g = self.grom
         files = [g["edycja"]["zdjecie_glowne"], g["panorama"], g["przedgrom"]["zdjecie"]]
         files += [d["zdjecie"] for d in g["dyscypliny"]] + [n["plik"] for n in g["naglowki"].values()]
+        files += [m["plik"] for m in g["mapy"]["obrazy"]]
         for name in files:
             self.assertTrue((ROOT / "static/grom/img" / name).exists(), name)
 
@@ -143,7 +147,7 @@ class GromTests(unittest.TestCase):
             html = self.html(path)
             self.assertIn("<title>", html, path)
             nav = re.search(r"<nav[^>]*>(.*?)</nav>", html, re.S).group(1)
-            for url in ["/grom/trasy/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/o-nas/"]:
+            for url in ["/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/", "/grom/zawodnik/", "/grom/wyniki/", "/grom/o-nas/"]:
                 self.assertIn(f'href="{url}"', nav, f"{path}: brak {url} w menu")
             self.assertIn('href="/grom/zapisy/">Zapisz ekipę', html, path)
 
@@ -156,6 +160,47 @@ class GromTests(unittest.TestCase):
             self.assertIn(f'{t["km"]} km', html)
         for d in self.grom["dyscypliny"]:
             self.assertIn(d["nazwa"], html)
+
+    def test_start_page_sections(self):
+        """Strona główna: co/gdzie/kiedy + zapisy, cztery etapy, fakty, odnośniki, galeria, pytania, social media."""
+        g = self.grom
+        html = self.html("/grom/")
+        info = re.search(r'<p class="miejsce-data">(.*?)</p>', html, re.S).group(1)
+        self.assertIn(g["edycja"]["miejsce"], info)
+        self.assertIn(g["edycja"]["data_tekst"], info)
+        self.assertIn('class="btn ghost" href="/grom/zapisy/">Zapisz ekipę', html)
+        self.assertEqual(html.count('class="hx" href="/grom/trasy/"'), len(g["dyscypliny"]))
+        for text in ["Na orientację", f'{len(g["klasyfikacje"])} kategorie', f'{len(g["trasy"])} długości tras']:
+            self.assertIn(text, html)
+        for url in ["/grom/trasy/", "/grom/pierwszy-raz/", "/grom/wyniki/#archiwum", "/grom/zawodnik/", "/grom/zapisy/", "/grom/przedgrom/"]:
+            self.assertIn(f'href="{url}"', html, url)
+        self.assertEqual(html.count('aria-controls="odp-'), len(g["faq"]))
+        for q in g["faq"]:
+            self.assertIn(q["odpowiedz"], html)
+        for url in [g["kontakt"]["facebook"], g["kontakt"]["instagram"], f'mailto:{g["kontakt"]["email"]}']:
+            self.assertIn(f'href="{url}"', html, url)
+
+    def test_start_gallery_uses_flickr_photos(self):
+        import app as app_module
+        galeria = app_module.grom_galeria(self.grom)
+        if galeria:
+            self.assertLessEqual(len(galeria["zdjecia"]), self.grom["galeria"]["liczba"])
+            html = self.html("/grom/")
+            for z in galeria["zdjecia"]:
+                self.assertIn(z, html)
+            self.assertIn(galeria["album"]["url"], html)
+
+    def test_first_time_page(self):
+        html = self.html("/grom/pierwszy-raz/")
+        for s in self.grom["pierwszy_raz"]["sekcje"]:
+            self.assertIn(s["tytul"], html)
+
+    def test_archive_page_has_maps_and_tracking(self):
+        html = self.html("/grom/wyniki/")
+        for m in self.grom["mapy"]["obrazy"]:
+            self.assertIn(m["plik"], html)
+        self.assertIn(self.grom["sledzgps"]["url"], html)
+        self.assertIn(self.grom["mapy"]["obrazy"][0]["plik"], self.html("/grom/trasy/"))
 
     def test_subpages_show_their_content(self):
         g = self.grom

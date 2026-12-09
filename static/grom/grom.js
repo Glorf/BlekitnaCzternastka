@@ -1,4 +1,4 @@
-// Błękitny Grom: odliczanie do startu i przełącznik dyscyplin.
+// Błękitny Grom: odliczanie do startu i sześciokątne pytania.
 (function () {
   // Odliczanie liczy się w przeglądarce, żeby statyczna strona nie pokazywała starej liczby.
   document.querySelectorAll('[data-odliczanie]').forEach(function (el) {
@@ -7,13 +7,18 @@
     el.textContent = Math.max(0, dni);
   });
 
-  // Klik w dyscyplinę pokazuje jej zdjęcie w dużym kadrze.
-  var przyciski = Array.prototype.slice.call(document.querySelectorAll('.lista button'));
-  var zdjecia = document.querySelectorAll('.ekran img');
-  przyciski.forEach(function (p, i) {
-    p.addEventListener('click', function () {
-      przyciski.forEach(function (x, j) { x.setAttribute('aria-pressed', i === j ? 'true' : 'false'); });
-      zdjecia.forEach(function (z, j) { z.classList.toggle('on', i === j); });
-    });
+  // Pytania: bez JavaScriptu wszystkie odpowiedzi są widoczne pod sześciokątami,
+  // z JavaScriptem pokazujemy tylko odpowiedź wybranego sześciokąta.
+  var przyciski = Array.prototype.slice.call(document.querySelectorAll('.pytania .hx'));
+  przyciski.forEach(function (p) {
+    p.addEventListener('click', function () { wybierz(p); });
   });
+  function wybierz(wybrany) {
+    przyciski.forEach(function (p) {
+      var otwarty = p === wybrany;
+      p.setAttribute('aria-expanded', otwarty ? 'true' : 'false');
+      document.getElementById(p.getAttribute('aria-controls')).hidden = !otwarty;
+    });
+  }
+  if (przyciski.length) wybierz(przyciski[0]);
 })();

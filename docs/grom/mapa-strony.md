@@ -14,18 +14,20 @@ Osobnej strony „Rajd” nie ma: jej treść rozdzieliliśmy między Start, Tra
 ```
 /grom/                  Start
 ├── /grom/trasy/        Trasy (krótka, długa, klasyfikacje, informator)
+├── /grom/pierwszy-raz/ Pierwszy raz (czym jest rajd przygodowy, jak wybrać trasę i się przygotować)
 ├── /grom/zapisy/       Zapisy (kto, cennik, wpłata, formularz, regulamin)
 ├── /grom/zawodnik/     Dla zawodnika (co zabrać, dzień rajdu, miejsce i baza, dokumenty, FAQ)
 ├── /grom/wyniki/       Wyniki i ekipy (lista startowa, wyniki, archiwum edycji)
 ├── /grom/przedgrom/    PrzedGROM (trening)
 └── /grom/o-nas/        O nas (organizator, komenda, kontakt)
 ```
-Nawigacja: Trasy · Zapisy · Dla zawodnika · Wyniki · O nas, oraz przycisk **Zapisz ekipę**; logo prowadzi na Start. PrzedGROM jest linkowany ze Startu i z Zapisów. Stopka: kontakt, baza, partnerzy, media społecznościowe, link do strony szczepu (blekitna14.org).
+Nawigacja: Trasy · Pierwszy raz · Zapisy · Dla zawodnika · Wyniki · O nas, oraz przycisk **Zapisz ekipę**; logo prowadzi na Start. PrzedGROM jest linkowany ze Startu i z Zapisów. Stopka: kontakt, baza, partnerzy, media społecznościowe, link do strony szczepu (blekitna14.org).
 
 ## Strony i zawartość
 | Strona | Zawartość | Źródło treści |
 |---|---|---|
-| **Start** | hero ze zdjęciem i pełną nazwą (X Harcerski Rajd Przygodowy, Błękitny Grom, miejsce, data), „Zapisz ekipę”, krótki opis i odliczanie, dyscypliny (rower, orientacja, kajaki, zadania specjalne) ze zdjęciami, skrót dwóch tras, panorama „Zbierzcie ekipę”, wpisowe „od…”, PrzedGROM | stary Grom + nowe |
+| **Start** | hero ze zdjęciem, pełną nazwą, datą i miejscem (zapisy przyciskiem w nagłówku), „Czym jest Grom?” (cztery etapy w plastrze sześciokątów, na orientację, 2 kategorie, 2 długości tras), „Dowiedz się więcej” (odnośniki do podstron), mała galeria z Flickra, pytania i odpowiedzi w sześciokątach, panorama „Zbierzcie ekipę” z odliczaniem, social media i kontakt | stary Grom + nowe |
+| **Pierwszy raz** | czym jest rajd przygodowy, z czego składa się Grom, kto startuje, wybór trasy, jak się przygotować (opis ogólny, do przejrzenia przez komendę) | nowe |
 | **Trasy** | dwie trasy (Krótka, Długa): dystans, limit czasu, wiek, etapy, liczba zadań specjalnych; punkty żywieniowe; klasyfikacje Harcerska i Open; dokumenty (informator techniczny) | stary `info`, część `orajdzie` |
 | **Zapisy** | status zapisów i przycisk formularza, „powiadom mnie” (mail), kto może się zgłosić, cennik w progach terminowych, dane do wpłaty, co wchodzi w wpisowe, zasady (skład ekipy, faktura), link do PrzedGROM | stary `zgloszenia` |
 | **Dla zawodnika** | co zabrać, dzień rajdu (harmonogram), miejsce i baza, warunki w bazie, nocleg, dojazd i parking, dokumenty (informator, regulamin), FAQ | stary `orajdzie` + nowe |

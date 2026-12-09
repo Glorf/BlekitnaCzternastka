@@ -114,10 +114,26 @@ def _grom_page(page, **extra):
     return render_template(f"grom/{page}.html", grom=grom, page=page, **extra)
 
 
+def grom_galeria(grom):
+    """Mała galeria Gromu na Starcie: zdjęcia z pierwszego albumu z data/flickr.json, który je ma."""
+    albumy = {a["id"]: a for a in flickr.load()}
+    for album_id in grom["galeria"]["albumy"]:
+        a = albumy.get(str(album_id))
+        if a and a.get("zdjecia"):
+            return {"album": a, "zdjecia": a["zdjecia"][: grom["galeria"]["liczba"]]}
+    return None
+
+
 @app.route("/grom/")
 def grom_start():
-    dni = max(0, (load_grom()["edycja"]["data"] - datetime.date.today()).days)
-    return _grom_page("start", dni=dni)
+    grom = load_grom()
+    dni = max(0, (grom["edycja"]["data"] - datetime.date.today()).days)
+    return _grom_page("start", dni=dni, galeria=grom_galeria(grom))
+
+
+@app.route("/grom/pierwszy-raz/")
+def grom_pierwszy_raz():
+    return _grom_page("pierwszy_raz")
 
 
 @app.route("/grom/trasy/")
