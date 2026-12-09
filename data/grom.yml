@@ -177,11 +177,13 @@ faq:
     krotko: Pierwszy raz?
     odpowiedz: Zapraszamy także ekipy, które jeszcze nigdy nie startowały w rajdzie przygodowym. Zajrzyjcie na stronę „Pierwszy raz”.
 
+# Lista startowa jest na stronie Zapisy.
+lista_startowa: []            # {nazwa, osoby, srodowisko, miasto, trasa, klasyfikacja}
+
 wyniki:
-  lista_startowa: []          # {nazwa, osoby, srodowisko, miasto, trasa, klasyfikacja}
   wyniki_2027: null           # uzupełnić po rajdzie
 
-# Archiwum edycji. flickr_id (w cudzysłowie!) łączy kartę z albumem z data/flickr.json.
+# Poprzednie edycje (galerie na stronie Trasy). flickr_id (w cudzysłowie!) łączy kartę z albumem z data/flickr.json.
 archiwum:
   - {numer: IX, rok: 2025, data_tekst: 5 kwietnia 2025, miejsce: "okolice Zaniemyśla, Błażejewa i Kórnika", flickr_id: "72177720326163147"}
   - {numer: VIII, rok: 2023, flickr_id: "72177720322031829"}
@@ -193,6 +195,11 @@ sledzgps:
   nazwa: ŚledźGPS
   url: https://sledzgps.pl/
   opis: Podczas poprzednich edycji ekipy można było śledzić na żywo dzięki trackingowi ŚledźGPS.
+  # Ślady z poprzednich edycji (strona Trasy). Brak adresu = „wkrótce”. Adresy: https://sledzkropki.pl/events/view/<nazwa lub numer wydarzenia>
+  edycje:
+    - {rok: 2025, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/blekitny_grom_2025"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/blekitny_grom_2025_krotka"}]}
+    - {rok: 2023, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/blekitny_grom_2023"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/blekitny_grom_2023_krotka"}]}
+    - {rok: 2019, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/172"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/173"}]}
 
 archiwum_uwaga: Edycje I–III dopiszemy, gdy odnajdziemy daty i zdjęcia.
 
@@ -202,10 +209,18 @@ o_nas:
     - To w naszych drużynach po raz pierwszy poznajemy smak prawdziwej przygody i uczymy się pokazywać ją innym. Stąd pomysł na Błękitny Grom, jedyny w Polsce Harcerski Rajd Przygodowy, którego historia sięga 2003 roku.
     - Kadra rajdu to wędrownicy i instruktorzy pełni zapału.
   komenda_potwierdzona: false # skład z 2025 r.
+  # Osoby: rola, imie, zdjecie (plik z static/grom/img/, opcjonalnie), poz (kadr zdjęcia w sześciokącie), rozm (powiększenie, np. 150%).
   komenda:
-    - {rola: komendant, imie: phm. Jan Dobek}
-    - {rola: zastępca komendanta ds. tras, imie: phm. Jakub Cichy}
-    - {rola: szef biura, imie: phm. Marcin Kniat}
+    - {rola: komendant, imie: phm. Jan Dobek, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+    - {rola: zastępca komendanta ds. tras, imie: phm. Jakub Cichy, zdjecie: komenda-kuba.jpg, poz: 40% 50%, rozm: 165%}
+    - {rola: szef biura, imie: phm. Marcin Kniat, zdjecie: komenda-marcin.jpg, poz: 35% 65%, rozm: 150%}
+  # Kolejne osoby, np. odpowiedzialne za sponsorów albo zadania specjalne. Puste = sekcja się nie pokazuje.
+  # Przykład: - {rola: zadania specjalne, imie: pwd. Imię Nazwisko, zdjecie: plik.jpg}
+  zespol:                     # TESTOWE osoby, do podmiany
+    - {rola: sponsorzy, imie: anon1, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+    - {rola: zadania specjalne, imie: anon2, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+    - {rola: baza i logistyka, imie: anon3, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+  lilijka: null               # plik z static/grom/img/ (np. lilijka czternastacka); puste = bez ozdoby
 
 kontakt:
   organizator: Błękitna Czternastka

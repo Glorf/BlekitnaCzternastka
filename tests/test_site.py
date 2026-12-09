@@ -155,6 +155,7 @@ class GromTests(unittest.TestCase):
     def test_images_exist(self):
         g = self.grom
         files = [g["edycja"]["zdjecie_glowne"], g["panorama"]]
+        files += [k["zdjecie"] for k in g["o_nas"]["komenda"] + g["o_nas"]["zespol"] if k.get("zdjecie")]
         files += [d["zdjecie"] for d in g["dyscypliny"]] + [n["plik"] for n in g["naglowki"].values()]
         for name in files:
             self.assertTrue((ROOT / "static/grom/img" / name).exists(), name)
@@ -189,7 +190,7 @@ class GromTests(unittest.TestCase):
         self.assertEqual(html.count('class="hx" href="/grom/trasy/"'), len(g["dyscypliny"]))
         for text in ["Na orientację", f'{len(g["klasyfikacje"])} kategorie', f'{len(g["trasy"])} długości tras']:
             self.assertIn(text, html)
-        for url in ["/grom/trasy/", "/grom/pierwszy-raz/", "/grom/wyniki/#archiwum", "/grom/zawodnik/", "/grom/zapisy/"]:
+        for url in ["/grom/trasy/", "/grom/pierwszy-raz/", "/grom/trasy/#poprzednie-edycje", "/grom/zawodnik/", "/grom/zapisy/"]:
             self.assertIn(f'href="{url}"', html, url)
         self.assertEqual(html.count('aria-controls="odp-'), len(g["faq"]))
         for q in g["faq"]:
@@ -229,9 +230,13 @@ class GromTests(unittest.TestCase):
         zawodnik = self.html("/grom/zawodnik/")
         for q in g["faq"]:
             self.assertIn(q["pytanie"], zawodnik)
-        wyniki = self.html("/grom/wyniki/")
+        trasy_html = self.html("/grom/trasy/")
         for e in g["archiwum"]:
-            self.assertIn(f'{e["numer"]} edycja', wyniki)
+            self.assertIn(f'{e["numer"]} edycja', trasy_html)
+        for e in g["sledzgps"]["edycje"]:
+            self.assertIn(f'>{e["rok"]}<', trasy_html)
+            for s in e["trasy"]:
+                self.assertIn(s["url"], trasy_html)
         for k in g["o_nas"]["komenda"]:
             self.assertIn(k["imie"], self.html("/grom/o-nas/"))
 
@@ -242,8 +247,8 @@ class GromTests(unittest.TestCase):
             self.assertIn("Formularz wkrótce", self.html("/grom/zapisy/"))
         if not g["edycja"]["baza"]:
             self.assertIn("Baza rajdu: wkrótce", self.html("/grom/zawodnik/"))
-        if not g["wyniki"]["lista_startowa"]:
-            self.assertIn("Lista ekip pojawi się", self.html("/grom/wyniki/"))
+        if not g["lista_startowa"]:
+            self.assertIn("Lista ekip pojawi się", self.html("/grom/zapisy/"))
         if not g["zapisy"]["wplata"]["konto"]:
             self.assertIn("Dane do wpłaty podamy", self.html("/grom/zapisy/"))
 

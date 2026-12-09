@@ -66,6 +66,26 @@
     </div>
   </section>
 
+  <section id="lista-startowa">
+    <div class="wrap">
+      <h2>Lista startowa {{ grom.edycja.rok }}</h2>
+      {% if grom.lista_startowa %}
+      <div class="przewijana">
+        <table class="cennik lista-ekip">
+          <thead><tr><th scope="col">Ekipa</th><th scope="col">Osób</th><th scope="col">Środowisko</th><th scope="col">Miasto</th><th scope="col">Trasa</th><th scope="col">Kategoria</th></tr></thead>
+          <tbody>
+            {% for e in grom.lista_startowa %}
+            <tr><th scope="row">{{ e.nazwa }}</th><td>{{ e.osoby }}</td><td>{{ e.srodowisko or '–' }}</td><td>{{ e.miasto }}</td><td>{{ e.trasa }}</td><td>{{ e.klasyfikacja }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="mu">Lista ekip pojawi się po zamknięciu zapisów. {{ wkrotce() }}</p>
+      {% endif %}
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>Pierwszy raz?</h2>

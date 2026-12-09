@@ -138,7 +138,11 @@ def grom_pierwszy_raz():
 
 @app.route("/grom/trasy/")
 def grom_trasy():
-    return _grom_page("trasy")
+    grom = load_grom()
+    albumy = {a["id"]: a for a in flickr.load()}
+    for e in grom["archiwum"]:
+        e["album"] = albumy.get(str(e.get("flickr_id")))
+    return render_template("grom/trasy.html", grom=grom, page="trasy")
 
 
 @app.route("/grom/zapisy/")
@@ -153,11 +157,7 @@ def grom_zawodnik():
 
 @app.route("/grom/wyniki/")
 def grom_wyniki():
-    grom = load_grom()
-    albumy = {a["id"]: a for a in flickr.load()}
-    for e in grom["archiwum"]:
-        e["album"] = albumy.get(str(e.get("flickr_id")))
-    return render_template("grom/wyniki.html", grom=grom, page="wyniki")
+    return _grom_page("wyniki")
 
 
 

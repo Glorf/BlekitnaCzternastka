@@ -54,7 +54,7 @@
       <div class="wiecej-lista">
         <a href="{{ url_for('grom_trasy') }}"><strong>Trasy i kategorie</strong><span class="o">Dystanse, limity czasu, etapy i kategorie</span></a>
         <a href="{{ url_for('grom_pierwszy_raz') }}"><strong>Pierwszy raz na rajdzie?</strong><span class="o">Czym jest rajd przygodowy i jak się przygotować</span></a>
-        <a href="{{ url_for('grom_wyniki') }}#archiwum"><strong>Poprzednie edycje</strong><span class="o">Zdjęcia i ślady ekip</span></a>
+        <a href="{{ url_for('grom_trasy') }}#poprzednie-edycje"><strong>Poprzednie edycje</strong><span class="o">Zdjęcia i ślady ekip</span></a>
         <a href="{{ url_for('grom_zawodnik') }}"><strong>Dla zawodnika</strong><span class="o">Co zabrać, dzień rajdu, baza i dokumenty</span></a>
         <a href="{{ url_for('grom_zapisy') }}"><strong>Zapisy i wpisowe</strong><span class="o">Cennik, zasady i formularz zgłoszeniowy</span></a>
       </div>
@@ -71,7 +71,7 @@
         <a href="{{ galeria.album.url }}" aria-label="Zdjęcie {{ loop.index }} z albumu na Flickrze"><img src="{{ z }}" alt="Zdjęcie z {{ galeria.album.tytul }}" loading="lazy"></a>
         {% endfor %}
       </div>
-      <p class="mu przypis">{{ galeria.album.tytul }} · {{ galeria.album.zdjec }} zdjęć · <a class="link" href="{{ galeria.album.url }}">Cały album</a> · <a class="link" href="{{ url_for('grom_wyniki') }}#archiwum">Wszystkie edycje</a></p>
+      <p class="mu przypis">{{ galeria.album.tytul }} · {{ galeria.album.zdjec }} zdjęć · <a class="link" href="{{ galeria.album.url }}">Cały album</a> · <a class="link" href="{{ url_for('grom_trasy') }}#poprzednie-edycje">Wszystkie edycje</a></p>
       {% else %}
       <p class="mu">Zdjęcia z poprzednich edycji znajdziesz na <a class="link" href="{{ site.linki.flickr }}">Flickrze</a>.</p>
       {% endif %}

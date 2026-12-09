@@ -1,5 +1,5 @@
 {% extends "grom/base.html" %}
-{% from "grom/_makra.html" import naglowek, ikona, wkrotce, cennik_tabela with context %}
+{% from "grom/_makra.html" import naglowek, ikona, wkrotce with context %}
 {% block title %}Trasy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
 {% block desc %}Dwie trasy Błękitnego Gromu {{ grom.edycja.rok }}: krótka (ok. {{ grom.trasy[0].km }} km) i długa (ok. {{ grom.trasy[-1].km }} km), klasyfikacje Harcerska i Open.{% endblock %}
 
@@ -52,11 +52,41 @@
     </div>
   </section>
 
+  <section id="poprzednie-edycje">
+    <div class="wrap">
+      <h2>Poprzednie edycje</h2>
+      <div class="archiwum">
+        {% for e in grom.archiwum %}
+        {% set a = e.album %}
+        <figure>
+          {% if a %}<a href="{{ a.url }}" aria-label="Zdjęcia z edycji {{ e.numer }} ({{ e.rok }}) na Flickrze">
+            <img src="{{ a.okladka }}" alt="Zdjęcie z edycji {{ e.numer }} Błękitnego Gromu, {{ e.rok }}" loading="lazy"></a>
+          {% else %}<div class="brak"></div>{% endif %}
+          <figcaption>
+            <strong>{{ e.numer }} edycja · {{ e.rok }}</strong>
+            <span class="mu">{% if e.data_tekst %}{{ e.data_tekst }}{% endif %}{% if e.miejsce %}, {{ e.miejsce }}{% endif %}{% if a %}{% if e.data_tekst %} · {% endif %}{{ a.zdjec }} zdjęć{% endif %}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="mu przypis">{{ grom.archiwum_uwaga }}</p>
+
+      <h3 id="slady">Ślady z poprzednich edycji</h3>
+      <p class="mu">{{ grom.sledzgps.opis }}</p>
+      <ul class="slady">
+        {% for e in grom.sledzgps.edycje %}
+        <li><strong class="sora">{{ e.rok }}</strong>
+          <span>{% for t in e.trasy %}<a class="btn drugi" href="{{ t.url }}">Trasa {{ t.nazwa|lower }}</a>{% else %}{{ wkrotce() }}{% endfor %}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
   <section id="wpisowe">
     <div class="wrap">
       <h2>Wpisowe</h2>
-      <p class="mu">Za jednego uczestnika. Im wcześniejsza wpłata, tym taniej.</p>
-      {{ cennik_tabela() }}
+      <p class="mu">Cennik z terminami progów znajdziecie w zapisach.</p>
+      <p class="wiecej"><a class="link" href="{{ url_for('grom_zapisy') }}#cennik">Zobacz cennik</a></p>
     </div>
   </section>
 

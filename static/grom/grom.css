@@ -208,6 +208,22 @@ details p{padding-bottom:20px;color:var(--mu)}
 .pr-trasa h3{margin:6px 0 8px;font-size:22px}
 .znacznik{position:absolute;top:18px;right:20px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--sky);color:#0f1624;border-radius:999px;padding:3px 12px}
 
+.slady{list-style:none;margin-top:18px;max-width:760px}
+.slady li{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--li)}
+.slady strong{font-size:26px;color:var(--ye)}
+.slady span{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.slady .btn{padding:8px 18px;font-size:15px}
+
+/* O  N A S : osoby w sześciokątach */
+#komenda .wrap{position:relative}
+.lilijka{position:absolute;right:24px;top:-10px;height:150px;width:auto;opacity:.9}
+.ludzie{display:flex;flex-wrap:wrap;gap:34px 44px;margin-top:30px}
+.osoba{width:220px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.osoba .foto{width:200px;aspect-ratio:1/.87;clip-path:url(#rhex);background:#262e44 center/cover;display:grid;place-items:center;color:var(--mu);font-size:56px;margin-bottom:14px}
+.osoba strong{font:700 19px/1.25 Sora,sans-serif}
+.osoba span{color:var(--mu);font-size:15px;margin-top:4px;line-height:1.35}
+@media(max-width:820px){.lilijka{display:none}.ludzie{gap:26px 14px}.osoba{width:calc(50% - 8px)}.osoba .foto{width:min(150px,100%)}}
+
 /* S T O P K A */
 footer{margin-top:120px;border-top:1px solid var(--li);padding:40px 0;color:var(--mu);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
