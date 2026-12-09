@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grom 2027 – 1. Ciemna ostra</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Kierunek 1: "Uderzenie" – plakat sportowy. Wszystko pochylone pod kątem błyskawicy. */
+:root{--bg:#171b26;--navy:#293040;--or:#ff7f0e;--sky:#55c3ff;--ye:#ffce4a;--tx:#f4f6fa;--mu:#a3abbd}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--tx);font:17px/1.55 Barlow,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.big{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.92}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font:800 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:17px 34px;background:var(--or);color:#14161d;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:var(--ye)}
+.btn.b{background:var(--tx)}
+/* P A S E K  I  N A G Ł Ó W E K */
+.ticker{background:var(--ye);color:#14161d;font:800 15px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.12em;padding:9px 24px;text-align:center}
+header{position:sticky;top:0;z-index:9;background:rgba(23,27,38,.94);border-bottom:1px solid #2c3345}
+header .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.mark{display:flex;align-items:center;gap:10px;font:italic 900 26px 'Barlow Condensed';text-transform:uppercase}
+.mark svg{height:40px}
+nav{margin-left:auto;display:flex;gap:22px;font:600 18px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.05em}
+nav a:hover,nav a.on{color:var(--or)}
+header .btn{padding:12px 24px;font-size:17px}
+/* H E R O */
+.hero{position:relative;min-height:min(780px,calc(100vh - 103px));display:flex;align-items:center}
+.hero .foto{position:absolute;inset:0 0 0 42%;background:url(img/wheelie.jpg) 68% 45%/cover;clip-path:polygon(32% 0,100% 0,100% 100%,0 100%)}
+.hero .slash{position:absolute;inset:0 0 0 42%;background:linear-gradient(var(--or),#d96c0a);transform:translateX(-22px);clip-path:polygon(32% 0,calc(32% + 18px) 0,18px 100%,0 100%)}
+.hero .wrap{position:relative;width:100%;padding-top:50px;padding-bottom:50px}
+.hero h1{font-size:clamp(72px,11.5vw,160px);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 span{display:block;color:var(--or);margin-left:.35em}
+.hero .kiedy{font:600 clamp(22px,2.6vw,30px) 'Barlow Condensed';text-transform:uppercase;letter-spacing:.08em;margin:22px 0 28px}
+.hero .kiedy b{color:var(--sky)}
+.hero .btn{margin:0 6px 10px 0}
+/* T A B L I C A  W Y N I K Ó W */
+.tablica{background:var(--navy);border-block:4px solid var(--or)}
+.tablica .wrap{display:grid;grid-template-columns:1.5fr repeat(4,1fr)}
+.tablica .wrap>div{padding:22px 18px;border-left:1px solid #46506a}
+.tablica .wrap>div:first-child{border:0}
+.tablica .big{font-size:62px;display:block}
+.tablica small{color:var(--mu);text-transform:uppercase;font-size:13px;letter-spacing:.12em}
+.tablica .wrap>div:first-child .big{color:var(--ye);font-size:84px;line-height:.8}
+section{padding:96px 0}
+h2{font-size:clamp(48px,7vw,92px);margin-bottom:34px}
+h2 em{color:var(--or);font-style:italic}
+.lead{font-size:22px;max-width:34em;color:#cfd5e2;margin:-14px 0 40px}
+/* D Y S C Y P L I N Y */
+.dys{display:flex;height:520px;gap:8px;padding:0 40px}
+.dys figure{position:relative;flex:1;transform:skewX(-14deg);overflow:hidden;transition:flex .4s}
+.dys figure:hover{flex:2.2}
+.dys i{position:absolute;inset:0 -80px;transform:skewX(14deg);background-size:cover;background-position:center}
+.dys figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(23,27,38,.95))}
+.dys figcaption{position:absolute;z-index:1;left:22px;bottom:22px;transform:skewX(14deg);font:italic 900 38px/.95 'Barlow Condensed';text-transform:uppercase}
+.dys figcaption small{display:block;font:700 14px Barlow;letter-spacing:.14em;color:var(--ye);margin-bottom:6px}
+/* D W I E  T R A S Y */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.t{padding:48px 56px;background:var(--navy);clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%)}
+.t+.t{background:var(--or);color:#14161d;clip-path:polygon(40px 0,100% 0,100% 100%,0 100%);margin-left:-40px}
+.t h3{font-size:44px}
+.t .km{font:italic 900 clamp(100px,14vw,190px)/.9 'Barlow Condensed';display:block;margin:6px 0 14px}
+.t .km small{font-size:.28em}
+.t ul{list-style:none;font:600 22px/1.9 'Barlow Condensed';text-transform:uppercase;letter-spacing:.03em}
+/* C E N Y  N A  O S I  C Z A S U */
+.progi{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.prog{border-top:8px solid #46506a;padding:22px 4px}
+.prog.teraz{border-color:var(--ye)}
+.prog .big{font-size:74px}
+.prog p{color:var(--mu)}
+.prog.teraz .big{color:var(--ye)}
+.pas{background:linear-gradient(rgba(23,27,38,.72),rgba(23,27,38,.72)),url(img/rowery.jpg) center/cover;text-align:center;padding:130px 0}
+.pas h2{margin-bottom:26px}
+/* T A B E L A  T R A S */
+.sub-hero{padding:90px 0 70px;background:linear-gradient(100deg,var(--bg) 35%,rgba(23,27,38,.35)),url(img/przeprawa.jpg) center 40%/cover}
+.sub-hero h1{font-size:clamp(70px,11vw,150px)}
+table{width:100%;border-collapse:collapse;font:600 24px 'Barlow Condensed';text-transform:uppercase}
+th,td{padding:18px 16px;border-bottom:1px solid #343c52;text-align:left}
+thead th{font:italic 900 42px 'Barlow Condensed';border-bottom:4px solid var(--or)}
+tbody th{color:var(--mu);font-size:17px;letter-spacing:.12em;width:30%}
+.klasy{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.klasy div{border-left:10px solid var(--sky);padding:6px 0 6px 24px;transform:skewX(-8deg)}
+.klasy h3{font-size:40px;margin-bottom:8px}
+.note{color:var(--mu);font-size:15px;margin-top:18px}
+footer{border-top:4px solid var(--or);padding:40px 0;color:var(--mu);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:860px){
+ nav{display:none}header .btn{margin-left:auto}.mark span{display:none}
+ .hero{align-items:flex-end;min-height:640px}
+ .hero .foto{inset:0 0 38% 0;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}.hero .slash{display:none}
+ .tablica .wrap{grid-template-columns:1fr 1fr}.tablica .big{font-size:48px}.tablica .wrap>div:first-child .big{font-size:72px}.tablica .wrap>div:first-child{grid-column:1/-1}
+ .dys{flex-direction:column;height:auto;padding:0 24px}.dys figure{height:170px;flex:none!important;transform:none;clip-path:polygon(0 12px,100% 0,100% calc(100% - 12px),0 100%)}.dys i{inset:0;transform:none}.dys figcaption{transform:none}
+ .duel,.progi,.klasy{grid-template-columns:1fr}.t,.t+.t{clip-path:none;margin:0;padding:36px 24px}
+ th,td{padding:12px 6px;font-size:18px}thead th{font-size:28px}section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="bolt" viewBox="0 0 20 32"><path fill="#ff7f0e" d="M20 0 5 19l8 3z"/><path fill="#55c3ff" d="M5 19l4-5 7 6-3 4z"/><path fill="#ffce4a" d="M9 18l6 4L1 32z"/></symbol></svg>
+
+<!-- P A S E K -->
+<div class="ticker">X edycja · 10.04.2027 · Puszcza Notecka · zapisy wkrótce</div>
+<!-- H E A D E R -->
+<header><div class="wrap">
+ <a class="mark" href="#/start"><svg viewBox="0 0 20 32" width="25"><use href="#bolt"/></svg><span>Błękitny Grom</span></a>
+ <nav><a href="#/start">Rajd</a><a href="#/trasy">Trasy</a><a href="#/start">Zapisy</a><a href="#/start">Dla zawodnika</a><a href="#/start">Wyniki</a><a href="#/start">O nas</a></nav>
+ <a class="btn" href="#/start">Zapisz ekipę</a>
+</div></header>
+
+<!-- S T A R T -->
+<main data-widok="start">
+ <div class="hero">
+  <div class="foto"></div><div class="slash"></div>
+  <div class="wrap">
+   <h1>Błękitny<span>Grom</span></h1>
+   <p class="kiedy">Harcerski rajd przygodowy<br><b>10 kwietnia 2027</b> · Puszcza Notecka</p>
+   <a class="btn" href="#/start">Zapisz ekipę</a> <a class="btn b" href="#/trasy">Zobacz trasy</a>
+  </div>
+ </div>
+ <div class="tablica"><div class="wrap">
+  <div><span class="big" data-dni>–</span><small>dni do startu</small></div>
+  <div><span class="big">2</span><small>trasy</small></div>
+  <div><span class="big">35/80</span><small>kilometrów</small></div>
+  <div><span class="big">8/12</span><small>godzin limitu</small></div>
+  <div><span class="big">3–4</span><small>osoby w ekipie</small></div>
+ </div></div>
+ <section>
+  <div class="wrap"><h2>Siłą <em>własnych mięśni</em></h2><p class="lead">Dotrzeć na metę jak najszybciej, w określonym czasie. Po drodze mapa, rower, kajak i zadania, których nie da się przewidzieć.</p></div>
+  <div class="dys">
+   <figure><i style="background-image:url(img/rowery.jpg)"></i><figcaption><small>ETAP</small>Rower</figcaption></figure>
+   <figure><i style="background-image:url(img/lampion.jpg)"></i><figcaption><small>ETAP</small>Bieg na orientację</figcaption></figure>
+   <figure><i style="background-image:url(img/kajak.jpg)"></i><figcaption><small>ETAP</small>Kajaki</figcaption></figure>
+   <figure><i style="background-image:url(img/przeprawa.jpg)"></i><figcaption><small>PO DRODZE</small>Zadania specjalne</figcaption></figure>
+  </div>
+ </section>
+ <div class="duel">
+  <div class="t"><h3>Trasa krótka</h3><span class="km">35<small> KM</small></span><ul><li>wiek 13+</li><li>limit 8 godzin</li><li>1–2 zadania specjalne</li></ul></div>
+  <div class="t"><h3>Trasa długa</h3><span class="km">80<small> KM</small></span><ul><li>wiek 16+</li><li>limit 12 godzin</li><li>4 zadania specjalne</li></ul></div>
+ </div>
+ <section><div class="wrap">
+  <h2>Im wcześniej, <em>tym taniej</em></h2>
+  <div class="progi">
+   <div class="prog teraz"><p>I próg · termin wkrótce</p><div class="big">od 100 zł</div><p>za osobę</p></div>
+   <div class="prog"><p>II próg</p><div class="big">od 110 zł</div><p>za osobę</p></div>
+   <div class="prog"><p>III próg</p><div class="big">od 135 zł</div><p>za osobę</p></div>
+  </div>
+  <p class="note">Kwoty z 2025 r. (krótka, harcerska), pokazane poglądowo. Cennik 2027 uzupełnimy.</p>
+ </div></section>
+ <div class="pas"><div class="wrap"><h2>Pierwszy raz?<br><em>PrzedGROM</em></h2><p class="lead" style="margin:0 auto 28px">Krótki trening: rower i bieg na orientację, 2–3 godziny. Termin 2027 wkrótce.</p><a class="btn" href="#/start">Sprawdź trening</a></div></div>
+</main>
+
+<!-- T R A S Y -->
+<main data-widok="trasy" hidden>
+ <div class="sub-hero"><div class="wrap"><h1>Trasy</h1><p class="lead" style="margin:10px 0 0">Dwie długości, dwie klasyfikacje. Wybierzcie swoją.</p></div></div>
+ <section><div class="wrap">
+  <table>
+   <thead><tr><th></th><th>Krótka</th><th>Długa</th></tr></thead>
+   <tbody>
+    <tr><th>Dystans</th><td>ok. 35 km</td><td>ok. 80 km</td></tr>
+    <tr><th>Limit czasu</th><td>8 godzin</td><td>12 godzin</td></tr>
+    <tr><th>Wiek</th><td>13+</td><td>16+</td></tr>
+    <tr><th>Rower</th><td>tak</td><td>tak</td></tr>
+    <tr><th>Bieg na orientację</th><td>tak</td><td>tak</td></tr>
+    <tr><th>Kajaki</th><td>tak</td><td>tak</td></tr>
+    <tr><th>Zadania specjalne</th><td>1–2</td><td>4</td></tr>
+   </tbody>
+  </table>
+  <p class="note">Parametry z poprzedniej edycji. Schematy tras pojawią się w informatorze technicznym.</p>
+  <h2 style="margin-top:80px">Klasyfikacje</h2>
+  <div class="klasy">
+   <div><h3>Harcerska</h3><p>Aktywni harcerze i skauci wszystkich organizacji do 21 lat. Opiekun bez górnej granicy wieku.</p></div>
+   <div><h3>Open</h3><p>Dla wszystkich: harcerzy, byłych harcerzy i osób niezwiązanych z harcerstwem.</p></div>
+  </div>
+  <p style="margin-top:56px"><a class="btn" href="#/start">Zapisz ekipę</a> <a class="btn b" href="#/start">Informator (wkrótce)</a></p>
+ </div></section>
+</main>
+
+<!-- S T O P K A -->
+<footer><div class="wrap"><span>Organizator: Błękitna Czternastka · blekitnygrom@zhp.net.pl · +48 603 396 144</span><span>Partnerzy i patronaty – wkrótce</span><a href="index.html">← wszystkie makiety</a></div></footer>
+<script src="wspolne.js"></script>
+</body>
+</html>

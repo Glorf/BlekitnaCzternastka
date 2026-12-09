@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trasy: propozycje | Błękitny Grom</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/fontawesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="../../../static/grom/grom.css">
+<style>
+/* Tylko makieta: układ propozycji. Dane z 2025 r., do potwierdzenia. */
+.prop{padding:80px 0 0}
+.prop>.wrap>.et{display:inline-block;font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--or);border:1px solid var(--or);border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.prop h2{margin-bottom:8px}
+.prop .pl{max-width:70ch;color:var(--mu);margin-bottom:34px}
+.top{padding:70px 0 0}
+.top h1{font-size:clamp(36px,6vw,64px)}
+.kd{background:#1a2030;border-radius:var(--rc);padding:22px 26px}
+
+/* A: macierz 2x2 */
+.mx{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px}
+.mx>div{border-radius:var(--rc)}
+.mx .rog{background:none}
+.mx .kol{background:#1a2030;padding:22px 24px;border-top:4px solid var(--sky)}
+.mx .kol.d{border-color:var(--or)}
+.mx .kol b{display:block;font:800 clamp(34px,4.4vw,52px)/1 Sora,sans-serif}
+.mx .kol b small{font-size:.38em;font-weight:600;color:var(--mu)}
+.mx .kol span{display:block;color:var(--mu);font-size:15px;margin-top:6px}
+.mx .wier{background:#1a2030;padding:22px 20px;display:flex;flex-direction:column;justify-content:center}
+.mx .wier h3{font-size:22px;margin:0 0 4px}
+.mx .wier span{color:var(--mu);font-size:14px;line-height:1.4}
+.mx .kom{border:1px solid var(--li);padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mx .kom em{font-style:normal;color:var(--mu);font-size:14px;line-height:1.35}
+.mx .kom strong{font:800 28px/1 Sora,sans-serif;color:var(--ye);white-space:nowrap}
+.mx .kom strong small{display:block;font:500 12px Inter,sans-serif;color:var(--mu);letter-spacing:.05em;text-align:right;margin-bottom:4px}
+.wspolne{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:var(--mu);font-size:15px}
+.wspolne i{color:var(--or);margin-right:6px}
+
+/* B: dwa kroki */
+.krok{display:flex;gap:16px;align-items:center;margin:0 0 12px;font:600 15px Inter,sans-serif;color:var(--mu)}
+.krok b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#1b1205}
+.wybor{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.opcja{cursor:pointer;border:2px solid var(--li);background:#1a2030;color:var(--tx);border-radius:var(--rc);padding:18px 26px;text-align:left;font:inherit;min-width:230px;transition:border-color .15s,background .15s}
+.opcja:hover{border-color:rgba(255,255,255,.35)}
+.opcja[aria-pressed=true]{border-color:var(--or);background:#2a2216}
+.opcja b{display:block;font:800 32px/1.1 Sora,sans-serif}
+.opcja span{color:var(--mu);font-size:15px}
+.wynik{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:#1a2030;border-radius:var(--rc);padding:30px 34px;border-left:6px solid var(--or)}
+.wynik .hexn{width:170px;aspect-ratio:1/.87;clip-path:url(#rhex);background:var(--or);color:#1b1205;display:grid;place-items:center;text-align:center;font:800 40px/1 Sora,sans-serif}
+.wynik .hexn small{display:block;font:600 14px Inter,sans-serif;margin-top:2px}
+.wynik h3{font-size:28px;margin:0 0 8px}
+.wynik dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px}
+.wynik dt{color:var(--mu)}
+.wynik dd{font-weight:600}
+
+/* C: sciezki etapow */
+.sciezka{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;padding:26px 0;border-top:1px solid var(--li)}
+.sciezka:last-of-type{border-bottom:1px solid var(--li)}
+.hexb{width:170px;aspect-ratio:1/.87;clip-path:url(#rhex);display:grid;place-items:center;text-align:center;color:#101521;font:800 44px/1 Sora,sans-serif}
+.hexb small{display:block;font:600 14px Inter,sans-serif}
+.krotka .hexb{background:var(--sky)}.dluga .hexb{background:var(--or)}
+.lancuch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0}
+.etap{display:flex;flex-direction:column;align-items:center;text-align:center;width:112px;font-size:14px;line-height:1.25}
+.etap .h{width:76px;aspect-ratio:1/.87;clip-path:url(#rhex);background:#262e44;display:grid;place-items:center;font-size:26px;margin-bottom:6px}
+.lancuch .str{color:var(--mu);margin:-22px 2px 0}
+.zad{margin-left:12px;padding:6px 14px;border-radius:999px;background:#262e44;font-size:14px}
+.zad b{color:var(--ye)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px;color:var(--mu);font-size:15px}
+.meta strong{color:var(--tx)}
+.kat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.kat>div{border-radius:var(--rc);padding:20px 24px;background:#1a2030}
+.kat h3{margin:0 0 4px;font-size:22px}
+.kat .tp{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
+
+@media(max-width:820px){
+ .mx{grid-template-columns:1fr 1fr}.mx .rog{display:none}
+ .mx .wier{grid-column:1/-1}
+ .mx .kom{flex-direction:column;align-items:flex-start}
+ .mx .kom strong small{text-align:left}
+ .wynik{grid-template-columns:1fr}
+ .sciezka{grid-template-columns:1fr}
+ .kat{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="rhex" clipPathUnits="objectBoundingBox"><path d="M0.3350 0.0000 L0.6650 0.0000 Q0.7500 0.0000 0.7925 0.0850 L0.9575 0.4150 Q1.0000 0.5000 0.9575 0.5850 L0.7925 0.9150 Q0.7500 1.0000 0.6650 1.0000 L0.3350 1.0000 Q0.2500 1.0000 0.2075 0.9150 L0.0425 0.5850 Q0.0000 0.5000 0.0425 0.4150 L0.2075 0.0850 Q0.2500 0.0000 0.3350 0.0000 Z"/></clipPath></defs></svg>
+
+<div class="top"><div class="wrap">
+  <h1>Trasy: trzy propozycje</h1>
+  <p class="mu" style="max-width:68ch;margin-top:14px">Dwie trasy (krótka i długa) i dwie kategorie (Harcerska i Open) to cztery kombinacje. Każda propozycja pokazuje to inaczej. Liczby i ceny z edycji 2025, do potwierdzenia. Schematów tras nie ma w żadnej z propozycji.</p>
+</div></div>
+
+<!-- A -->
+<section class="prop"><div class="wrap">
+  <span class="et">Propozycja A</span>
+  <h2>Macierz 2 × 2</h2>
+  <p class="pl">Trasy w kolumnach, kategorie w wierszach. Na przecięciu cztery możliwości z ceną „od”. Najszybciej widać, że wybór to dwa niezależne pytania: ile kilometrów i w której kategorii.</p>
+  <div class="mx">
+    <div class="rog"></div>
+    <div class="kol"><b>35 <small>km</small></b><h3 style="font-size:20px;margin-top:6px">Trasa krótka</h3><span>limit 8 godzin · od 13 lat · 1–2 zadania specjalne</span></div>
+    <div class="kol d"><b>80 <small>km</small></b><h3 style="font-size:20px;margin-top:6px">Trasa długa</h3><span>limit 12 godzin · od 16 lat · 4 zadania specjalne</span></div>
+
+    <div class="wier"><h3>Harcerska</h3><span>dla harcerzy i skautów do 21 lat</span></div>
+    <div class="kom"><em>Harcerska<br>trasa krótka</em><strong><small>od</small>100 zł</strong></div>
+    <div class="kom"><em>Harcerska<br>trasa długa</em><strong><small>od</small>150 zł</strong></div>
+
+    <div class="wier"><h3>Open</h3><span>dla wszystkich, bez górnej granicy wieku</span></div>
+    <div class="kom"><em>Open<br>trasa krótka</em><strong><small>od</small>120 zł</strong></div>
+    <div class="kom"><em>Open<br>trasa długa</em><strong><small>od</small>190 zł</strong></div>
+  </div>
+  <div class="wspolne">
+    <span><i class="fa fa-bicycle"></i>rower</span><span><i class="fa fa-compass"></i>bieg na orientację</span><span><i class="fa fa-tint"></i>kajaki</span><span style="margin-left:auto">Etapy takie same na obu trasach. Ceny za osobę, od najniższego progu.</span>
+  </div>
+</div></section>
+
+<!-- B -->
+<section class="prop"><div class="wrap">
+  <span class="et">Propozycja B</span>
+  <h2>Dwa kroki</h2>
+  <p class="pl">Zawodnik klika trasę, potem kategorię, a niżej pojawia się jego wariant: kilometry, limit, wiek, cena. Pokazujemy tylko to, co go dotyczy, zamiast czterech bloków naraz. Bez JavaScriptu (i dla wyszukiwarek) pokazalibyśmy wszystkie cztery warianty pod spodem.</p>
+  <p class="krok"><b>1</b>Wybierz trasę</p>
+  <div class="wybor" id="b-trasa">
+    <button class="opcja" data-v="k" aria-pressed="true"><b>Krótka</b><span>ok. 35 km · 8 godzin</span></button>
+    <button class="opcja" data-v="d" aria-pressed="false"><b>Długa</b><span>ok. 80 km · 12 godzin</span></button>
+  </div>
+  <p class="krok"><b>2</b>Wybierz kategorię</p>
+  <div class="wybor" id="b-kat">
+    <button class="opcja" data-v="h" aria-pressed="true"><b>Harcerska</b><span>harcerze i skauci do 21 lat</span></button>
+    <button class="opcja" data-v="o" aria-pressed="false"><b>Open</b><span>dla wszystkich</span></button>
+  </div>
+  <div class="wynik" id="b-wynik" aria-live="polite">
+    <div class="hexn"><span id="b-km">35<small>km</small></span></div>
+    <div><h3 id="b-tyt"></h3>
+      <dl><dt>Limit czasu</dt><dd id="b-lim"></dd><dt>Wiek</dt><dd id="b-wiek"></dd><dt>Zadania specjalne</dt><dd id="b-zad"></dd><dt>Etapy</dt><dd>rower, bieg na orientację, kajaki</dd><dt>Wpisowe za osobę</dt><dd id="b-cena"></dd></dl>
+    </div>
+  </div>
+</div></section>
+
+<!-- C -->
+<section class="prop"><div class="wrap">
+  <span class="et">Propozycja C</span>
+  <h2>Ścieżki etapów</h2>
+  <p class="pl">Każda trasa to rząd: duży sześciokąt z kilometrami i łańcuch etapów, które trzeba pokonać. Widać od razu, że etapy są te same, a różni się długość i liczba zadań specjalnych. Kategorie to osobny, krótki akapit pod spodem, bo nie zmieniają trasy.</p>
+  <div class="sciezka krotka">
+    <div class="hexb"><span>35<small>km · krótka</small></span></div>
+    <div>
+      <div class="lancuch">
+        <div class="etap"><div class="h"><i class="fa fa-bicycle"></i></div>rower</div><span class="str">›</span>
+        <div class="etap"><div class="h"><i class="fa fa-compass"></i></div>bieg na orientację</div><span class="str">›</span>
+        <div class="etap"><div class="h"><i class="fa fa-tint"></i></div>kajaki</div>
+        <span class="zad"><b>1–2</b> zadania specjalne po drodze</span>
+      </div>
+      <div class="meta"><span>limit <strong>8 godzin</strong></span><span>wiek <strong>od 13 lat</strong></span></div>
+    </div>
+  </div>
+  <div class="sciezka dluga">
+    <div class="hexb"><span>80<small>km · długa</small></span></div>
+    <div>
+      <div class="lancuch">
+        <div class="etap"><div class="h"><i class="fa fa-bicycle"></i></div>rower</div><span class="str">›</span>
+        <div class="etap"><div class="h"><i class="fa fa-compass"></i></div>bieg na orientację</div><span class="str">›</span>
+        <div class="etap"><div class="h"><i class="fa fa-tint"></i></div>kajaki</div>
+        <span class="zad"><b>4</b> zadania specjalne po drodze</span>
+      </div>
+      <div class="meta"><span>limit <strong>12 godzin</strong></span><span>wiek <strong>od 16 lat</strong></span></div>
+    </div>
+  </div>
+  <div class="kat">
+    <div><span class="tp">kategoria</span><h3>Harcerska</h3><p class="mu">Dla aktywnych harcerzy i skautów wszystkich organizacji do 21 lat. Opiekun może startować bez górnego limitu wieku.</p></div>
+    <div><span class="tp">kategoria</span><h3>Open</h3><p class="mu">Dla wszystkich: harcerzy aktywnych i nieaktywnych oraz osób niezwiązanych z harcerstwem, bez górnej granicy wieku.</p></div>
+  </div>
+  <p class="mu przypis" style="margin-top:14px">Wybór trasy i kategorii jest niezależny: każda kategoria może przejść każdą trasę.</p>
+</div></section>
+<div style="height:90px"></div>
+
+<script>
+const T={k:{km:35,n:'Krótka',lim:'8 godzin',wiek:'od 13 lat',zad:'1–2'},d:{km:80,n:'Długa',lim:'12 godzin',wiek:'od 16 lat',zad:'4'}};
+const K={h:'Harcerska',o:'Open'};
+const C={h:{k:100,d:150},o:{k:120,d:190}};
+let t='k',k='h';
+function ust(box,v){box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function rys(){
+  const x=T[t];
+  document.getElementById('b-km').innerHTML=x.km+'<small>km</small>';
+  document.getElementById('b-tyt').textContent=`Trasa ${x.n.toLowerCase()}, kategoria ${K[k]}`;
+  document.getElementById('b-lim').textContent=x.lim;
+  document.getElementById('b-wiek').textContent=x.wiek;
+  document.getElementById('b-zad').textContent=x.zad;
+  document.getElementById('b-cena').textContent='od '+C[k][t]+' zł (stawka z 2025 r.)';
+}
+document.getElementById('b-trasa').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=b.dataset.v;ust(e.currentTarget,t);rys()}});
+document.getElementById('b-kat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=b.dataset.v;ust(e.currentTarget,k);rys()}});
+rys();
+</script>
+</body>
+</html>

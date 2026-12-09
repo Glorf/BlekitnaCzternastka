@@ -1,0 +1,25 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% set w = grom.wyniki %}
+{% block title %}Wyniki | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Wyniki Błękitnego Gromu {{ grom.edycja.rok }} i śledzenie ekip na żywo.{% endblock %}
+
+{% block content %}
+  {{ naglowek('wyniki', 'Wyniki', 'Kto najlepiej radzi sobie na trasie Gromu 2027?') }}
+
+  <section id="wyniki">
+    <div class="wrap">
+      <h2>Wyniki {{ grom.edycja.rok }}</h2>
+      {% if w.wyniki_2027 %}<div class="tresc"><p>{{ w.wyniki_2027 }}</p></div>
+      {% else %}<p class="mu">Wyniki opublikujemy po rajdzie, {{ grom.edycja.data_tekst }}. {{ wkrotce() }}</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="sledzenie">
+    <div class="wrap">
+      <h2>Śledzenie na żywo</h2>
+      <p class="mu">{{ grom.sledzgps.opis }}</p>
+      <p class="wiecej"><a class="btn" href="{{ grom.sledzgps.url }}">{{ grom.sledzgps.nazwa }}</a></p>
+    </div>
+  </section>
+{% endblock %}

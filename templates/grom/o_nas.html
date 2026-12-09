@@ -1,0 +1,60 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce with context %}
+{% block title %}O nas | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Organizator Błękitnego Gromu: szczep Błękitna Czternastka z Poznania, komenda rajdu i kontakt.{% endblock %}
+
+{% block content %}
+  {{ naglowek('o_nas', 'O nas', 'Kto stoi za Gromem.') }}
+
+  <section>
+    <div class="wrap">
+      <div class="tresc">{% for p in grom.o_nas.opis %}<p>{{ p }}</p>{% endfor %}</div>
+      <p class="wiecej"><a class="link" href="{{ url_for('start') }}">Poznaj cały szczep</a></p>
+    </div>
+  </section>
+
+  {# Kształt sześciokąta z zaokrąglonymi rogami (ten sam co na stronie szczepu). #}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="rhex" clipPathUnits="objectBoundingBox"><path d="M0.3350 0.0000 L0.6650 0.0000 Q0.7500 0.0000 0.7925 0.0850 L0.9575 0.4150 Q1.0000 0.5000 0.9575 0.5850 L0.7925 0.9150 Q0.7500 1.0000 0.6650 1.0000 L0.3350 1.0000 Q0.2500 1.0000 0.2075 0.9150 L0.0425 0.5850 Q0.0000 0.5000 0.0425 0.4150 L0.2075 0.0850 Q0.2500 0.0000 0.3350 0.0000 Z"/></clipPath></defs></svg>
+
+  {% macro osoby(lista) %}
+  <div class="ludzie">
+    {% for k in lista %}
+    <div class="osoba">
+      <div class="foto"{% if k.zdjecie %} style="background-image:url('{{ url_for('static', filename='grom/img/' ~ k.zdjecie) }}');background-position:{{ k.poz or 'center' }}{% if k.rozm %};background-size:{{ k.rozm }}{% endif %}" role="img" aria-label="{{ k.imie }}"{% else %} aria-hidden="true"{% endif %}>{% if not k.zdjecie %}<i class="fa fa-user"></i>{% endif %}</div>
+      <strong>{{ k.imie }}</strong>
+      <span>{{ k.rola|capitalize }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endmacro %}
+
+  <section id="komenda">
+    <div class="wrap">
+      {% if grom.o_nas.lilijka %}<img class="lilijka" src="{{ url_for('static', filename='grom/img/' ~ grom.o_nas.lilijka) }}" alt="" aria-hidden="true">{% endif %}
+      <h2>Komenda rajdu</h2>
+      {{ osoby(grom.o_nas.komenda) }}
+    </div>
+  </section>
+
+  {% if grom.o_nas.zespol %}
+  <section id="zespol">
+    <div class="wrap">
+      <h2>Zespół rajdu</h2>
+      {{ osoby(grom.o_nas.zespol) }}
+    </div>
+  </section>
+  {% endif %}
+
+  <section>
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <dl class="fakty">
+        <dt>Organizator</dt><dd>{{ grom.kontakt.organizator }}</dd>
+        <dt>Adres</dt><dd>{{ grom.kontakt.adres }}</dd>
+        <dt>E-mail</dt><dd><a href="mailto:{{ grom.kontakt.email }}">{{ grom.kontakt.email }}</a></dd>
+        <dt>Telefon</dt><dd><a href="{{ grom.kontakt.telefon|tel }}">{{ grom.kontakt.telefon }}</a></dd>
+        <dt>Media</dt><dd><a href="{{ site.linki.facebook }}">Facebook</a> · <a href="{{ site.linki.instagram }}">Instagram</a> · <a href="{{ site.linki.flickr }}">Flickr</a></dd>
+      </dl>
+    </div>
+  </section>
+{% endblock %}

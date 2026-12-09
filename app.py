@@ -2,6 +2,7 @@
 
 Cała treść do aktualizowania (drużyny, kontakty, obozy) jest w data/site.yml.
 """
+import datetime
 import random
 import re
 from pathlib import Path
@@ -18,6 +19,12 @@ app = Flask(__name__)
 
 def load_site():
     with open(ROOT / "data" / "site.yml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def load_grom():
+    """Treść strony rajdu Błękitny Grom (data/grom.yml)."""
+    with open(ROOT / "data" / "grom.yml", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -99,6 +106,67 @@ def archiwum():
 @app.route("/procent/")
 def procent():
     return render_template("procent.html", page="procent")
+
+
+def _grom_page(page, **extra):
+    """Wspólny kontekst podstron Gromu: dane z data/grom.yml i klucz aktywnej pozycji menu."""
+    grom = load_grom()
+    return render_template(f"grom/{page}.html", grom=grom, page=page, **extra)
+
+
+def grom_galeria(grom):
+    """Mała galeria Gromu na Starcie: zdjęcia z pierwszego albumu z data/flickr.json, który je ma."""
+    albumy = {a["id"]: a for a in flickr.load()}
+    wybrane = list(grom["galeria"].get("pliki") or [])  # nazwy plików z static/grom/img/galeria/
+    for album_id in grom["galeria"]["albumy"]:
+        a = albumy.get(str(album_id))
+        if a and (wybrane or a.get("zdjecia")):
+            # ręcznie wybrane pliki mają pierwszeństwo przed losową próbką z Flickra
+            return {"album": a, "zdjecia": wybrane or a["zdjecia"][: grom["galeria"]["liczba"]]}
+    return None
+
+
+@app.route("/grom/")
+def grom_start():
+    grom = load_grom()
+    dni = max(0, (grom["edycja"]["data"] - datetime.date.today()).days)
+    return _grom_page("start", dni=dni, galeria=grom_galeria(grom))
+
+
+@app.route("/grom/pierwszy-raz/")
+def grom_pierwszy_raz():
+    return _grom_page("pierwszy_raz")
+
+
+@app.route("/grom/trasy/")
+def grom_trasy():
+    grom = load_grom()
+    albumy = {a["id"]: a for a in flickr.load()}
+    for e in grom["archiwum"]:
+        e["album"] = albumy.get(str(e.get("flickr_id")))
+    return render_template("grom/trasy.html", grom=grom, page="trasy")
+
+
+@app.route("/grom/zapisy/")
+def grom_zapisy():
+    return _grom_page("zapisy")
+
+
+@app.route("/grom/zawodnik/")
+def grom_zawodnik():
+    return _grom_page("zawodnik")
+
+
+@app.route("/grom/wyniki/")
+def grom_wyniki():
+    return _grom_page("wyniki")
+
+
+
+
+@app.route("/grom/o-nas/")
+def grom_o_nas():
+    return _grom_page("o_nas")
 
 
 if __name__ == "__main__":

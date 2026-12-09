@@ -1,0 +1,274 @@
+# Błękitny Grom: treść strony rajdu (/grom/...). Edytuj tutaj, nie w szablonach.
+# Uwaga: tekst zawierający ": " trzeba ująć w cudzysłów (test to wyłapie).
+# Wszystko, czego jeszcze nie wiemy, zostaw puste (null, "" lub []): strona pokaże „wkrótce”.
+# Flagi *_potwierdzone: false oznaczają dane z 2025 r., przy których strona dopisuje „do potwierdzenia”.
+
+edycja:
+  numer: X                    # rzymski numer edycji
+  rok: 2027
+  data: 2027-04-10            # do odliczania; format RRRR-MM-DD
+  data_tekst: 10 kwietnia 2027
+  miejsce: Puszcza Notecka
+  baza: Szkoła Podstawowa im. Agnieszki Bartol, Chojno-Wieś 79, 64-510 Chojno-Wieś   # puste = "wkrótce"
+  baza_krotko: Szkoła Podstawowa w Chojno-Wieś   # w stopce
+  nazwa: Harcerski Rajd Przygodowy
+  tytul: Błękitny Grom
+  zdjecie_glowne: start-2025.jpg  # plik z static/grom/img/
+
+# Zdjęcie nagłówka każdej podstrony (plik z static/grom/img/ i położenie kadru).
+naglowki:
+  trasy: {plik: trasy-2025.jpg, poz: center 55%}
+  zapisy: {plik: start.jpg, poz: center 40%}
+  zawodnik: {plik: zawodnik-2025.jpg, poz: center 40%, wys: 75vh}   # wys: wysokość nagłówka, wyższy = mniej przybliżone zdjęcie
+  wyniki: {plik: wyniki-2023.jpg, poz: center 50%, wys: 75vh}
+  o_nas: {plik: ekipa.jpg, poz: center 25%}
+  pierwszy_raz: {plik: pierwszy-raz-2025.jpg, poz: center 75%}
+
+panorama: kajaki-z-gory.jpg   # zdjęcie sekcji „Zbierzcie ekipę” na Starcie
+
+wstep: >-
+  Błękitny Grom to harcerski rajd przygodowy, w którym wygrywa nie najszybsza drużyna, tylko ta, która najlepiej łączy kondycję, nawigację i współpracę.
+ekipa: ekipy 3–4 osobowe, od 13 lat
+orientacja_opis: Rajd prowadzi przez las z mapą w ręku. Nawigacja to połowa przygody.
+
+# Mała galeria na Starcie: zdjęcia z albumu na Flickrze (id albumu z data/flickr.json).
+galeria:
+  albumy: ["72177720326163147"]   # pierwszy album, który ma zdjęcia, wygrywa
+  liczba: 5                       # tyle zdjęć z losowej próbki Flickra, gdy nie ma listy "pliki"
+  # Własny wybór zdjęć: wgraj pliki do static/grom/img/galeria/ i wpisz ich nazwy (kolejność = kolejność na stronie).
+  # Puste = losowa próbka z albumu. Przykład: pliki: [meta.jpg, kajaki.jpg, rower.jpg, quady.jpg, start.jpg]
+  pliki: [54523120862_ac1ef599d2_c.jpg, 54523120937_2aea031311_c.jpg, 54523989201_3bf35b1128_c.jpg, 54524335800_34aacdd5aa_c.jpg, 54524342680_5cbc163ecf_c.jpg]
+
+dyscypliny:
+  - nazwa: Bieg na orientację
+    ikona: orientacja   # symbol na stronie Trasy
+    opis: Pieszo, z mapą i kompasem, od lampionu do lampionu.
+    zdjecie: orientacja-2023.jpg
+    poz: 62% 50%   # kadr zdjęcia w sześciokącie (x y)
+    alt: Uczestniczka przy lampionie ustawionym w błocie
+  - nazwa: Kajak
+    ikona: kajak   # symbol na stronie Trasy
+    opis: Sprzęt i kapoki czekają na brzegu.
+    zdjecie: kajaki-2025.jpg
+    poz: 78% 50%
+    alt: Ekipy w kajakach na jeziorze
+  - nazwa: Rower
+    ikona: rower   # symbol na stronie Trasy
+    opis: Leśne drogi i piach między punktami.
+    zdjecie: rower-2019.jpg
+    poz: 50% 20%
+    rozm: auto 160%   # przybliżenie, żeby rowerzyści były pod napisem
+    alt: Trzech rowerzystów na leśnej drodze
+  - nazwa: Zadania specjalne
+    ikona: zadania   # symbol na stronie Trasy
+    opis: Liny, ścianka, łamigłówki. Reszta to niespodzianka.
+    zdjecie: zadania-2025.jpg
+    poz: 0% 50%
+    alt: Zawodnik na quadzie na torze między pachołkami
+
+# Parametry z edycji 2025, do potwierdzenia przed publikacją.
+trasy_potwierdzone: false
+trasy:
+  - nazwa: Krótka
+    km: 35
+    km_etapow: {orientacja: 7, kajak: 3, rower: 25}   # szacunek na podstawie poprzednich edycji, razem = km
+    limit: 8 godzin
+    wiek: od 13 lat
+    zadania: 1–2 zadania specjalne
+    etapy: [trasa rowerowa, bieg pieszy na orientację, trasa kajakowa na jeziorze]
+  - nazwa: Długa
+    km: 80
+    km_etapow: {orientacja: 15, kajak: 5, rower: 60}
+    limit: 12 godzin
+    wiek: od 16 lat
+    zadania: 4 zadania specjalne
+    etapy: [trasa rowerowa, bieg pieszy na orientację, trasa kajakowa na jeziorze]
+trasy_dodatkowo: Długości etapów są orientacyjne i wynikają z poprzednich edycji. Dokładne parametry tras opublikujemy w informatorze technicznym.
+klasyfikacje:
+  - nazwa: Harcerska
+    skrot: dla harcerzy i skautów do 21 lat
+    opis: Dla wszystkich aktywnie działających harcerzy i skautów wszystkich organizacji do 21 lat. Ewentualny opiekun może startować bez górnego ograniczenia wiekowego.
+  - nazwa: Open
+    skrot: dla wszystkich
+    opis: "Dla wszystkich: aktywnych i nieaktywnych harcerzy oraz osób niezwiązanych z harcerstwem, bez górnej granicy wieku."
+
+zapisy:
+  otwarte: false              # true, gdy ruszą zapisy
+  do: null                    # np. "9 marca"; wyświetlane przy otwartych zapisach
+  formularz: null             # adres formularza; puste = przycisk „wkrótce”
+  regulamin: null             # adres regulaminu (PDF lub strona); puste = „wkrótce”
+  tytul: Zbierzcie ekipę
+  harmonogram: null           # np. "od 15 listopada do 9 marca"
+  kto:
+    - Zapraszamy harcerzy i skautów ze wszystkich organizacji oraz osoby niezrzeszone od 13 lat.
+    - Aby wystartować, potrzebujecie od 3 do 4 osób. Pełne warunki uczestnictwa będą w regulaminie.
+  cena_potwierdzona: false    # false = dopisek, że to kwoty z 2025 r.
+  progi:                      # termin: tekst na stronie; do: ostatni dzień progu (RRRR-MM-DD), po nim próg jest przekreślany, a pierwszy nieprzeminięty podświetlany. null = „termin wkrótce”
+    - {nazwa: I próg, termin: null, do: null}
+    - {nazwa: II próg, termin: null, do: null}
+    - {nazwa: III próg, termin: null, do: null}
+  cennik:                     # zł za osobę, w kolejności progów
+    - {klasyfikacja: Harcerska, trasa: Krótka, ceny: [100, 110, 135]}
+    - {klasyfikacja: Harcerska, trasa: Długa, ceny: [150, 160, 180]}
+    - {klasyfikacja: Open, trasa: Krótka, ceny: [120, 130, 150]}
+    - {klasyfikacja: Open, trasa: Długa, ceny: [190, 210, 240]}
+  wplata:                     # puste = „podamy po otwarciu zapisów”
+    odbiorca: null
+    konto: null
+    tytul: null
+  w_wpisowym:
+    - start w zawodach
+    - obsługa trasy i zadań specjalnych
+    - posiłek regeneracyjny w bazie i przekąski na trasie
+    - nagrody dla zwycięzców
+    - dyplomy i medale pamiątkowe
+    - relacja fotograficzna
+    - transport wyposażenia do miejsc przepaków
+    - kajaki, wiosła i kapoki na czas odcinków kajakowych
+    - pakiety startowe (komplet map dla zespołu i numery startowe)
+  zasady:
+    - Wpłaty dokonuje się za całą ekipę.
+    - Zmiany w składzie ekipy zgłaszamy organizatorom najpóźniej 5 dni przed rajdem.
+    - Wymiana zawodników w trakcie zawodów jest zabroniona.
+    - Fakturę wystawiamy wyłącznie na dane nadawcy przelewu. Zaznaczcie to w formularzu.
+
+zawodnik:
+  pakowanie_potwierdzone: false
+  pakowanie:
+    - Sprawny rower i kask
+    - Czołówka z zapasem baterii
+    - Naładowany telefon w pokrowcu
+    - Bidon i jedzenie na drogę
+    - Ubranie na zmianę
+    - Śpiwór i karimata (jeśli nocujecie w bazie)
+  dzien:                      # godz: null = „wkrótce”
+    - {godz: null, co: Rejestracja w bazie}
+    - {godz: null, co: Odprawa szefów ekip}
+    - {godz: null, co: Apel rozpoczynający i start}
+    - {godz: null, co: "Meta: limit 8 lub 12 godzin, potem ciepły posiłek"}
+    - {godz: null, co: Apel kończący i nagrody}
+  miejsce_potwierdzone: false
+  miejsce_opis: Rajd odbędzie się w rejonach leśnych Puszczy Noteckiej. Baza rajdu mieści się w szkole podstawowej w Chojnie-Wsi. Dokładne tereny rajdu podamy w informatorze technicznym.
+  warunki:                    # warunki w bazie z edycji 2025
+    - Organizator zapewnia kawę, herbatę i ciepły posiłek po powrocie z trasy oraz dostęp do sanitariatów.
+    - Pozostałe wyżywienie organizujecie we własnym zakresie.
+    - Dojeżdżacie do bazy i wracacie z niej we własnym zakresie.
+  nocleg: "Polecamy nocleg w bazie, bo dzięki temu rano unikniecie dojazdu przed startem. Warunki są polowe: własny śpiwór i karimata."
+  dojazd: null                # opis dojazdu; puste = „wkrótce”
+  parking: null
+  dokumenty:
+    - {nazwa: Informator techniczny, opis: Szczegóły rajdu i jego przebiegu., url: null}
+    - {nazwa: Regulamin, opis: Warunki uczestnictwa., url: null}
+
+faq:
+  - pytanie: Czy musimy być harcerzami?
+    krotko: Kto może?
+    odpowiedz: Nie. W klasyfikacji Open mogą wystartować wszyscy od 13 lat, także osoby niezwiązane z harcerstwem.
+  - pytanie: Ile osób liczy ekipa?
+    krotko: Ile osób?
+    odpowiedz: Od 3 do 4. Zmiany w składzie zgłaszamy najpóźniej 5 dni przed rajdem, a w trakcie zawodów nie można wymieniać zawodników.
+  - pytanie: Czy trzeba mieć własny kajak?
+    krotko: Własny kajak?
+    odpowiedz: Nie. Kajaki, wiosła i kapoki zapewnia organizator na czas odcinków kajakowych.
+  - pytanie: Co z jedzeniem?
+    krotko: Jedzenie?
+    odpowiedz: Na trasie czekają punkty żywieniowe z wodą i przekąskami, a w bazie ciepły posiłek po powrocie. Resztę organizujecie sami.
+  - pytanie: Czy można nocować w bazie?
+    krotko: Nocleg?
+    odpowiedz: Tak, będzie możliwość noclegu w bazie rajdu w warunkach polowych. Zachęcamy do skorzystania!
+  - pytanie: Czy damy radę, jeśli nigdy nie byliśmy na rajdzie przygodowym?
+    krotko: Pierwszy raz?
+    odpowiedz: Zapraszamy także ekipy, które jeszcze nigdy nie startowały w rajdzie przygodowym. Zajrzyjcie na stronę „Pierwszy raz”.
+
+# Lista startowa jest na stronie Zapisy.
+lista_startowa: []            # {nazwa, osoby, srodowisko, miasto, trasa, klasyfikacja}
+
+wyniki:
+  wyniki_2027: null           # uzupełnić po rajdzie
+
+# Poprzednie edycje (galerie na stronie Trasy). flickr_id (w cudzysłowie!) łączy kartę z albumem z data/flickr.json.
+archiwum:
+  - {numer: IX, rok: 2025, data_tekst: 5 kwietnia 2025, miejsce: "okolice Zaniemyśla, Błażejewa i Kórnika", flickr_id: "72177720326163147"}
+  - {numer: VIII, rok: 2023, flickr_id: "72177720322031829"}
+  - {numer: VII, rok: 2019, flickr_id: "72177720322013640"}
+  - {numer: VI, rok: 2016, flickr_id: "72157666137126846"}
+  - {numer: V, rok: 2015, flickr_id: "72157664163147029"}
+  - {numer: IV, rok: 2014, flickr_id: "72157713833367823"}
+sledzgps:
+  nazwa: ŚledźGPS
+  url: https://sledzgps.pl/
+  opis: Podczas poprzednich edycji ekipy można było śledzić na żywo dzięki trackingowi ŚledźGPS.
+  # Ślady z poprzednich edycji (strona Trasy). Brak adresu = „wkrótce”. Adresy: https://sledzkropki.pl/events/view/<nazwa lub numer wydarzenia>
+  edycje:
+    - {rok: 2025, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/blekitny_grom_2025"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/blekitny_grom_2025_krotka"}]}
+    - {rok: 2023, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/blekitny_grom_2023"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/blekitny_grom_2023_krotka"}]}
+    - {rok: 2019, trasy: [{nazwa: Długa, url: "https://sledzkropki.pl/events/view/172"}, {nazwa: Krótka, url: "https://sledzkropki.pl/events/view/173"}]}
+
+archiwum_uwaga: null
+
+o_nas:
+  opis:
+    - Organizatorem rajdu jest Błękitna Czternastka, poznański szczep ZHP z ponad 100-letnią tradycją, w którym nie ma rzeczy niemożliwych. Zrzeszamy i wychowujemy prawie setkę osób w wieku od 6 do 23 lat.
+    - To w naszych drużynach po raz pierwszy poznajemy smak prawdziwej przygody i uczymy się pokazywać ją innym. Stąd pomysł na Błękitny Grom, jedyny w Polsce Harcerski Rajd Przygodowy, którego historia sięga 2003 roku.
+    - Kadra rajdu to wędrownicy i instruktorzy pełni zapału.
+  komenda_potwierdzona: false # skład z 2025 r.
+  # Osoby: rola, imie, zdjecie (plik z static/grom/img/, opcjonalnie), poz (kadr zdjęcia w sześciokącie), rozm (powiększenie, np. 150%).
+  komenda:
+    - {rola: komendant, imie: phm. Jan Dobek, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+    - {rola: zastępca komendanta ds. tras, imie: phm. Jakub Cichy, zdjecie: komenda-kuba.jpg, poz: 40% 50%, rozm: 165%}
+    - {rola: szef biura, imie: phm. Marcin Kniat, zdjecie: komenda-marcin.jpg, poz: 35% 65%, rozm: 150%}
+  # Kolejne osoby, np. odpowiedzialne za sponsorów albo zadania specjalne. Puste = sekcja się nie pokazuje.
+  # Przykład: - {rola: zadania specjalne, imie: pwd. Imię Nazwisko, zdjecie: plik.jpg}
+  zespol:                     # TESTOWE osoby, do podmiany
+    - {rola: sponsorzy, imie: anon1, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+    - {rola: zadania specjalne, imie: anon2, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+    - {rola: baza i logistyka, imie: anon3, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+  lilijka: null               # plik z static/grom/img/ (np. lilijka czternastacka); puste = bez ozdoby
+
+kontakt:
+  organizator: Błękitna Czternastka
+  adres: ul. Bukowska 16, 60-809 Poznań
+  email: blekitnygrom@zhp.net.pl
+  telefon: "+48 609 016 521"
+  facebook: https://www.facebook.com/blekitnygrom/
+  instagram: https://www.instagram.com/blekitnygrom/
+
+partnerzy: []                 # lista nazw; puste = „wkrótce”
+
+# Strona „Pierwszy raz” (dla ekip, które nie były jeszcze na rajdzie przygodowym).
+pierwszy_raz_potwierdzone: false   # false = dopisek „opis ogólny, do przejrzenia przez komendę”
+pierwszy_raz:
+  lead: Nigdy nie byliście na rajdzie przygodowym? Tu jest wszystko, co warto wiedzieć na początek.
+  czym:
+    tytul: Czym jest rajd przygodowy?
+    tekst: "Rajdy przygodowe łączą trzy dyscypliny: bieg, kolarstwo i kajakarstwo. Wszystkie etapy odbywają się w terenie i na orientację, z mapą w ręku. Organizuje się je na całym świecie, od krótkich wyścigów po wielodniowe wyprawy."
+    punkty:
+      - {ikona: czas, tytul: Na czas, opis: "Jak najszybciej pokonać trasę."}
+      - {ikona: sily, tytul: Własnymi siłami, opis: "Gdy nogi mówią „dość”, idziecie dalej."}
+      - {ikona: meta, tytul: Razem na metę, opis: "Nikt nie zostaje z tyłu."}
+  etapy:
+    tytul: Z czego składa się Grom?
+    tekst: "Grom to trzy etapy i zadania specjalne, które zaskoczą Was na trasie. Raz trzeba będzie się wysilić, raz pogłówkować, a czasem jedno i drugie naraz."
+    przyklady_tytul: W poprzednich edycjach między innymi
+    przyklady: [łucznictwo, quady, ścianka wspinaczkowa, most linowy]
+  kto:
+    tytul: Kto startuje?
+    fakty:
+      - {duze: 3–4, opis: osoby w ekipie}
+      - {duze: od 13, opis: lat}
+      - {duze: 2, opis: "kategorie: Harcerska i Open"}
+    tekst:
+      - Harcerze i skauci ze wszystkich organizacji oraz osoby niezrzeszone.
+      - Do kategorii Harcerskiej zapraszamy do 21 lat, opiekun może być starszy. Open jest dla wszystkich.
+  wybor:
+    tytul: Którą trasę wybrać?
+    opcje:
+      - {trasa: Krótka, polecana: true, podpis: "Szybsza i bardziej intensywna. Dobra, jeśli chcecie poczuć smak rajdu."}
+      - {trasa: Długa, polecana: false, podpis: "Więcej kilometrów, więcej zadań, więcej przygody. Dla ekip, które chcą wycisnąć z Gromu wszystko."}
+  przygotowanie:
+    tytul: Jak się przygotować?
+    punkty:
+      - {ikona: rower, tytul: Jazda w terenie, opis: "Wyjedźcie na leśne ścieżki i szutry, najlepiej na tym rowerze, na którym pojedziecie rajd. Sprawdźcie siodełko, opony i hamulce. Kilka wypadów po lesie wystarczy, żeby oswoić się z błotem, korzeniami i piachem."}
+      - {ikona: orientacja, tytul: Bieg z mapą, opis: "Najlepiej ćwiczyć w praktyce: na zawodach w biegu na orientację albo na trasach Zielonego Punktu Kontrolnego.", link: "https://zielonypunktkontrolny.pl/", link_tekst: zielonypunktkontrolny.pl}
+      - {ikona: ekipa, tytul: Współpraca, opis: "Na rajdzie jesteście tak szybcy, jak najwolniejsza osoba w ekipie. Potrenujcie razem przed startem, żeby poznać swoje tempo."}
+    tekst: Co zabrać na rajd, sprawdzicie na stronie dla zawodnika, a szczegółowe wyposażenie poda informator techniczny.

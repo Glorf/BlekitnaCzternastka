@@ -16,6 +16,8 @@ ROOT = Path(__file__).parent
 DEMO = "--demo" in sys.argv
 
 # Stare podstrony, które muszą nadal działać pod swoimi adresami (tylko pełna strona).
+# Uwaga: nowa strona Gromu (/grom/... z app.py) trafia tylko do wersji demo (/demo/grom/).
+# W pełnym buildzie zastępuje ją stary grom/ (patrz niżej), do czasu przełączenia na żywo.
 KEEP = ["grom"]  # archiwum/ to teraz podstrona z app.py (ten sam adres)
 EXTRA = ["CNAME", ".nojekyll", "favicon.ico"]
 
@@ -34,6 +36,7 @@ if __name__ == "__main__":
     if not DEMO:
         for name in KEEP:
             if (ROOT / name).exists():
+                shutil.rmtree(out / name, ignore_errors=True)  # bez mieszania ze świeżo wygenerowaną nową stroną
                 shutil.copytree(ROOT / name, out / name, dirs_exist_ok=True)
         for name in EXTRA:
             if (ROOT / name).exists():

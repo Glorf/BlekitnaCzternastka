@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grom 2027 – 3. Ciemna zaokrąglona</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Kierunek 3: "Kadry" – filmowo: duże zdjęcia, otwarte sekcje bez pudełek, dużo powietrza.
+   Zaokrąglone są tylko zdjęcia i przyciski. */
+:root{--bg:#121620;--or:#ff7f0e;--sky:#55c3ff;--ye:#ffce4a;--tx:#eef1f8;--mu:#9aa4bb;--li:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Inter,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.sora{font-family:Sora,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.025em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.mu{color:var(--mu)}
+.btn{display:inline-block;padding:15px 32px;border-radius:99px;background:var(--or);color:#1b1205;font-weight:600;transition:background .2s}
+.btn:hover{background:var(--ye)}
+.link{font-weight:600;border-bottom:2px solid var(--or);padding-bottom:3px}
+/* H E A D E R */
+header{position:absolute;inset:0 0 auto;z-index:9}
+header .wrap{display:flex;align-items:center;gap:28px;height:92px}
+.mark{display:flex;align-items:center;gap:10px;font:800 18px Sora}
+nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{opacity:.85;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{opacity:1;border-color:var(--or)}
+header .btn{padding:9px 20px;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);font-size:15px}
+header .btn:hover{background:#fff;color:#121620}
+/* H E R O  – tylko zdjęcie, hasło, data i jeden przycisk */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(18,22,32,.55),rgba(18,22,32,0) 30%,rgba(18,22,32,.15) 55%,var(--bg)),url(img/rowery.jpg) center 62%/cover}
+.hero .wrap{width:100%;padding-bottom:11vh}
+.hero h1{font-size:clamp(46px,8.4vw,112px);margin-bottom:26px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero h1 span{font-weight:300;display:block}
+.hero .dol{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.hero .dol p{font-size:20px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+section{padding:110px 0 0}
+h2{font-size:clamp(34px,5vw,60px);margin-bottom:18px}
+/* W S T Ę P  – duży tekst zamiast kafelków */
+.wstep{font:300 clamp(25px,3.3vw,40px)/1.45 Sora;max-width:24em;letter-spacing:-.01em}
+.wstep b{font-weight:600;color:var(--sky)}
+.odl{display:flex;align-items:baseline;gap:18px;margin-top:40px;flex-wrap:wrap}
+.odl .sora{font-size:76px;color:var(--or)}
+/* D Y S C Y P L I N Y  – jeden duży kadr, lista obok go zmienia */
+.kadry{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
+.lista button{all:unset;display:block;width:100%;cursor:pointer;padding:22px 0;border-bottom:1px solid var(--li)}
+.lista button:focus-visible{outline:2px solid var(--sky)}
+.lista strong{font:600 26px Sora;display:flex;align-items:center;gap:14px;color:var(--mu);transition:color .2s}
+.lista span{display:block;max-height:0;overflow:hidden;color:var(--mu);transition:max-height .35s}
+.lista button[aria-pressed=true] strong{color:var(--tx)}
+.lista button[aria-pressed=true] strong::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--or)}
+.lista button[aria-pressed=true] span{max-height:5em}
+.ekran{position:relative;height:540px;border-radius:32px;overflow:hidden}
+.ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ekran img.on{opacity:1}
+/* T R A S Y  – paski w skali dystansu */
+.trasa{padding:34px 0;border-bottom:1px solid var(--li);display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
+.trasa h3{font-size:30px}
+.belka{height:64px;border-radius:99px;display:flex;align-items:center;justify-content:flex-end;padding:0 28px;font:800 28px Sora;color:#101420;background:linear-gradient(90deg,#1c83a9,var(--sky));width:43.75%;white-space:nowrap}
+.trasa.d .belka{width:100%;background:linear-gradient(90deg,#b4520a,var(--or))}
+.trasa p{color:var(--mu);margin-top:12px}
+/* Z D J Ę C I E  N A  C A Ł Ą  S Z E R O K O Ś Ć */
+.panorama{margin-top:130px;min-height:80vh;display:flex;align-items:center;text-align:center;background:linear-gradient(var(--bg),rgba(18,22,32,.35) 30%,rgba(18,22,32,.35) 70%,var(--bg)),url(img/kajaki-z-gory.jpg) center/cover}
+.panorama h2{font-size:clamp(40px,7vw,88px);margin-bottom:30px}
+.dwa{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.cena{font:800 clamp(56px,8vw,96px)/1 Sora;color:var(--ye);margin:6px 0 16px}
+.dwa img{width:100%;height:260px;object-fit:cover;border-radius:28px;margin-bottom:24px}
+/* D L A  Z A W O D N I K A  – jeden przewodnik ze spisem po boku */
+.naglowek{min-height:62vh;display:flex;align-items:flex-end;background:linear-gradient(rgba(18,22,32,.5),rgba(18,22,32,.2) 45%,var(--bg)),url(img/start.jpg) center/cover}
+.naglowek h1{font-size:clamp(42px,7vw,86px)}
+.przewodnik{display:grid;grid-template-columns:220px minmax(0,660px);gap:80px;padding-top:70px}
+.spis{position:sticky;top:40px;align-self:start;display:flex;flex-direction:column;gap:14px;font-weight:600;color:var(--mu)}
+.spis a:hover{color:var(--or)}
+.przewodnik article{padding-bottom:80px;scroll-margin-top:30px}
+.przewodnik h2{font-size:34px}
+.rzeczy{list-style:none;columns:2;column-gap:40px;margin:10px 0 16px}
+.rzeczy li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--li)}
+.dzien{list-style:none;margin-top:10px}
+.dzien li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--li)}
+.dzien time{color:var(--or);font-weight:600}
+details{border-bottom:1px solid var(--li)}
+summary{cursor:pointer;padding:20px 0;font:600 19px Sora}
+details p{padding-bottom:20px;color:var(--mu)}
+footer{margin-top:120px;border-top:1px solid var(--li);padding:40px 0;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{width:96px}
+@media(max-width:900px){
+ nav{display:none}header .btn{margin-left:auto}
+ .kadry,.dwa,.przewodnik,.trasa{grid-template-columns:1fr}.kadry{gap:24px}.ekran{height:300px;order:-1}.trasa{gap:14px}.trasa.k .belka{width:52%}
+ .przewodnik{gap:30px;padding-top:40px}.spis{position:static;flex-direction:row;flex-wrap:wrap}.rzeczy{columns:1}.dzien li{grid-template-columns:84px 1fr}
+ section{padding-top:80px}
+ .hero h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+<!-- H E A D E R -->
+<header><div class="wrap">
+ <a class="mark" href="#/start"><svg viewBox="0 0 20 32" width="18"><path fill="#ff7f0e" d="M20 0 5 19l8 3z"/><path fill="#55c3ff" d="M5 19l4-5 7 6-3 4z"/><path fill="#ffce4a" d="M9 18l6 4L1 32z"/></svg>Błękitny Grom</a>
+ <nav><a href="#/start">Rajd</a><a href="#/start">Trasy</a><a href="#/start">Zapisy</a><a href="#/zawodnik">Dla zawodnika</a><a href="#/start">Wyniki</a><a href="#/start">O nas</a></nav>
+ <a class="btn" href="#/start">Zapisz ekipę</a>
+</div></header>
+
+<!-- S T A R T -->
+<main data-widok="start">
+ <div class="hero"><div class="wrap">
+  <h1><span>Cały dzień w lesie.</span>Jedna ekipa.</h1>
+  <div class="dol"><p>10 kwietnia 2027 · Puszcza Notecka</p><a class="btn" href="#/start">Zapisz ekipę</a></div>
+ </div></div>
+
+ <section><div class="wrap">
+  <p class="wstep">Błękitny Grom to <b>harcerski rajd przygodowy</b>. Macie mapę, limit czasu i własne mięśnie. Drogę na metę wybieracie sami.</p>
+  <div class="odl"><span class="sora" data-dni>–</span><span class="mu">dni do startu X edycji<br>ekipy 3–4 osobowe, od 13 lat</span></div>
+ </div></section>
+
+ <section><div class="wrap">
+  <h2>Na trasie</h2>
+  <div class="kadry">
+   <div class="lista">
+    <button type="button" aria-pressed="true"><strong>Rower</strong><span>Leśne drogi i piach między punktami.</span></button>
+    <button type="button" aria-pressed="false"><strong>Orientacja</strong><span>Pieszo, z mapą i kompasem, od lampionu do lampionu.</span></button>
+    <button type="button" aria-pressed="false"><strong>Kajaki</strong><span>Sprzęt i kapoki czekają na brzegu.</span></button>
+    <button type="button" aria-pressed="false"><strong>Zadania specjalne</strong><span>Liny, ścianka, łamigłówki. Reszta to niespodzianka.</span></button>
+   </div>
+   <div class="ekran"><img class="on" src="img/wheelie.jpg" alt="Rower na leśnej drodze"><img src="img/lampion.jpg" alt="Lampion w oknie"><img src="img/kajak.jpg" alt="Kajak na jeziorze"><img src="img/przeprawa.jpg" alt="Przeprawa linowa"></div>
+  </div>
+ </div></section>
+
+ <section><div class="wrap">
+  <h2>Dwie trasy</h2>
+  <div class="trasa k"><h3>Krótka</h3><div><div class="belka">35 km</div><p>8 godzin · od 13 lat · 1–2 zadania specjalne</p></div></div>
+  <div class="trasa d"><h3>Długa</h3><div><div class="belka">80 km</div><p>12 godzin · od 16 lat · 4 zadania specjalne</p></div></div>
+  <p class="mu" style="margin-top:18px;font-size:14px">Parametry z 2025 r., do potwierdzenia. Obie trasy w klasyfikacji Harcerskiej i Open.</p>
+ </div></section>
+
+ <div class="panorama"><div class="wrap"><h2>Zbierzcie ekipę</h2><a class="btn" href="#/start">Zapisz ekipę</a></div></div>
+
+ <section><div class="wrap dwa">
+  <div><p class="mu">Wpisowe za osobę</p><div class="cena">od 100 zł</div><p>Im wcześniejsza wpłata, tym taniej. Kwota z 2025 r., cennik 2027 wkrótce.</p><p style="margin-top:20px"><a class="link" href="#/start">Zobacz cennik</a></p></div>
+  <div><img src="img/scianka.jpg" alt="Trening przy ściance"><h3 style="margin-bottom:8px">Pierwszy raz? Przyjdźcie na PrzedGROM</h3><p class="mu" style="margin-bottom:16px">Krótki trening z rowerem i mapą. Termin 2027 wkrótce.</p><a class="link" href="#/start">O treningu</a></div>
+ </div></section>
+</main>
+
+<!-- D L A  Z A W O D N I K A -->
+<main data-widok="zawodnik" hidden>
+ <div class="naglowek"><div class="wrap" style="width:100%"><h1>Przed startem</h1></div></div>
+ <div class="wrap przewodnik">
+  <div class="spis"><a data-do="pakowanie" href="#pakowanie">Co zabrać</a><a data-do="dzien" href="#dzien">Dzień rajdu</a><a data-do="dojazd" href="#dojazd">Dojazd i dokumenty</a><a data-do="pytania" href="#pytania">Częste pytania</a></div>
+  <div>
+   <article id="pakowanie"><h2>Co zabrać</h2>
+    <ul class="rzeczy"><li>Sprawny rower i kask</li><li>Czołówka z zapasem baterii</li><li>Naładowany telefon w pokrowcu</li><li>Bidon i jedzenie na drogę</li><li>Ubranie na zmianę</li><li>Śpiwór i karimata (nocleg w bazie)</li></ul>
+    <p class="mu">Lista przykładowa. Obowiązkowe wyposażenie poda informator.</p></article>
+   <article id="dzien"><h2>Dzień rajdu</h2>
+    <ol class="dzien"><li><time>wkrótce</time><span>Rejestracja w bazie</span></li><li><time>wkrótce</time><span>Odprawa szefów ekip</span></li><li><time>wkrótce</time><span>Apel i start</span></li><li><time>+8 / 12 h</time><span>Limit na mecie, potem ciepły posiłek</span></li><li><time>wkrótce</time><span>Apel końcowy i nagrody</span></li></ol></article>
+   <article id="dojazd"><h2>Dojazd i dokumenty</h2><p>Puszcza Notecka. Adres bazy, mapę i parking dodamy po potwierdzeniu miejsca. Informator techniczny i regulamin pojawią się przed otwarciem zapisów.</p></article>
+   <article id="pytania"><h2>Częste pytania</h2>
+    <details><summary>Czy musimy być harcerzami?</summary><p>Nie. Klasyfikacja Open jest dla wszystkich od 13 lat.</p></details>
+    <details><summary>Ile osób liczy ekipa?</summary><p>Od 3 do 4. W trakcie zawodów nie można wymieniać zawodników.</p></details>
+    <details><summary>Czy trzeba mieć własny kajak?</summary><p>Nie. Kajaki, wiosła i kapoki zapewnia organizator.</p></details>
+   </article>
+  </div>
+ </div>
+</main>
+
+<!-- S T O P K A -->
+<footer><div class="wrap"><img src="img/logo-ciemne.png" alt="Błękitny Grom 2027"><span>Błękitna Czternastka · blekitnygrom@zhp.net.pl · +48 603 396 144</span><span>Partnerzy i patronaty – wkrótce</span><a href="index.html">← wszystkie makiety</a></div></footer>
+<script src="wspolne.js"></script>
+<script>
+// Lista dyscyplin przełącza zdjęcie w dużym kadrze.
+const przyciski = [...document.querySelectorAll('.lista button')], zdjecia = document.querySelectorAll('.ekran img');
+przyciski.forEach((p, i) => p.addEventListener('click', () => {
+  przyciski.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+  zdjecia.forEach((z, j) => z.classList.toggle('on', i === j));
+}));
+// Spis przewija w obrębie podstrony (hash jest zajęty przez przełączanie widoków).
+document.querySelectorAll('[data-do]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); document.getElementById(a.dataset.do).scrollIntoView();
+}));
+</script>
+</body>
+</html>

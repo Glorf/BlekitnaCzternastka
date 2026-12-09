@@ -1,0 +1,95 @@
+{% extends "grom/base.html" %}
+{% from "grom/_makra.html" import naglowek, wkrotce, cennik_tabela with context %}
+{% set z = grom.zapisy %}
+{% block title %}Zapisy | {{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}
+{% block desc %}Zapisy na Błękitny Grom {{ grom.edycja.rok }}: kto może się zgłosić, cennik, wpłata i formularz.{% endblock %}
+
+{% block content %}
+  {{ naglowek('zapisy', 'Zapisz ekipę', 'Zapisy otwarte' ~ (' do ' ~ z.do if z.do else '') if z.otwarte else 'Zapisy ruszą wkrótce.') }}
+
+  <section>
+    <div class="wrap">
+      {% if z.harmonogram %}<p class="wstep">Zapisy trwają {{ z.harmonogram }}.</p>{% endif %}
+      <p class="wiecej przyciski">
+        {% if z.otwarte and z.formularz %}<a class="btn" href="{{ z.formularz }}">Formularz zgłoszeniowy</a>
+        {% else %}<span class="btn off" aria-disabled="true">Formularz wkrótce</span>{% endif %}
+        {% if z.regulamin %}<a class="btn drugi" href="{{ z.regulamin }}">Regulamin</a>
+        {% else %}<span class="btn off" aria-disabled="true">Regulamin wkrótce</span>{% endif %}
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Kto może się zgłosić?</h2>
+      <div class="tresc">{% for p in z.kto %}<p>{{ p }}</p>{% endfor %}</div>
+    </div>
+  </section>
+
+  <section id="cennik">
+    <div class="wrap">
+      <h2>Wpisowe</h2>
+      <p class="mu">Za jednego uczestnika. Im wcześniejsza wpłata, tym taniej.</p>
+      {{ cennik_tabela() }}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Wpłata</h2>
+      {% if z.wplata.konto %}
+      <dl class="fakty">
+        {% if z.wplata.odbiorca %}<dt>Odbiorca</dt><dd>{{ z.wplata.odbiorca }}</dd>{% endif %}
+        <dt>Numer konta</dt><dd>{{ z.wplata.konto }}</dd>
+        {% if z.wplata.tytul %}<dt>Tytuł przelewu</dt><dd>{{ z.wplata.tytul }}</dd>{% endif %}
+      </dl>
+      {% else %}
+      <p class="mu">Dane do wpłaty podamy po otwarciu zapisów. {{ wkrotce() }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Co wchodzi w wpisowe</h2>
+      <ul class="punkty dwie">{% for w in z.w_wpisowym %}<li>{{ w }}</li>{% endfor %}</ul>
+      {% if not z.cena_potwierdzona %}<p class="mu przypis">Zakres z edycji 2025, do potwierdzenia.</p>{% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Zasady</h2>
+      <ul class="punkty">{% for w in z.zasady %}<li>{{ w }}</li>{% endfor %}</ul>
+      <p class="mu regulamin-info">Szczegóły i pełne warunki uczestnictwa znajdziecie w regulaminie. {% if z.regulamin %}<a class="link" href="{{ z.regulamin }}">Otwórz regulamin</a>{% else %}{{ wkrotce() }}{% endif %}</p>
+    </div>
+  </section>
+
+  <section id="lista-startowa">
+    <div class="wrap">
+      <h2>Lista startowa {{ grom.edycja.rok }}</h2>
+      {% if grom.lista_startowa %}
+      <div class="przewijana">
+        <table class="cennik lista-ekip">
+          <thead><tr><th scope="col">Ekipa</th><th scope="col">Osób</th><th scope="col">Środowisko</th><th scope="col">Miasto</th><th scope="col">Trasa</th><th scope="col">Kategoria</th></tr></thead>
+          <tbody>
+            {% for e in grom.lista_startowa %}
+            <tr><th scope="row">{{ e.nazwa }}</th><td>{{ e.osoby }}</td><td>{{ e.srodowisko or '–' }}</td><td>{{ e.miasto }}</td><td>{{ e.trasa }}</td><td>{{ e.klasyfikacja }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="mu">Lista ekip pojawi się po zamknięciu pierwszego progu cenowego. {{ wkrotce() }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pierwszy raz?</h2>
+      <p class="mu">Nigdy nie byliście na rajdzie przygodowym? Zajrzyjcie na stronę „Pierwszy raz”. A jeśli macie pytania, napiszcie do nas, na przykład na Facebooku.</p>
+      <p class="wiecej"><a class="link" href="{{ url_for('grom_pierwszy_raz') }}">Pierwszy raz na rajdzie</a><a class="link" href="{{ grom.kontakt.facebook }}">Napisz do nas na Facebooku</a></p>
+    </div>
+  </section>
+{% endblock %}
