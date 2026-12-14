@@ -6,7 +6,7 @@
 <!-- N A G Ł Ó W E K -->
 <div class="pagehead" style="background-image:linear-gradient(rgba(20,22,45,.55),rgba(20,22,45,.78)),url({{ url_for('static', filename='img/2.jpg') }})">
   <div class="wrap">
-    <h1>Archiwum</h1>
+    <h1>{{ site.archiwum.tytul }}</h1>
     <p>{{ site.archiwum.wstep[0] }}</p>
     <nav class="jump" aria-label="Przejdź do sekcji"><a href="#podziel-sie">Masz stare zdjęcia?</a><a href="#zbiory">Zbiory</a></nav>
   </div>
@@ -27,8 +27,8 @@
 <!-- Z B I O R Y -->
 <section class="teams" id="zbiory">
   <div class="wrap">
-    <h2>Zbiory</h2>
-    <p class="sub">Wszystko, co zebraliśmy w sieci, pogrupowane według rodzaju.</p>
+    <h2>Nasze zbiory</h2>
+    <p class="sub">Wszystko, co do tej pory zebraliśmy w sieci.</p>
     <div class="arch">
       {% for k in site.archiwum.zbiory %}
       <div class="acard">
