@@ -20,7 +20,7 @@
     {% for q in site.faq %}
     <details class="qa"{% if loop.first %} open{% endif %}>
       <summary>{{ q.pytanie }}</summary>
-      {% for akapit in q.odpowiedz.split('\n') if akapit.strip() %}<p>{{ akapit }}</p>{% endfor %}
+      {% for akapit in q.odpowiedz.split('\n') if akapit.strip() %}<p>{{ akapit|odnosniki }}</p>{% endfor %}
     </details>
     {% endfor %}
   </div>

@@ -27,8 +27,10 @@
       </dl>
       <h3>Dla rodziców</h3>
       <ul>{% for l in o.dla_rodzicow %}<li>{{ l }}</li>{% endfor %}</ul>
+      {% if o.dokumenty_url %}<p><a class="textlink" href="{{ o.dokumenty_url }}">Dokumenty dla uczestników →</a></p>{% endif %}
       <p class="sign">{{ o.zapisy }}</p>
-      <a class="btn p" href="mailto:{{ site.szczep.email }}?subject={{ o.nazwa|urlencode }}">Napisz w sprawie wyjazdu</a>
+      {% if o.formularz_url %}<a class="btn p" href="{{ o.formularz_url }}">Formularz zgłoszeniowy</a>{% endif %}
+      <a class="btn {{ 's' if o.formularz_url else 'p' }}" href="mailto:{{ site.szczep.email }}?subject={{ o.nazwa|urlencode }}">Napisz w sprawie wyjazdu</a>
     </div>
   </div>
 </section>

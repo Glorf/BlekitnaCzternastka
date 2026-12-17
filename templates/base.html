@@ -24,6 +24,7 @@
       <a href="{{ url_for('oboz') }}" {% if page == 'oboz' %}class="on"{% endif %}>Obóz</a>
       <a href="{{ url_for('archiwum') }}" {% if page == 'archiwum' %}class="on"{% endif %}>Archiwum</a>
       <a href="{{ url_for('kontakt') }}" {% if page == 'kontakt' %}class="on"{% endif %}>Kontakt</a>
+      <a href="{{ url_for('grom_start') }}">Błękitny Grom</a>
       <a href="{{ url_for('procent') }}" {% if page == 'procent' %}class="on"{% endif %}>Przekaż {{ site.procent.kwota }}</a>
     </nav>
     <div class="soc">
@@ -47,6 +48,7 @@
       <a class="big" href="{{ site.szczep.szczepowy.telefon|tel }}">{{ site.szczep.szczepowy.telefon }}</a>
       <a href="mailto:{{ site.szczep.szczepowy.email }}">{{ site.szczep.szczepowy.email }}</a>
       <p style="margin-top:10px">{{ site.szczep.adres }}</p>
+      <div class="links" style="margin-top:14px"><a class="chip o" href="{{ url_for('kontakt') }}#kontakt">Więcej</a></div>
     </div>
     <div class="card">
       <h3>Szukasz kontaktu do drużynowego?</h3>

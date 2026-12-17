@@ -8,7 +8,8 @@ import re
 from pathlib import Path
 
 import yaml
-from flask import Flask, render_template
+from flask import Flask, render_template, url_for
+from markupsafe import Markup, escape
 
 import flickr
 
@@ -32,6 +33,20 @@ def load_grom():
 def tel_filter(phone):
     """'600 100 200' -> 'tel:600100200'"""
     return "tel:" + re.sub(r"[^\d+]", "", phone)
+
+
+# Cele odnośników w tekstach z site.yml, np. [Drużyny](druzyny): (trasa, kotwica).
+LINKI_W_TEKSCIE = {"druzyny": ("druzyny", None), "oboz": ("oboz", None), "archiwum": ("archiwum", None),
+                   "powody": ("start", "powody"), "kontakt": ("kontakt", "kontakt")}
+
+
+@app.template_filter("odnosniki")
+def odnosniki_filter(text):
+    """Zamienia [napis](cel) na odnośnik do podstrony; reszta tekstu jest escapowana."""
+    def link(m):
+        trasa, kotwica = LINKI_W_TEKSCIE[m.group(2)]
+        return f'<a href="{url_for(trasa, _anchor=kotwica)}">{m.group(1)}</a>'
+    return Markup(re.sub(r"\[([^\]]+)\]\(([a-z]+)\)", link, str(escape(text))))
 
 
 @app.context_processor

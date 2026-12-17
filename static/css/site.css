@@ -16,17 +16,17 @@ header { z-index:10; color:#fff; }
 body.on-hero header { position:absolute; inset:0 0 auto 0; }
 body.plain header { position:sticky; top:0; background:var(--navy); box-shadow:0 2px 14px rgba(20,22,45,.25); }
 header .wrap { display:flex; align-items:center; gap:24px; height:78px; }
-.logo { font-size:26px; font-weight:900; text-decoration:none; }
+.logo { white-space:nowrap; font-size:26px; font-weight:900; text-decoration:none; }
 .logo b { font-weight:400; }
 body.on-hero .logo, body.on-hero header nav { text-shadow:0 1px 10px rgba(0,0,0,.45); }
 header nav { margin-left:auto; display:flex; gap:26px; font-weight:700; }
-header nav a { text-decoration:none; padding:6px 0; border-bottom:3px solid transparent; }
+header nav a { white-space:nowrap; text-decoration:none; padding:6px 0; border-bottom:3px solid transparent; }
 header nav a:hover, header nav a.on { border-color:var(--sky); }
 .soc { display:flex; gap:10px; }
 .soc a { width:36px; height:36px; border-radius:var(--rb); background:rgba(255,255,255,.2); backdrop-filter:blur(4px); display:grid; place-items:center; font-size:18px; text-decoration:none; }
 .soc a:hover { background:#fff; color:var(--navy); }
 .mt-box, .mt { display:none; }
-@media (max-width:820px){
+@media (max-width:1100px){
   .soc { display:none; }
   .mt { display:block; margin-left:auto; width:44px; height:44px; border-radius:var(--rb); background:rgba(255,255,255,.2); cursor:pointer; position:relative; }
   .mt span, .mt span::before, .mt span::after { position:absolute; left:11px; width:22px; height:3px; background:#fff; border-radius:2px; content:""; }
