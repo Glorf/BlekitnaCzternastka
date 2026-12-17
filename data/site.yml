@@ -175,17 +175,20 @@ obozy:
     cena: 1200 zł
     komendant: phm. Marcin Kniat
     zapisy: Zapisy trwają do 15 stycznia 2027.
+    formularz_url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Ho024XU55kyJPfw1H9RNzfCag1ajwodNkkwVXpjAIKpUMjNHUkUyQTM4NkNDNTg2TkVMME42OFJMVS4u"
+    dokumenty_url: "https://gkzhp-my.sharepoint.com/:f:/r/personal/marcin_kniat_zhp_net_pl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmarcin_kniat_zhp_net_pl%2FDocuments%2FDokumenty+Komendy%2FWydarzenia+i+wyjazdy%2FZIMOWISKO+2027%2FDokumenty+uczestnik%C3%B3w%2FGotowe+pdf&share=cgoQYvdQSrTyS6-BD2S6Q35DEgUDMHKGR-s0OkaFRcOOZjK7NA"
     dla_rodzicow:
-      - Więcej szczegółów wkrótce!
+      - Wszystkie informacje znajdziesz w dokumentach obozowych.
 
 # FAQ na stronie Kontakt. Kolejne akapity odpowiedzi rozdzielamy pustą linią.
+# Odnośnik do podstrony: [napis](cel), cele: druzyny, oboz, archiwum, powody, kontakt.
 faq:
   - pytanie: Gdzie jest harcówka szczepu?
-    odpowiedz: Nasz adres to ul. Bukowska 16, 60-809 Poznań. Harcówka mieści się w piwnicy 1 Liceum Ogólnokształcącego im. Karola Marcinkowskiego w Poznaniu. Pamiętaj tylko, że harcówka nie zawsze jest otwarta. W razie problemów zachęcamy do kontaktu z Komendantem.
+    odpowiedz: Nasz adres to ul. Bukowska 16, 60-809 Poznań. Harcówka mieści się w piwnicy 1 Liceum Ogólnokształcącego im. Karola Marcinkowskiego w Poznaniu. Pamiętaj tylko, że harcówka nie zawsze jest otwarta. W razie problemów zachęcamy do [kontaktu z Komendantem](kontakt).
   - pytanie: Od jakiego wieku jest harcerstwo?
     odpowiedz: W „Błękitnej” przyjmujemy już od 6 roku życia. Najmłodsze dzieci trafiają do koedukacyjnej Gromady Zuchowej Leśne Skrzaty (6–9 lat), a potem przechodzą do kolejnych drużyn wraz z wiekiem oraz płcią. Leśna i Kohorta to wiek 10–12 lat, Ster i Formoza 13–15 lat, a Więź i Cichociemni od 15 lat.
   - pytanie: Jak zapisać dziecko?
-    odpowiedz: W pierwszej kolejności dopasuj drużynę według wieku oraz płci dziecka. Potem zadzwoń lub napisz do drużynowego wybranej drużyny. Jego numer i e-mail są podane na stronie Drużyny. Drużynowy przekaże wszystkie potrzebne informacje i pokieruje dalej.
+    odpowiedz: W pierwszej kolejności dopasuj drużynę według wieku oraz płci dziecka. Potem zadzwoń lub napisz do drużynowego wybranej drużyny. Jego numer i e-mail są podane na stronie [Drużyny](druzyny). Drużynowy przekaże wszystkie potrzebne informacje i pokieruje dalej.
   - pytanie: Co zabrać na pierwszą zbiórkę harcerską?
     odpowiedz: Wygodny ubiór, najlepiej do ubrudzenia, coś do zjedzenia oraz wiele pozytywnej energii. Na menażkę i mundur jeszcze przyjdzie czas.
   - pytanie: Ile kosztuje harcerstwo?
@@ -197,7 +200,7 @@ faq:
     odpowiedz: |-
       Błękitna XIV to szczep z ponad 100-letnią historią. Nasza ekipa jest młoda i zgrana, a wszystkie ważne wyjazdy organizujemy samodzielnie.
 
-      Chcesz więcej powodów? Przeczytaj aż 10 na stronie głównej!
+      Chcesz więcej powodów? Przeczytaj aż 10 na [stronie głównej](powody)!
   - pytanie: Czy trzeba składać przysięgę albo się do czegoś zobowiązać?
     odpowiedz: Na początku nie. Poznać nas może każdy, bez żadnych zobowiązań. Pierwsze zbiórki służą sprawdzeniu czy harcerstwo jest dla Ciebie. Jeśli się spodoba, wtedy pogadamy o przysięgach, jednak i tak do żadnej Cię nie zmusimy.
   - pytanie: Co robi się na wyjazdach harcerskich?
@@ -213,19 +216,19 @@ faq:
 
       Obóz 2027 odbędzie się w terminie 6–27 lipca.
 
-      Więcej szczegółów znajdziesz na stronie Obóz.
+      Więcej szczegółów znajdziesz na stronie [Obóz](oboz).
   - pytanie: Kiedy powstał szczep?
     odpowiedz: |-
       Błękitna Czternastka jeszcze jako 14 Poznańska Drużyna Harcerzy powstała w 1919 roku przy 1 LO w Poznaniu. Od tamtego czasu wciąż współpracujemy ze szkołą organizując chociażby tradycyjny Rajd do Dąbrówki Ludomskiej – miejsca gdzie ostatnie lata życia spędził Karol Marcinkowski.
 
-      Więcej o historii szczepu przeczytasz w szkoleniach na stronie Archiwum.
+      Więcej o historii szczepu przeczytasz w szkoleniach na stronie [Archiwum](archiwum).
   - pytanie: Kto jest patronem szczepu?
     odpowiedz: |-
       Patronem szczepu jest hetman Stanisław Żółkiewski. Został nim w 1921 roku, po tym jak nazwano go „wzorem harcerza polskiego” w drugim numerze gazetki „Skaut”.
 
       Co roku na przełomie listopada i grudnia jeździmy na rajd jego imienia, czyli Żółkiewszczadę.
 
-      Więcej o Żółkiewskim przeczytasz w szkoleniach na stronie Archiwum.
+      Więcej o Żółkiewskim przeczytasz w szkoleniach na stronie [Archiwum](archiwum).
   - pytanie: Ile osób liczy Błękitna?
     odpowiedz: |-
       Szczep liczy aktualnie około 70 osób w wieku od 6 do 25 lat. Ekipa jest młoda i energiczna, a nasza komenda bardzo nie lubi, jak mówi się do nich per Pan/Pani.
@@ -278,6 +281,7 @@ archiwum:
         - {tytul: Wydanie specjalne – 30 lat Leśnej i Kohorty – 13.10.2021, url: "https://drive.google.com/file/d/1pweTMYHW0KHY5NrTAvWe-B5RvxE35BYX/view"}
         - {tytul: Maj – Grudzień – 18.12.2025, url: "https://drive.google.com/file/d/1fvBELK3quBAmP1efj3-DmjL5F99c4nmv/view"}
         - {tytul: Grudzień – Lipiec – 18.07.2026, url: "https://drive.google.com/file/d/1spD8qH9Ca2hPXDG3FDpoIqjegPE1KVcS/view?usp=drive_link"}
+        - {tytul: Grudzień 2026, url: "https://drive.google.com/file/d/1EyXqRZzkxtjd0v76TEDuIWjPEzR-1zPG/view?usp=drivesdk"}
     - nazwa: Jednodniówki
       opis: Wydania okolicznościowe z okazji rocznic.
       linki:
