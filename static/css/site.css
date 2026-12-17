@@ -220,7 +220,6 @@ footer a { color:#fff; }
 /* L O G O  D R U Ż Y N */
 .thead { display:flex; align-items:center; flex-wrap:wrap; gap:6px 22px; }
 .team .thead h2 { margin-bottom:2px; }
-.team .thead .tlogo { display:none; }  /* TYMCZASOWO: logotypy drużyn do dopracowania, usunąć tę regułę po poprawkach */
 .tlogo { height:60px; width:auto; max-width:190px; object-fit:contain; }
 .tlogo.inv { filter:invert(1); }  /* białe logo PNG (Ster) na ciemno; docelowo plik mono SVG */
 @media (max-width:760px){ .tlogo { height:48px; max-width:150px; } }
