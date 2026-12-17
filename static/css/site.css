@@ -40,9 +40,9 @@ header nav a:hover, header nav a.on { border-color:var(--sky); }
 /* H E R O  I  N A G Ł Ó W K I */
 .hero { position:relative; height:100vh; height:100svh; min-height:580px; color:#fff; display:flex; align-items:flex-end; background-size:cover; background-position:center; }
 .hero .wrap { padding-bottom:90px; }
-.hero h1 { font-size:clamp(40px,7vw,86px); line-height:1.02; max-width:11em; text-shadow:0 3px 24px rgba(0,0,0,.4); }
+.hero h1 { font-size:clamp(40px,7vw,86px); line-height:1.02; max-width:11em; text-shadow:0 2px 4px rgba(0,0,0,.55), 0 4px 28px rgba(0,0,0,.6); }
 .hero h1 em { font-weight:400; }
-.hero p { font-size:21px; max-width:30em; margin:18px 0 28px; }
+.hero p { font-size:21px; max-width:30em; margin:18px 0 28px; text-shadow:0 1px 3px rgba(0,0,0,.65), 0 2px 18px rgba(0,0,0,.55); }
 .pagehead { color:#fff; padding:70px 0 60px; background-size:cover; background-position:center; }
 .pagehead h1 { font-size:clamp(38px,6vw,64px); margin-bottom:12px; }
 .pagehead p { font-size:20px; max-width:34em; }
@@ -86,7 +86,8 @@ header nav a:hover, header nav a.on { border-color:var(--sky); }
 .jump a { color:#fff; text-decoration:none; border-bottom:2px solid rgba(255,255,255,.45); }
 .jump a:hover { border-color:var(--sky); }
 .team .trip { grid-template-columns:5fr 6fr; }
-.team .tripph { min-height:360px; }
+/* Zdjęcie drużyny: stały kwadrat (nie rośnie z długością tekstu), przy długim opisie zostaje na ekranie */
+.team .tripph { height:auto; min-height:0; aspect-ratio:1/1; max-height:520px; align-self:start; position:sticky; top:90px; }
 .team h2 { margin-bottom:2px; }
 .team .age { color:var(--muted); margin-bottom:14px; }
 .team .meet { margin:10px 0 18px; }
@@ -97,7 +98,7 @@ header nav a:hover, header nav a.on { border-color:var(--sky); }
 .team .where a { color:var(--navy); text-underline-offset:3px; }
 .team p + p { margin-top:10px; }
 .team:target .tripph { outline:3px solid var(--sky); outline-offset:4px; }
-@media (max-width:760px){ .team .trip { grid-template-columns:1fr; } }
+@media (max-width:760px){ .team .trip { grid-template-columns:1fr; } .team .tripph { aspect-ratio:4/3; max-height:none; position:static; } }
 
 /* J A K  Z A C Z Ą Ć */
 .how { color:#fff; background-size:cover; background-position:center; }
@@ -219,6 +220,7 @@ footer a { color:#fff; }
 /* L O G O  D R U Ż Y N */
 .thead { display:flex; align-items:center; flex-wrap:wrap; gap:6px 22px; }
 .team .thead h2 { margin-bottom:2px; }
+.team .thead .tlogo { display:none; }  /* TYMCZASOWO: logotypy drużyn do dopracowania, usunąć tę regułę po poprawkach */
 .tlogo { height:60px; width:auto; max-width:190px; object-fit:contain; }
 .tlogo.inv { filter:invert(1); }  /* białe logo PNG (Ster) na ciemno; docelowo plik mono SVG */
 @media (max-width:760px){ .tlogo { height:48px; max-width:150px; } }
