@@ -8,9 +8,19 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app import app, load_grom, load_site  # noqa: E402
+from freeze import PRZEKIEROWANIA  # noqa: E402
 
 PAGES = ["/", "/druzyny/", "/oboz/", "/archiwum/", "/kontakt/", "/procent/", "/grom/", "/grom/trasy/", "/grom/pierwszy-raz/", "/grom/zapisy/",
          "/grom/zawodnik/", "/grom/wyniki/", "/grom/o-nas/"]
+
+
+class RedirectTests(unittest.TestCase):
+    """Przekierowania ze starych adresów (freeze.py) muszą prowadzić do istniejących podstron."""
+
+    def test_targets_exist_and_do_not_shadow_pages(self):
+        for stary, cel in PRZEKIEROWANIA.items():
+            self.assertIn(cel, PAGES, stary)
+            self.assertNotIn("/" + stary, PAGES, "przekierowanie nadpisałoby podstronę")
 
 
 class DataTests(unittest.TestCase):

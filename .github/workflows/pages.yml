@@ -42,17 +42,14 @@ jobs:
       - name: Testy
         run: python -m unittest discover tests
 
-      - name: Zbuduj nową stronę (wersja demo)
-        run: python freeze.py --demo
-
-      - name: Złóż stronę (stara strona + demo/)
-        run: python assemble_site.py
+      - name: Zbuduj stronę
+        run: python freeze.py
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: build
 
   deploy:
     needs: build

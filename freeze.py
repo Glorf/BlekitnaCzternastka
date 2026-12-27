@@ -1,11 +1,8 @@
-"""Buduje statyczną stronę.
+"""Buduje statyczną stronę do build/ (publikowaną pod blekitna14.org/).
 
-python freeze.py          pełna strona do build/ (docelowo pod blekitna14.org/)
-python freeze.py --demo   wersja pokazowa do build-demo/ (pod blekitna14.org/demo/,
-                          z blokadą indeksowania; bez starych podstron i CNAME)
+python freeze.py
 """
 import shutil
-import sys
 from pathlib import Path
 
 from flask_frozen import Freezer
@@ -13,32 +10,50 @@ from flask_frozen import Freezer
 from app import app
 
 ROOT = Path(__file__).parent
-DEMO = "--demo" in sys.argv
-
-# Stare podstrony, które muszą nadal działać pod swoimi adresami (tylko pełna strona).
-# Uwaga: nowa strona Gromu (/grom/... z app.py) trafia tylko do wersji demo (/demo/grom/).
-# W pełnym buildzie zastępuje ją stary grom/ (patrz niżej), do czasu przełączenia na żywo.
-KEEP = ["grom"]  # archiwum/ to teraz podstrona z app.py (ten sam adres)
+OUT = ROOT / "build"
 EXTRA = ["CNAME", ".nojekyll", "favicon.ico"]
 
-if DEMO:
-    out = ROOT / "build-demo"
-    app.config["FREEZER_BASE_URL"] = "https://blekitna14.org/demo/"
-    app.config["NOINDEX"] = True
-else:
-    out = ROOT / "build"
+# Adresy starej strony i wersji demo -> nowe podstrony, żeby dawne linki nie kończyły się błędem 404.
+PRZEKIEROWANIA = {
+    "o-nas/": "/druzyny/",
+    "dolacz-do-nas/": "/kontakt/",
+    "jeden-procent/": "/procent/",
+    "zimo/": "/oboz/",
+    "historia/": "/archiwum/",
+    "100-lecie/": "/archiwum/",
+    "aktualnosci.html": "/",
+    "grom/info/": "/grom/trasy/",
+    "grom/onas/": "/grom/o-nas/",
+    "grom/orajdzie/": "/grom/pierwszy-raz/",
+    "grom/przedgrom/": "/grom/",
+    "grom/zgloszenia/": "/grom/zapisy/",
+    "demo/": "/",
+    "demo/grom/": "/grom/",
+}
 
-app.config["FREEZER_DESTINATION"] = str(out)
+app.config["FREEZER_DESTINATION"] = str(OUT)
 app.config["FREEZER_REMOVE_EXTRA_FILES"] = True
 
-if __name__ == "__main__":
+
+def przekierowanie(cel):
+    return (f'<!doctype html>\n<html lang="pl">\n<meta charset="utf-8">\n'
+            f'<meta http-equiv="refresh" content="0; url={cel}">\n'
+            f'<link rel="canonical" href="https://blekitna14.org{cel}">\n'
+            f'<title>Strona przeniesiona</title>\n'
+            f'<p>Ta strona ma nowy adres: <a href="{cel}">blekitna14.org{cel}</a></p>\n')
+
+
+def main():
     Freezer(app).freeze()
-    if not DEMO:
-        for name in KEEP:
-            if (ROOT / name).exists():
-                shutil.rmtree(out / name, ignore_errors=True)  # bez mieszania ze świeżo wygenerowaną nową stroną
-                shutil.copytree(ROOT / name, out / name, dirs_exist_ok=True)
-        for name in EXTRA:
-            if (ROOT / name).exists():
-                shutil.copy(ROOT / name, out / name)
-    print(f"Gotowe: {out.name}/")
+    for stary, cel in PRZEKIEROWANIA.items():
+        plik = OUT / (stary + "index.html" if stary.endswith("/") else stary)
+        plik.parent.mkdir(parents=True, exist_ok=True)
+        plik.write_text(przekierowanie(cel), encoding="utf-8")
+    for name in EXTRA:
+        if (ROOT / name).exists():
+            shutil.copy(ROOT / name, OUT / name)
+    print(f"Gotowe: {OUT.name}/")
+
+
+if __name__ == "__main__":
+    main()

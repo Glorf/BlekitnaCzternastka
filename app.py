@@ -51,7 +51,7 @@ def odnosniki_filter(text):
 
 @app.context_processor
 def inject_site():
-    return {"site": load_site(), "noindex": app.config.get("NOINDEX", False)}
+    return {"site": load_site()}
 
 
 def _tile(a):

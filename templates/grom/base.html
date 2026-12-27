@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ grom.edycja.tytul }} {{ grom.edycja.rok }}{% endblock %}</title>
 <meta name="description" content="{% block desc %}{{ grom.edycja.numer }} {{ grom.edycja.nazwa }} Błękitny Grom: {{ grom.edycja.data_tekst }}, {{ grom.edycja.miejsce }}. Rower, bieg na orientację, kajaki i zadania specjalne dla ekip 3–4 osobowych.{% endblock %}">
-{% if noindex %}<meta name="robots" content="noindex, nofollow">
-{% endif %}<link rel="icon" href="{{ url_for('static', filename='grom/favicon.ico') }}">
+<link rel="icon" href="{{ url_for('static', filename='grom/favicon.ico') }}">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/font-awesome.min.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='grom/grom.css') }}">
