@@ -2,6 +2,7 @@
 # Uwaga: tekst zawierający ": " trzeba ująć w cudzysłów (test to wyłapie).
 # Wszystko, czego jeszcze nie wiemy, zostaw puste (null, "" lub []): strona pokaże „wkrótce”.
 # Flagi *_potwierdzone: false oznaczają dane z 2025 r., przy których strona dopisuje „do potwierdzenia”.
+# Zapisy, wpisowe, zasady i dokumenty: wg regulaminu X edycji.
 
 edycja:
   numer: X                    # rzymski numer edycji
@@ -66,12 +67,12 @@ dyscypliny:
     poz: 0% 50%
     alt: Zawodnik na quadzie na torze między pachołkami
 
-# Parametry z edycji 2025, do potwierdzenia przed publikacją.
+# Długości, wiek i zadania wg regulaminu 2027; limity czasu i podział na etapy orientacyjne.
 trasy_potwierdzone: false
 trasy:
   - nazwa: Krótka
-    km: 35
-    km_etapow: {orientacja: 7, kajak: 3, rower: 25}   # szacunek na podstawie poprzednich edycji, razem = km
+    km: 30
+    km_etapow: {orientacja: 7, kajak: 3, rower: 20}   # szacunek na podstawie poprzednich edycji, razem = km
     limit: 8 godzin
     wiek: od 13 lat
     zadania: 1–2 zadania specjalne
@@ -86,36 +87,40 @@ trasy:
 trasy_dodatkowo: Długości etapów są orientacyjne i wynikają z poprzednich edycji. Dokładne parametry tras opublikujemy w informatorze technicznym.
 klasyfikacje:
   - nazwa: Harcerska
-    skrot: dla harcerzy i skautów do 21 lat
-    opis: Dla wszystkich aktywnie działających harcerzy i skautów wszystkich organizacji do 21 lat. Ewentualny opiekun może startować bez górnego ograniczenia wiekowego.
+    skrot: dla harcerzy i skautów do 23 lat
+    opis: Dla wszystkich aktywnie działających harcerzy i skautów wszystkich organizacji do 23 lat. Ewentualny opiekun może startować bez górnego ograniczenia wiekowego.
   - nazwa: Open
     skrot: dla wszystkich
     opis: "Dla wszystkich: aktywnych i nieaktywnych harcerzy oraz osób niezwiązanych z harcerstwem, bez górnej granicy wieku."
 
 zapisy:
-  otwarte: false              # true, gdy ruszą zapisy
-  do: null                    # np. "9 marca"; wyświetlane przy otwartych zapisach
-  formularz: null             # adres formularza; puste = przycisk „wkrótce”
-  regulamin: null             # adres regulaminu (PDF lub strona); puste = „wkrótce”
+  otwarte: true               # true, gdy ruszą zapisy
+  do: 21 marca                # np. "9 marca"; wyświetlane przy otwartych zapisach
+  formularz: https://forms.cloud.microsoft/e/hHq9zVYXja   # adres formularza; puste = przycisk „wkrótce”
+  regulamin: &regulamin "https://gkzhp-my.sharepoint.com/:b:/r/personal/blekitnygrom_zhp_net_pl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika%2FRegulamin%20%2D%20B%C5%82%C4%99kitny%20Grom%202027%2Epdf&parent=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika&share=cQozWXq4gr4ZToWIKmtamhytEgUDJsSM%5FrLkA1GyB4haHq%2DErA"   # adres regulaminu (PDF lub strona); puste = „wkrótce”
   tytul: Zbierzcie ekipę
   harmonogram: null           # np. "od 15 listopada do 9 marca"
   kto:
     - Zapraszamy harcerzy i skautów ze wszystkich organizacji oraz osoby niezrzeszone od 13 lat.
-    - Aby wystartować, potrzebujecie od 3 do 4 osób. Pełne warunki uczestnictwa będą w regulaminie.
-  cena_potwierdzona: false    # false = dopisek, że to kwoty z 2025 r.
+    - Ekipa liczy od 3 do 4 osób. Musi w niej być co najmniej jedna osoba pełnoletnia i co najmniej jedna osoba innej płci niż reszta.
+    - Przy starcie rodzin organizator może zgodzić się na niższą granicę wieku.
+    - Liczba miejsc jest ograniczona do 150 osób. O wpisaniu na listę startową decyduje kolejność zgłoszeń.
+    - Zgłoszenie to wypełniony formularz i opłacone wpisowe, najpóźniej 21 marca 2027 r.
+  cena_potwierdzona: true     # false = dopisek, że to kwoty z 2025 r.
   progi:                      # termin: tekst na stronie; do: ostatni dzień progu (RRRR-MM-DD), po nim próg jest przekreślany, a pierwszy nieprzeminięty podświetlany. null = „termin wkrótce”
-    - {nazwa: I próg, termin: null, do: null}
-    - {nazwa: II próg, termin: null, do: null}
-    - {nazwa: III próg, termin: null, do: null}
+    - {nazwa: I próg, termin: 31 stycznia, do: 2027-01-31}
+    - {nazwa: II próg, termin: 28 lutego, do: 2027-02-28}
+    - {nazwa: III próg, termin: 21 marca, do: 2027-03-21}
   cennik:                     # zł za osobę, w kolejności progów
-    - {klasyfikacja: Harcerska, trasa: Krótka, ceny: [100, 110, 135]}
-    - {klasyfikacja: Harcerska, trasa: Długa, ceny: [150, 160, 180]}
-    - {klasyfikacja: Open, trasa: Krótka, ceny: [120, 130, 150]}
-    - {klasyfikacja: Open, trasa: Długa, ceny: [190, 210, 240]}
-  wplata:                     # puste = „podamy po otwarciu zapisów”
-    odbiorca: null
-    konto: null
-    tytul: null
+    - {klasyfikacja: Harcerska, trasa: Krótka, ceny: [110, 120, 130]}
+    - {klasyfikacja: Harcerska, trasa: Długa, ceny: [160, 170, 180]}
+    - {klasyfikacja: Open, trasa: Krótka, ceny: [130, 140, 150]}
+    - {klasyfikacja: Open, trasa: Długa, ceny: [200, 220, 240]}
+  koszulka: "Koszulka rajdowa kosztuje 50 zł za sztukę. Zamówicie ją tylko w formularzu zgłoszeniowym."
+  wplata:                     # puste konto = „podamy po otwarciu zapisów”
+    odbiorca: Hufiec ZHP Poznań-Śródmieście, ul. Jana Kassyusza 1, 60-549 Poznań
+    konto: "44 1140 1124 0000 7128 4303 2009"
+    tytul: "DSCZ Grom – Trasa [K/D] - [nazwa ekipy]"
   w_wpisowym:
     - start w zawodach
     - obsługa trasy i zadań specjalnych
@@ -130,12 +135,19 @@ zapisy:
     - Wpłaty dokonuje się za całą ekipę.
     - Zmiany w składzie ekipy zgłaszamy organizatorom najpóźniej 5 dni przed rajdem.
     - Wymiana zawodników w trakcie zawodów jest zabroniona.
-    - Fakturę wystawiamy wyłącznie na dane nadawcy przelewu. Zaznaczcie to w formularzu.
+    - Fakturę wystawiamy wyłącznie na dane nadawcy przelewu. Zaznaczcie to w formularzu i wpiszcie tytuł „Wpłata Grom – Trasa [K/D] - [nazwa ekipy]”.
+    - Klasyfikacja w danej kategorii na trasie powstaje przy co najmniej 3 zgłoszonych ekipach.
+  rezygnacja:
+    - Do 21 marca 2027 r. zwracamy od 50 do 100% wpisowego, zależnie od poniesionych już kosztów.
+    - Po 21 marca wpłat nie zwracamy.
+    - W razie dyskwalifikacji wpisowe nie podlega zwrotowi.
 
 zawodnik:
   pakowanie_potwierdzone: false
   pakowanie:
     - Sprawny rower i kask
+    - Dokument tożsamości (np. legitymacja szkolna)
+    - Numer polisy NNW
     - Czołówka z zapasem baterii
     - Naładowany telefon w pokrowcu
     - Bidon i jedzenie na drogę
@@ -147,18 +159,21 @@ zawodnik:
     - {godz: null, co: Apel rozpoczynający i start}
     - {godz: null, co: "Meta: limit 8 lub 12 godzin, potem ciepły posiłek"}
     - {godz: null, co: Apel kończący i nagrody}
-  miejsce_potwierdzone: false
-  miejsce_opis: Rajd odbędzie się w rejonach leśnych Puszczy Noteckiej. Baza rajdu mieści się w szkole podstawowej w Chojnie-Wsi. Dokładne tereny rajdu podamy w informatorze technicznym.
+  miejsce_potwierdzone: true
+  miejsce_opis: Rajd odbędzie się w rejonach leśnych Puszczy Noteckiej, w okolicach Wronek i Sierakowa. Baza rajdu mieści się w szkole podstawowej w Chojnie-Wsi. Dokładne tereny rajdu podamy w informatorze technicznym.
   warunki:                    # warunki w bazie z edycji 2025
     - Organizator zapewnia kawę, herbatę i ciepły posiłek po powrocie z trasy oraz dostęp do sanitariatów.
     - Pozostałe wyżywienie organizujecie we własnym zakresie.
     - Dojeżdżacie do bazy i wracacie z niej we własnym zakresie.
-  nocleg: "Polecamy nocleg w bazie, bo dzięki temu rano unikniecie dojazdu przed startem. Warunki są polowe: własny śpiwór i karimata."
+  nocleg: "Polecamy nocleg w bazie, bo dzięki temu rano unikniecie dojazdu przed startem. Nocować można z 9 na 10 i z 10 na 11 kwietnia. Warunki są polowe (własny śpiwór i karimata lub własny namiot)."
   dojazd: null                # opis dojazdu; puste = „wkrótce”
   parking: null
   dokumenty:
     - {nazwa: Informator techniczny, opis: Szczegóły rajdu i jego przebiegu., url: null}
-    - {nazwa: Regulamin, opis: Warunki uczestnictwa., url: null}
+    - {nazwa: Regulamin, opis: Warunki uczestnictwa., url: *regulamin}
+    - {nazwa: Załącznik 1, opis: Zgoda na udział w rajdzie. Potrzebna dla każdej osoby niepełnoletniej., url: "https://gkzhp-my.sharepoint.com/:b:/r/personal/blekitnygrom_zhp_net_pl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika%2FZa%C5%82%C4%85cznik%201%2Epdf&parent=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika&share=cQphTRfILhgQSqHJR0%5FVLRgmEgUDG92003Jg9Nkqjazgx4R87w"}
+    - {nazwa: Załącznik 2, opis: Oświadczenie opiekuna patrolu., url: "https://gkzhp-my.sharepoint.com/:b:/r/personal/blekitnygrom_zhp_net_pl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika%2FZa%C5%82%C4%85cznik%202%2Epdf&parent=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika&share=cQq47%2DsqVwalQ68DqkYiJAwpEgUD1IrAtDW8lo0C59KyS%5F17vw"}
+    - {nazwa: Załącznik 3, opis: "Zgoda komendanta hufca lub innego przełożonego z numerem polisy NNW. Dla harcerzy i skautów spoza Hufca Poznań-Śródmieście, wysyłana na blekitnygrom@zhp.net.pl.", url: "https://gkzhp-my.sharepoint.com/:b:/r/personal/blekitnygrom_zhp_net_pl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika%2FZa%C5%82%C4%85cznik%203%2Epdf&parent=%2Fpersonal%2Fblekitnygrom%5Fzhp%5Fnet%5Fpl%2FDocuments%2FB%C5%82%C4%99kitny%20Grom%2FB%C5%82%C4%99kitny%20Grom%202027%2FBiuro%2FDla%20zawodnika&share=cQq5zLfw5qNdS7aPZfW2HgjeEgUDKZYfFVw%2DuLr9j%5FbkqcGTLg"}
 
 faq:
   - pytanie: Czy musimy być harcerzami?
@@ -166,7 +181,7 @@ faq:
     odpowiedz: Nie. W klasyfikacji Open mogą wystartować wszyscy od 13 lat, także osoby niezwiązane z harcerstwem.
   - pytanie: Ile osób liczy ekipa?
     krotko: Ile osób?
-    odpowiedz: Od 3 do 4. Zmiany w składzie zgłaszamy najpóźniej 5 dni przed rajdem, a w trakcie zawodów nie można wymieniać zawodników.
+    odpowiedz: Od 3 do 4, w tym co najmniej jedna pełnoletnia i co najmniej jedna innej płci niż reszta. Zmiany w składzie zgłaszamy najpóźniej 5 dni przed rajdem, a w trakcie zawodów nie można wymieniać zawodników.
   - pytanie: Czy trzeba mieć własny kajak?
     krotko: Własny kajak?
     odpowiedz: Nie. Kajaki, wiosła i kapoki zapewnia organizator na czas odcinków kajakowych.
@@ -219,10 +234,16 @@ o_nas:
     - {rola: szef biura, imie: phm. Marcin Kniat, zdjecie: komenda-marcin.jpg, poz: 35% 65%, rozm: 150%}
   # Kolejne osoby, np. odpowiedzialne za sponsorów albo zadania specjalne. Puste = sekcja się nie pokazuje.
   # Przykład: - {rola: zadania specjalne, imie: pwd. Imię Nazwisko, zdjecie: plik.jpg}
-  zespol:                     # TESTOWE osoby, do podmiany
-    - {rola: sponsorzy, imie: anon1, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
-    - {rola: zadania specjalne, imie: anon2, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
-    - {rola: baza i logistyka, imie: anon3, zdjecie: komenda-jan.jpg, poz: 39% 21%, rozm: 190%}
+  zespol:                     # bez „zdjecie” pokazuje się ikona osoby
+    - {rola: sponsorzy, imie: Łukasz Paśka}
+    - {rola: PR, imie: Kasia Góralska}
+    - {rola: kwatermistrzyni, imie: Iga Gramacka}
+    - {rola: biuro, imie: Weronika Walter}
+    - {rola: trasa kajakowa, imie: Przemysław Chmielowiec}
+    - {rola: trasa rowerowa, imie: Jakub Wróblewski}
+    - {rola: bieg na orientację, imie: Weronika Kalupa}
+    - {rola: zadania specjalne, imie: Maciej Gilski}
+    - {rola: zadania specjalne, imie: Gustaw Damrat}
   lilijka: null               # plik z static/grom/img/ (np. lilijka czternastacka); puste = bez ozdoby
 
 kontakt:
@@ -259,7 +280,7 @@ pierwszy_raz:
       - {duze: 2, opis: "kategorie: Harcerska i Open"}
     tekst:
       - Harcerze i skauci ze wszystkich organizacji oraz osoby niezrzeszone.
-      - Do kategorii Harcerskiej zapraszamy do 21 lat, opiekun może być starszy. Open jest dla wszystkich.
+      - Do kategorii Harcerskiej zapraszamy do 23 lat, opiekun może być starszy. Open jest dla wszystkich.
   wybor:
     tytul: Którą trasę wybrać?
     opcje:

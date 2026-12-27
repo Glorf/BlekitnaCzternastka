@@ -136,7 +136,7 @@ class GromTests(unittest.TestCase):
         self.assertTrue({o["trasa"] for o in pr["wybor"]["opcje"]} <= {t["nazwa"] for t in g["trasy"]})
         for d in g["zawodnik"]["dzien"]:
             self.assertIsInstance(d["co"], str)
-        for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"],
+        for lst in (g["zapisy"]["kto"], g["zapisy"]["zasady"], g["zapisy"]["w_wpisowym"], g["zapisy"]["rezygnacja"],
                     g["o_nas"]["opis"], g["zawodnik"]["warunki"], g["zawodnik"]["pakowanie"]):
             self.assertTrue(all(isinstance(x, str) for x in lst), lst)
 

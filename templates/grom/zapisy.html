@@ -31,6 +31,7 @@
       <h2>Wpisowe</h2>
       <p class="mu">Za jednego uczestnika. Im wcześniejsza wpłata, tym taniej.</p>
       {{ cennik_tabela() }}
+      <p class="mu przypis">{{ z.koszulka }}</p>
     </div>
   </section>
 
@@ -62,6 +63,13 @@
       <h2>Zasady</h2>
       <ul class="punkty">{% for w in z.zasady %}<li>{{ w }}</li>{% endfor %}</ul>
       <p class="mu regulamin-info">Szczegóły i pełne warunki uczestnictwa znajdziecie w regulaminie. {% if z.regulamin %}<a class="link" href="{{ z.regulamin }}">Otwórz regulamin</a>{% else %}{{ wkrotce() }}{% endif %}</p>
+    </div>
+  </section>
+
+  <section id="rezygnacja">
+    <div class="wrap">
+      <h2>Rezygnacja</h2>
+      <ul class="punkty">{% for r in z.rezygnacja %}<li>{{ r }}</li>{% endfor %}</ul>
     </div>
   </section>
 

@@ -22,7 +22,7 @@
     <div class="osoba">
       <div class="foto"{% if k.zdjecie %} style="background-image:url('{{ url_for('static', filename='grom/img/' ~ k.zdjecie) }}');background-position:{{ k.poz or 'center' }}{% if k.rozm %};background-size:{{ k.rozm }}{% endif %}" role="img" aria-label="{{ k.imie }}"{% else %} aria-hidden="true"{% endif %}>{% if not k.zdjecie %}<i class="fa fa-user"></i>{% endif %}</div>
       <strong>{{ k.imie }}</strong>
-      <span>{{ k.rola|capitalize }}</span>
+      <span>{{ k.rola[:1]|upper }}{{ k.rola[1:] }}</span>
     </div>
     {% endfor %}
   </div>
