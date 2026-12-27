@@ -4,7 +4,7 @@
 szczep:
   nazwa: Błękitna Czternastka
   pelna_nazwa: XIV Szczep Harcerski „Błękitna Czternastka” im. het. Stanisława Żółkiewskiego
-  hasla: "Harcerze z Poznania. Od 1919 roku."
+  hasla: "Przygoda nie może czekać!"
   opis: >-
     Błękitna XIV to szczep harcerski wywodzący się z poznańskiego „Marcinka”:
     gromada dla zuchów, drużyny harcerek i harcerzy w każdym wieku oraz krąg
@@ -35,9 +35,9 @@ procent:
 # Kolumny ścieżki wieku (0 = najmłodsi).
 grupy:
   - Zuchy · 6–9
-  - 10–13 lat
-  - Gimnazjum
-  - Liceum
+  - 10–12 lat
+  - 13–15 lat
+  - od 15 lat
 
 # kol: kolumna, wiersz: pozycja w pionie (dziewczyny wyżej, chłopcy niżej).
 # social.facebook / social.instagram: konto drużyny (bez nich pokazujemy konto szczepu).
